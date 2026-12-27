@@ -1,0 +1,6 @@
+.next
+coverage
+storybook-static
+pnpm-lock.yaml
+next-env.d.ts
+AGENTS.md
