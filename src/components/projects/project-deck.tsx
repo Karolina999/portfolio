@@ -10,7 +10,7 @@ import { ProjectPreview } from "./project-preview";
 import styles from "./project-deck.module.scss";
 
 type ProjectDeckProps = {
-  content: Omit<Dictionary["projects"], "heading">;
+  content: Omit<Dictionary["projects"], "heading" | "seeAll">;
 };
 
 const MIN_SWIPE = 48;

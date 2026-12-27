@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { ComponentProps } from "react";
 import { cx } from "@/lib/cx";
 import { Icon, type IconName } from "./icon";
@@ -34,13 +35,24 @@ export function Button({ variant, size, className, ...props }: ButtonProps) {
 
 type ButtonLinkProps = ButtonStyle & ComponentProps<"a">;
 
+/** Link styled as a button. Other pages of the site open without a reload. */
 export function ButtonLink({
   variant,
   size,
   className,
+  href,
   ...props
 }: ButtonLinkProps) {
-  return <a className={buttonClass({ variant, size }, className)} {...props} />;
+  const linkProps = {
+    className: buttonClass({ variant, size }, className),
+    ...props,
+  };
+
+  return href?.startsWith("/") ? (
+    <Link href={href} {...linkProps} />
+  ) : (
+    <a href={href} {...linkProps} />
+  );
 }
 
 type IconButtonProps = Omit<ComponentProps<"button">, "children"> & {

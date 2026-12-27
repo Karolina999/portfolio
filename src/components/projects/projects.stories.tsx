@@ -12,9 +12,15 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const English: Story = {
-  args: { content: getDictionary("en").projects },
+  args: {
+    content: getDictionary("en").projects,
+    allProjectsHref: "/en/projects",
+  },
 };
 
 export const Polish: Story = {
-  args: { content: getDictionary("pl").projects },
+  args: {
+    content: getDictionary("pl").projects,
+    allProjectsHref: "/pl/projects",
+  },
 };

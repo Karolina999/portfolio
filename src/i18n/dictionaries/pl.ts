@@ -19,6 +19,7 @@ export const pl: Dictionary = {
     title: "Menu",
     close: "Zamknij menu",
     sections: "Sekcje strony",
+    breadcrumbs: "Ścieżka nawigacji",
     language: "Język",
     darkMode: "Tryb ciemny",
   },
@@ -110,12 +111,11 @@ export const pl: Dictionary = {
       place: "Buddy Works · Bielsko-Biała, Polska",
       note: "pół etatu do 02.2023 w trakcie studiów, potem pełny etat",
       dutiesTitle: "Czym się zajmowałam",
-      lead: "Rozwój głównej aplikacji platformy CI/CD Buddy Works oraz strony dokumentacyjnej.",
+      lead: "Rozwój frontendu platformy CI/CD Buddy Works.",
       duties: [
-        "Implementacja nowych funkcjonalności, widoków i komponentów interfejsu w React i TypeScript na podstawie wymagań oraz projektów w Figmie.",
-        "Tworzenie responsywnych interfejsów w SCSS i Tailwind CSS, zintegrowanych z REST API.",
-        "Udział w migracji dokumentacji Next.js z Pages Router do App Router.",
-        "Testy jednostkowe w Jest oraz dokumentowanie komponentów w Storybook.",
+        "Tworzenie nowych widoków i komponentów interfejsu w React i TypeScript.",
+        "Budowanie responsywnych interfejsów na podstawie projektów graficznych.",
+        "Testy jednostkowe oraz dokumentowanie komponentów.",
         "Refaktoryzacja kodu oraz współpraca z zespołami backendowymi, UX/UI i QA.",
       ],
     },
@@ -150,16 +150,28 @@ export const pl: Dictionary = {
         title: "Culinary Planner",
         text: "Aplikacja webowa wspierająca planowanie posiłków i zarządzanie przepisami, z klientem API generowanym przez Orval i backendem w ASP.NET.",
       },
-      buddyPlatform: {
+      placeholderOne: {
         kind: "Lorem ipsum · dolor",
         title: "Lorem ipsum dolor",
         text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
       },
-      buddyDocs: {
+      placeholderTwo: {
         kind: "Lorem ipsum · amet",
         title: "Consectetur elit",
         text: "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
       },
+    },
+    seeAll: "Zobacz wszystkie projekty",
+  },
+  allProjects: {
+    metaTitle: "Wszystkie projekty",
+    title: "Wszystkie moje",
+    emphasis: "projekty.",
+    lead: "Moje własne projekty w jednym miejscu.",
+    more: {
+      title: "Więcej na GitHubie",
+      text: "Mniejsze eksperymenty i przykłady kodu znajdziesz na moim profilu GitHub.",
+      open: "Otwórz GitHub",
     },
   },
   stack: {

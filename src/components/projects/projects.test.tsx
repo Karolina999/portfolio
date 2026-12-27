@@ -19,7 +19,12 @@ const swipe = (from: number, to: number) => {
 
 describe("Projects", () => {
   beforeEach(() => {
-    render(<Projects content={getDictionary("en").projects} />);
+    render(
+      <Projects
+        content={getDictionary("en").projects}
+        allProjectsHref="/en/projects"
+      />,
+    );
   });
 
   it("goes through the projects in a loop with the arrows", () => {
@@ -27,22 +32,24 @@ describe("Projects", () => {
     expect(frontCard()).toBe(items.culinaryPlanner.title);
 
     fireEvent.click(next);
-    expect(frontCard()).toBe(items.buddyPlatform.title);
+    expect(frontCard()).toBe(items.placeholderOne.title);
     fireEvent.click(next);
-    expect(frontCard()).toBe(items.buddyDocs.title);
+    expect(frontCard()).toBe(items.placeholderTwo.title);
     fireEvent.click(next);
     expect(frontCard()).toBe(items.culinaryPlanner.title);
 
     fireEvent.click(screen.getByRole("button", { name: "Previous project" }));
-    expect(frontCard()).toBe(items.buddyDocs.title);
+    expect(frontCard()).toBe(items.placeholderTwo.title);
   });
 
   it("opens a project picked by name", () => {
-    const tab = screen.getByRole("button", { name: items.buddyDocs.title });
+    const tab = screen.getByRole("button", {
+      name: items.placeholderTwo.title,
+    });
 
     fireEvent.click(tab);
 
-    expect(frontCard()).toBe(items.buddyDocs.title);
+    expect(frontCard()).toBe(items.placeholderTwo.title);
     expect(tab).toHaveAttribute("aria-pressed", "true");
   });
 
@@ -51,7 +58,7 @@ describe("Projects", () => {
     expect(frontCard()).toBe(items.culinaryPlanner.title);
 
     swipe(200, 100);
-    expect(frontCard()).toBe(items.buddyPlatform.title);
+    expect(frontCard()).toBe(items.placeholderOne.title);
 
     swipe(100, 200);
     expect(frontCard()).toBe(items.culinaryPlanner.title);

@@ -21,7 +21,10 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
         <Hero content={dictionary.hero} />
         <About content={dictionary.about} />
         <Experience content={dictionary.experience} />
-        <Projects content={dictionary.projects} />
+        <Projects
+          content={dictionary.projects}
+          allProjectsHref={`/${lang}/projects`}
+        />
         <Stack content={dictionary.stack} />
         <Contact status={dictionary.hero.status} content={dictionary.contact} />
       </main>

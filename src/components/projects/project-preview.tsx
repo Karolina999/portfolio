@@ -27,33 +27,24 @@ function MealPlanSketch() {
   );
 }
 
-function PipelineSketch() {
-  const step = "size-[38px] flex-none";
-  const action = `${step} rounded-xl border-[1.5px] border-accent bg-tint`;
-  const connector = <div className="h-[3px] max-w-9 flex-1 bg-accent" />;
-
+function GallerySketch() {
   return (
-    <div className="flex flex-col gap-3.5 p-4">
+    <div className="flex flex-col gap-3 p-4">
       <div className="h-3 w-[44%] rounded-md bg-ink" />
-      <div className="flex items-center justify-center py-[18px]">
-        <div className={`${step} rounded-full bg-accent`} />
-        {connector}
-        <div className={action} />
-        {connector}
-        <div className={action} />
-        {connector}
-        <div className={`${step} rounded-full border-3 border-accent`} />
-      </div>
-      <div className="flex gap-2">
-        <div className="h-2 flex-1 rounded-sm bg-line" />
-        <div className="h-2 flex-2 rounded-sm bg-line" />
-        <div className="h-2 flex-1 rounded-sm bg-pink-line" />
+      <div className="grid grid-cols-3 gap-2.5">
+        {["bg-accent", "bg-tint", "bg-pink-line"].map((color) => (
+          <div key={color} className="flex flex-col gap-2">
+            <div className={`h-[70px] rounded-[10px] ${color}`} />
+            <div className="h-2 rounded-sm bg-line" />
+            <div className="h-2 w-3/5 rounded-sm bg-line" />
+          </div>
+        ))}
       </div>
     </div>
   );
 }
 
-function DocsSketch() {
+function ArticleSketch() {
   return (
     <div className="flex gap-3.5 p-4">
       <div className="flex w-[26%] flex-none flex-col gap-[9px]">
@@ -77,23 +68,30 @@ function DocsSketch() {
 
 const sketches: Record<ProjectId, ReactNode> = {
   culinaryPlanner: <MealPlanSketch />,
-  buddyPlatform: <PipelineSketch />,
-  buddyDocs: <DocsSketch />,
+  placeholderOne: <GallerySketch />,
+  placeholderTwo: <ArticleSketch />,
 };
 
 type ProjectPreviewProps = {
   project: ProjectId;
   caption?: string;
+  /** Short version for the cards on the projects page. */
+  compact?: boolean;
 };
 
 /** Simplified drawing of the project in a browser window. */
-export function ProjectPreview({ project, caption }: ProjectPreviewProps) {
+export function ProjectPreview({
+  project,
+  caption,
+  compact,
+}: ProjectPreviewProps) {
   return (
     <div
       aria-hidden="true"
       className={cx(
         styles.preview,
-        project === "buddyPlatform" ? "bg-blob-b" : "bg-blob-a",
+        compact && styles.compact,
+        project === "placeholderOne" ? "bg-blob-b" : "bg-blob-a",
       )}
     >
       <div className={styles.window}>
@@ -106,7 +104,12 @@ export function ProjectPreview({ project, caption }: ProjectPreviewProps) {
         {sketches[project]}
       </div>
       {caption && (
-        <p className="absolute right-4 bottom-2.5 -rotate-3 rounded-lg bg-surface px-2 font-hand text-lg leading-tight font-bold lg:bg-transparent lg:p-0 lg:text-xl lg:opacity-70">
+        <p
+          className={cx(
+            "absolute right-4 bottom-2.5 -rotate-3 rounded-lg bg-surface px-2 font-hand text-lg leading-tight font-bold",
+            !compact && "lg:bg-transparent lg:p-0 lg:text-xl lg:opacity-70",
+          )}
+        >
           {caption}
         </p>
       )}
