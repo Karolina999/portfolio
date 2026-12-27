@@ -1,6 +1,6 @@
 /*
- * Design tokens. The theme is set with `data-theme` and the "about" section
- * recolors the whole page with `data-tone="about"`. Both live on <html>, but
+ * Design tokens. The theme is set with `data-theme` and the About section
+ * recolors the whole page with `data-tone="vivid"`. Both live on <html>, but
  * they work on any element, which Storybook uses to show themes side by side.
  */
 
@@ -46,7 +46,7 @@
   --paper-shadow: 0 24px 60px rgb(26 26 31 / 0.12);
 }
 
-[data-theme="light"][data-tone="about"] {
+[data-theme="light"][data-tone="vivid"] {
   --bg: #f9ccdf;
   --line: #eda9c6;
   --accent: #a81f66;
@@ -109,7 +109,7 @@
   --paper-shadow: 0 0 0 1px #30323f, 0 24px 60px rgb(0 0 0 / 0.35);
 }
 
-[data-theme="dark"][data-tone="about"] {
+[data-theme="dark"][data-tone="vivid"] {
   --bg: #1c1533;
   --surface: #271f45;
   --line: #3d3163;
