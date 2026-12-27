@@ -34,17 +34,14 @@ export function CopyEmail({ label, copiedLabel }: CopyEmailProps) {
         aria-label={label}
         title={label}
         onClick={copy}
-        className="-mr-2.5 inline-flex h-10 min-w-10 cursor-pointer items-center justify-center rounded-full px-2.5 text-sm font-medium hover:text-accent"
+        className="-mr-2.5 inline-flex size-10 cursor-pointer items-center justify-center rounded-full hover:text-accent"
       >
-        {copied ? (
-          <>
-            {/* The whole label would break the address on phones. */}
-            <Icon name="check" className="text-accent sm:hidden" />
-            <span className="hidden sm:inline">{copiedLabel}</span>
-          </>
-        ) : (
-          <Icon name="copy" />
-        )}
+        {/* An icon only, as a label would push the address to two lines. */}
+        <Icon
+          name={copied ? "copied" : "copy"}
+          size={20}
+          className={copied ? "text-success" : undefined}
+        />
       </button>
       <span role="status" className="sr-only">
         {copied && copiedLabel}
