@@ -130,6 +130,32 @@
   --paper-shadow: 0 0 0 1px #3d3163, 0 24px 60px rgb(0 0 0 / 0.35);
 }
 
+/* High contrast, chosen by the visitor or by the system. */
+[data-theme][data-contrast="high"] {
+  --bg: #ffffff;
+  --ink: #000000;
+  --muted: #26262c;
+  --accent: #4a1fa0;
+  --line: #1a1a1f;
+  --pink-line: #b3125f;
+  --stroke-a: transparent;
+  --stroke-b: transparent;
+  --blob-a: transparent;
+  --blob-b: transparent;
+  --grid: transparent;
+}
+
+[data-theme="dark"][data-contrast="high"] {
+  --bg: #000000;
+  --surface: #0c0c10;
+  --paper: #0c0c10;
+  --ink: #ffffff;
+  --muted: #ececf4;
+  --accent: #d9ccff;
+  --line: #f3f2fb;
+  --pink-line: #ffb8dc;
+}
+
 /* Declared last so it mixes the colors of the current theme and tone. */
 :root,
 [data-theme] {

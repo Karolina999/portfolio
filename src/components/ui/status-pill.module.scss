@@ -27,9 +27,3 @@
     opacity: 0;
   }
 }
-
-@media (prefers-reduced-motion: reduce) {
-  .dot::before {
-    animation: none;
-  }
-}

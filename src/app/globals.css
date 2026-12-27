@@ -1,6 +1,8 @@
 @import "tailwindcss";
 @import "../styles/tokens.css";
 
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
 @theme inline {
   --color-*: initial;
   --color-transparent: transparent;
@@ -40,6 +42,16 @@
 }
 
 @layer base {
+  *,
+  ::before,
+  ::after {
+    transition:
+      background-color 0.6s ease,
+      color 0.6s ease,
+      border-color 0.6s ease,
+      box-shadow 0.4s ease;
+  }
+
   body {
     background: var(--bg);
     color: var(--ink);
@@ -56,4 +68,31 @@
     outline: 3px solid var(--accent);
     outline-offset: 3px;
   }
+}
+
+/* Visitor preferences, set on <html> by src/lib/apply-preferences.ts. */
+
+[data-motion="reduce"] :is(*, ::before, ::after) {
+  animation: none !important;
+  transition: none !important;
+}
+
+html[data-font="plain"] {
+  --font-caveat: var(--font-dm-sans);
+
+  .font-hand {
+    zoom: 0.78;
+  }
+}
+
+[data-text="112"] body {
+  zoom: 1.12;
+}
+
+[data-text="125"] body {
+  zoom: 1.25;
+}
+
+html:has(dialog[open]) {
+  overflow: hidden;
 }
