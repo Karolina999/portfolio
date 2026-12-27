@@ -1,31 +1,9 @@
+import Image, { type StaticImageData } from "next/image";
 import type { ReactNode } from "react";
+import culinaryPlanner from "@/assets/projects/culinary-planner.webp";
 import { cx } from "@/lib/cx";
 import type { ProjectId } from "./project-data";
 import styles from "./project-preview.module.scss";
-
-function MealPlanSketch() {
-  const planned = [1, 8, 12];
-
-  return (
-    <div className="flex flex-col gap-3 p-4">
-      <div className="flex items-center justify-between">
-        <div className="h-3 w-[38%] rounded-md bg-ink" />
-        <div className="h-[22px] w-[62px] rounded-full bg-accent" />
-      </div>
-      <div className="grid grid-cols-5 gap-2">
-        {Array.from({ length: 15 }, (_, day) => (
-          <div
-            key={day}
-            className={cx(
-              "h-10 rounded-[10px]",
-              planned.includes(day) ? "bg-pink-line" : "bg-tint",
-            )}
-          />
-        ))}
-      </div>
-    </div>
-  );
-}
 
 function GallerySketch() {
   return (
@@ -66,25 +44,31 @@ function ArticleSketch() {
   );
 }
 
-const sketches: Record<ProjectId, ReactNode> = {
-  culinaryPlanner: <MealPlanSketch />,
+const screenshots: Partial<Record<ProjectId, StaticImageData>> = {
+  culinaryPlanner,
+};
+
+const sketches: Partial<Record<ProjectId, ReactNode>> = {
   placeholderOne: <GallerySketch />,
   placeholderTwo: <ArticleSketch />,
 };
 
 type ProjectPreviewProps = {
   project: ProjectId;
+  /** Shown only with a drawing. */
   caption?: string;
   /** Short version for the cards on the projects page. */
   compact?: boolean;
 };
 
-/** Simplified drawing of the project in a browser window. */
+/** Browser window with a screenshot of the project, or a drawing if there is none. */
 export function ProjectPreview({
   project,
   caption,
   compact,
 }: ProjectPreviewProps) {
+  const screenshot = screenshots[project];
+
   return (
     <div
       aria-hidden="true"
@@ -101,9 +85,20 @@ export function ProjectPreview({
           <i className={styles.dot} />
           <span className="ml-2 h-[9px] flex-1 rounded-[5px] bg-line" />
         </div>
-        {sketches[project]}
+        {screenshot ? (
+          <Image
+            src={screenshot}
+            alt=""
+            sizes="380px"
+            loading={compact ? "eager" : "lazy"}
+            draggable={false}
+            className="block h-auto w-full"
+          />
+        ) : (
+          sketches[project]
+        )}
       </div>
-      {caption && (
+      {caption && !screenshot && (
         <p
           className={cx(
             "absolute right-4 bottom-2.5 -rotate-3 rounded-lg bg-surface px-2 font-hand text-lg leading-tight font-bold",
