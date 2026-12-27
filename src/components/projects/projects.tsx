@@ -30,7 +30,7 @@ export function Projects({ content, allProjectsHref }: ProjectsProps) {
           <Icon name="arrow-right" />
         </ButtonLink>
       </div>
-      <ProjectDeck content={deck} />
+      <ProjectDeck content={deck} allProjectsHref={allProjectsHref} />
     </section>
   );
 }

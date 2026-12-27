@@ -6,10 +6,11 @@ import styles from "./button.module.scss";
 
 type ButtonStyle = {
   variant?: "primary" | "secondary";
-  size?: "md" | "lg";
+  size?: "sm" | "md" | "lg";
 };
 
 const sizes = {
+  sm: "px-4 py-2 text-sm",
   md: "px-4 py-2.5 text-sm sm:px-[18px] sm:py-[11px] md:px-5 md:py-3 md:text-[15px] lg:px-6 lg:py-[13px]",
   lg: "px-5 py-3 text-[15px] sm:px-[22px] sm:py-[13px] md:px-6 md:py-3.5 md:text-base lg:px-7 lg:py-4 lg:text-[17px]",
 };

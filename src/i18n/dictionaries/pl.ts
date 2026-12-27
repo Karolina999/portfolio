@@ -143,22 +143,22 @@ export const pl: Dictionary = {
     previous: "Poprzedni projekt",
     next: "Następny projekt",
     viewOnGithub: "Zobacz na GitHubie",
-    sample: "przykładowy podgląd",
+    seeProject: "Zobacz projekt",
     items: {
       culinaryPlanner: {
-        kind: "Praca inżynierska · 2023",
+        kind: "Praca inżynierska 2023 · Frontend",
         title: "Culinary Planner",
-        text: "Aplikacja webowa wspierająca planowanie posiłków i zarządzanie przepisami, z klientem API generowanym przez Orval i backendem w ASP.NET.",
+        text: "Aplikacja webowa do planowania posiłków, dzielenia się przepisami i tworzenia list zakupów, napisana w Next.js i TypeScript.",
       },
-      placeholderOne: {
-        kind: "Lorem ipsum · dolor",
-        title: "Lorem ipsum dolor",
-        text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
+      culinaryApi: {
+        kind: "Praca inżynierska 2023 · Backend",
+        title: "Culinary Planner API",
+        text: "REST API, z którego korzysta Culinary Planner: przepisy, plany posiłków, listy zakupów i konta. Napisane w ASP.NET.",
       },
-      placeholderTwo: {
-        kind: "Lorem ipsum · amet",
-        title: "Consectetur elit",
-        text: "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
+      portfolio: {
+        kind: "Projekt własny · 2026",
+        title: "Portfolio",
+        text: "Strona, którą właśnie oglądasz: dwa języki, jasny i ciemny motyw, opcje dostępności i automatyczne testy.",
       },
     },
     seeAll: "Zobacz wszystkie projekty",
@@ -172,6 +172,107 @@ export const pl: Dictionary = {
       title: "Więcej na GitHubie",
       text: "Mniejsze eksperymenty i przykłady kodu znajdziesz na moim profilu GitHub.",
       open: "Otwórz GitHub",
+    },
+  },
+  projectDetails: {
+    features: "Co potrafi",
+    technologies: "Technologie",
+    inside: "Jak to działa",
+    screens: "Zajrzyj do środka",
+    items: {
+      culinaryPlanner: {
+        lead: "Aplikacja webowa z mojej pracy inżynierskiej. Pomaga odpowiedzieć na dwa codzienne pytania: co ugotować i co kupić.",
+        features: [
+          "Wyszukiwarka przepisów z filtrami kategorii, trudności i liczby osób",
+          "Planer dnia z pięcioma posiłkami, do których dodaje się przepisy lub pojedyncze produkty",
+          "Lista zakupów tworzona z zaplanowanego dnia jednym przyciskiem",
+          "Dodawanie i edycja przepisów ze składnikami i krokami",
+          "Konta, ulubione przepisy i recenzje",
+        ],
+        inside: [
+          {
+            title: "Typy prosto z API",
+            text: "Orval czyta opis backendu ze Swaggera i generuje typy TypeScript, więc obie strony opisują dane tak samo.",
+          },
+          {
+            title: "Jedno miejsce na zapytania",
+            text: "Każde zapytanie przechodzi przez wspólnego klienta axios. Dodaje on token logowania i otwiera stronę logowania, gdy sesja wygaśnie.",
+          },
+          {
+            title: "Formularze, które się sprawdzają",
+            text: "Formik i Yup sprawdzają formularze, także listy składników i kroków o dowolnej długości.",
+          },
+        ],
+        screens: [
+          "przepis ze składnikami i krokami",
+          "wyszukiwanie przepisów",
+          "dodawanie przepisu",
+          "listy zakupów",
+        ],
+        related: {
+          title: "A co z backendem?",
+          text: "Dane pochodzą z API, które też napisałam w ramach pracy inżynierskiej.",
+          open: "Zobacz, jak powstał backend",
+        },
+      },
+      culinaryApi: {
+        lead: "Serwerowa część mojej pracy inżynierskiej. Przechowuje przepisy, plany posiłków, listy zakupów i konta oraz udostępnia je aplikacji webowej.",
+        features: [
+          "Endpointy dla przepisów, planów posiłków, list zakupów, ulubionych i recenzji",
+          "Logowanie z tokenami JWT i hasła haszowane w BCrypt",
+          "Oceny przepisów liczone z recenzji użytkowników",
+          "Interaktywna dokumentacja API w Swaggerze",
+        ],
+        inside: [
+          {
+            title: "Wzorzec repozytorium",
+            text: "Kontrolery korzystają z interfejsów, a zapytania do bazy są w osobnych repozytoriach. Każda część ma jedno zadanie.",
+          },
+          {
+            title: "Baza tworzona z kodu",
+            text: "Bazę opisują klasy w C#. Entity Framework Core tworzy z nich tabele, a każdą zmianę zapisuje jako migrację.",
+          },
+          {
+            title: "Osobne modele API",
+            text: "AutoMapper zamienia modele z bazy na DTO, więc kształt API nie zależy od kształtu tabel.",
+          },
+        ],
+        screens: ["12 tabel utworzonych z klas w C#"],
+        related: {
+          title: "A co z frontendem?",
+          text: "Z API korzysta aplikacja webowa napisana w Next.js.",
+          open: "Zobacz, jak powstał frontend",
+        },
+      },
+      portfolio: {
+        lead: "Ta strona. Chciałam, żeby przypominała notatnik, a nie szablon, i żeby każdemu dobrze się z niej korzystało.",
+        features: [
+          "Wersja polska i angielska, każda pod własnym adresem",
+          "Jasny i ciemny motyw, zapamiętywany między wizytami",
+          "Wysoki kontrast, prosta czcionka, większy tekst i mniej ruchu",
+          "Układ dopasowany do telefonów, tabletów i dużych ekranów",
+        ],
+        inside: [
+          {
+            title: "Strony gotowe z góry",
+            text: "Next.js buduje wszystkie strony w obu językach z wyprzedzeniem. Do przeglądarki trafia tylko kod części interaktywnych.",
+          },
+          {
+            title: "Kolory w jednym miejscu",
+            text: "Wszystkie kolory to zmienne CSS. Motyw zmienia jeden atrybut strony, bez ponownego renderowania.",
+          },
+          {
+            title: "Sprawdzane przy każdej zmianie",
+            text: "GitHub Actions sprawdza formatowanie, typy i styl kodu, uruchamia testy oraz buduje stronę i Storybook.",
+          },
+        ],
+        screens: [
+          "strona główna",
+          "ta sama strona w ciemnym motywie",
+          "doświadczenie na kartkach papieru",
+          "technologie w świetle reflektora",
+        ],
+      },
     },
   },
   stack: {

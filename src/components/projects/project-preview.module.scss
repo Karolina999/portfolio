@@ -27,11 +27,6 @@
   inset-inline: 24px;
   max-width: 380px;
   margin-inline: auto;
-  border: 2px solid var(--ink);
-  border-radius: 14px;
-  background: var(--surface);
-  box-shadow: 5px 5px 0 var(--ink);
-  overflow: hidden;
   transform: rotate(-1.5deg);
 
   @media (min-width: 640px) {
@@ -59,11 +54,4 @@
     width: 100%;
     transform: rotate(-1.5deg) scale(0.84);
   }
-}
-
-.dot {
-  width: 9px;
-  height: 9px;
-  border: 1.5px solid var(--ink);
-  border-radius: 50%;
 }

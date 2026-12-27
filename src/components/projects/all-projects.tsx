@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { profiles } from "@/components/contact/contact-data";
 import { ButtonLink } from "@/components/ui/button";
+import { ExternalLink } from "@/components/ui/external-link";
 import { Icon } from "@/components/ui/icon";
 import { Mark } from "@/components/ui/section-heading";
 import { Tag } from "@/components/ui/tag";
@@ -18,6 +19,8 @@ type AllProjectsProps = {
   content: Dictionary["allProjects"];
   labels: Dictionary["projects"];
   breadcrumbs: ReactNode;
+  /** Address of this page; projects are below it. */
+  href: string;
 };
 
 /** The projects page: every project at once, without flipping cards. */
@@ -25,6 +28,7 @@ export function AllProjects({
   content,
   labels,
   breadcrumbs,
+  href,
 }: AllProjectsProps) {
   return (
     <div className="flex flex-col gap-7 pt-6 pb-16 sm:gap-10 lg:pb-24">
@@ -38,7 +42,7 @@ export function AllProjects({
         </p>
       </div>
       <div className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,300px),1fr))] gap-[30px]">
-        {projects.map(({ id, technologies, repository }, index) => {
+        {projects.map(({ id, slug, technologies, repository }, index) => {
           const { kind, title, text } = labels.items[id];
 
           return (
@@ -52,7 +56,7 @@ export function AllProjects({
                   : "shadow-[5px_5px_0_var(--pink-line)]",
               )}
             >
-              <ProjectPreview project={id} caption={labels.sample} compact />
+              <ProjectPreview project={id} compact />
               <div className="flex flex-1 flex-col gap-3 px-7 pt-[26px] pb-7">
                 <p className="text-sm font-medium text-muted">{kind}</p>
                 <h2 className={cardTitleClass}>{title}</h2>
@@ -64,16 +68,19 @@ export function AllProjects({
                     </li>
                   ))}
                 </ul>
-                {repository && (
-                  <a
+                <div className="mt-auto flex items-center gap-5 pt-2">
+                  <ButtonLink href={`${href}/${slug}`} size="sm">
+                    {labels.seeProject}
+                    <span className="sr-only">: {title}</span>
+                    <Icon name="arrow-right" />
+                  </ButtonLink>
+                  <ExternalLink
                     href={repository}
-                    target="_blank"
-                    rel="noopener"
-                    className="mt-auto self-start pt-2 font-bold text-accent underline decoration-[1.5px] underline-offset-4"
+                    aria-label={`${labels.viewOnGithub}: ${title}`}
                   >
-                    {labels.viewOnGithub}
-                  </a>
-                )}
+                    GitHub
+                  </ExternalLink>
+                </div>
               </div>
             </article>
           );

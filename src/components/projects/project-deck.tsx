@@ -1,7 +1,9 @@
 "use client";
 
 import { useRef, useState, type MouseEvent, type PointerEvent } from "react";
-import { IconButton } from "@/components/ui/button";
+import { ButtonLink, IconButton } from "@/components/ui/button";
+import { ExternalLink } from "@/components/ui/external-link";
+import { Icon } from "@/components/ui/icon";
 import { Tag } from "@/components/ui/tag";
 import type { Dictionary } from "@/i18n/dictionaries/en";
 import { cx } from "@/lib/cx";
@@ -11,6 +13,7 @@ import styles from "./project-deck.module.scss";
 
 type ProjectDeckProps = {
   content: Omit<Dictionary["projects"], "heading" | "seeAll">;
+  allProjectsHref: string;
 };
 
 const MIN_SWIPE = 48;
@@ -18,7 +21,7 @@ const count = projects.length;
 const positions = [styles.front, styles.middle, styles.back];
 
 /** Stack of cards: the front one is readable, the others peek out behind it. */
-export function ProjectDeck({ content }: ProjectDeckProps) {
+export function ProjectDeck({ content, allProjectsHref }: ProjectDeckProps) {
   const [active, setActive] = useState(0);
   // Card that flies to the back of the stack when moving to the next one.
   const [leaving, setLeaving] = useState<number | null>(null);
@@ -66,7 +69,7 @@ export function ProjectDeck({ content }: ProjectDeckProps) {
         onPointerCancel={() => (swipeStart.current = null)}
         onClickCapture={ignoreClickAfterSwipe}
       >
-        {projects.map(({ id, technologies, repository }, index) => {
+        {projects.map(({ id, slug, technologies, repository }, index) => {
           const { kind, title, text } = content.items[id];
           const isActive = index === active;
 
@@ -82,10 +85,7 @@ export function ProjectDeck({ content }: ProjectDeckProps) {
                 index === leaving && styles.leaving,
               )}
             >
-              <ProjectPreview
-                project={id}
-                caption={isActive ? content.sample : undefined}
-              />
+              <ProjectPreview project={id} />
               <div className="flex min-w-0 flex-1 flex-col justify-center gap-4 px-[22px] py-[26px] sm:p-8 md:p-9 lg:p-10">
                 <div className="flex items-center justify-between gap-3">
                   <p className="text-sm font-medium text-muted">{kind}</p>
@@ -105,17 +105,23 @@ export function ProjectDeck({ content }: ProjectDeckProps) {
                     </li>
                   ))}
                 </ul>
-                {repository && (
-                  <a
-                    href={repository}
-                    target="_blank"
-                    rel="noopener"
+                <div className="mt-1.5 flex items-center gap-5">
+                  <ButtonLink
+                    href={`${allProjectsHref}/${slug}`}
+                    size="sm"
                     tabIndex={isActive ? undefined : -1}
-                    className="mt-1.5 self-start font-bold text-accent underline decoration-[1.5px] underline-offset-4"
                   >
-                    {content.viewOnGithub}
-                  </a>
-                )}
+                    {content.seeProject}
+                    <Icon name="arrow-right" />
+                  </ButtonLink>
+                  <ExternalLink
+                    href={repository}
+                    tabIndex={isActive ? undefined : -1}
+                    aria-label={content.viewOnGithub}
+                  >
+                    GitHub
+                  </ExternalLink>
+                </div>
               </div>
             </article>
           );

@@ -32,24 +32,24 @@ describe("Projects", () => {
     expect(frontCard()).toBe(items.culinaryPlanner.title);
 
     fireEvent.click(next);
-    expect(frontCard()).toBe(items.placeholderOne.title);
+    expect(frontCard()).toBe(items.culinaryApi.title);
     fireEvent.click(next);
-    expect(frontCard()).toBe(items.placeholderTwo.title);
+    expect(frontCard()).toBe(items.portfolio.title);
     fireEvent.click(next);
     expect(frontCard()).toBe(items.culinaryPlanner.title);
 
     fireEvent.click(screen.getByRole("button", { name: "Previous project" }));
-    expect(frontCard()).toBe(items.placeholderTwo.title);
+    expect(frontCard()).toBe(items.portfolio.title);
   });
 
   it("opens a project picked by name", () => {
     const tab = screen.getByRole("button", {
-      name: items.placeholderTwo.title,
+      name: items.portfolio.title,
     });
 
     fireEvent.click(tab);
 
-    expect(frontCard()).toBe(items.placeholderTwo.title);
+    expect(frontCard()).toBe(items.portfolio.title);
     expect(tab).toHaveAttribute("aria-pressed", "true");
   });
 
@@ -58,7 +58,7 @@ describe("Projects", () => {
     expect(frontCard()).toBe(items.culinaryPlanner.title);
 
     swipe(200, 100);
-    expect(frontCard()).toBe(items.placeholderOne.title);
+    expect(frontCard()).toBe(items.culinaryApi.title);
 
     swipe(100, 200);
     expect(frontCard()).toBe(items.culinaryPlanner.title);
