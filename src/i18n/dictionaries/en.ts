@@ -161,9 +161,24 @@ export const en = {
     },
   },
   stack: {
-    eyebrow: "Technologies & tools",
-    title: "My everyday",
-    emphasis: "toolkit.",
+    heading: {
+      eyebrow: "Technologies & tools",
+      title: "My everyday",
+      emphasis: "toolkit.",
+    },
+    groups: {
+      languages: "Languages",
+      frameworks: "Frameworks & libraries",
+      styling: "Styling",
+      api: "APIs & auth",
+      forms: "Forms & validation",
+      testing: "Testing & docs",
+      tools: "Developer tools",
+      design: "Design & workflow",
+      ai: "AI tools",
+    },
+    aiNote:
+      "I use Claude Code to support my daily work: code analysis, refactoring, debugging and implementing new features.",
   },
   contact: {
     eyebrow: "Contact",

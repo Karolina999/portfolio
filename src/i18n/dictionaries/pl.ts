@@ -163,9 +163,24 @@ export const pl: Dictionary = {
     },
   },
   stack: {
-    eyebrow: "Technologie i narzędzia",
-    title: "Mój codzienny",
-    emphasis: "warsztat.",
+    heading: {
+      eyebrow: "Technologie i narzędzia",
+      title: "Mój codzienny",
+      emphasis: "warsztat.",
+    },
+    groups: {
+      languages: "Języki",
+      frameworks: "Frameworki i biblioteki",
+      styling: "Stylowanie",
+      api: "API i autoryzacja",
+      forms: "Formularze i walidacja",
+      testing: "Testy i dokumentacja",
+      tools: "Narzędzia",
+      design: "Design i organizacja pracy",
+      ai: "Narzędzia AI",
+    },
+    aiNote:
+      "Korzystam z Claude Code jako wsparcia w codziennej pracy: przy analizie kodu, refaktoryzacji, debugowaniu i wdrażaniu nowych funkcjonalności.",
   },
   contact: {
     eyebrow: "Kontakt",
