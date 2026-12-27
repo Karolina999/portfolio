@@ -7,8 +7,10 @@ type IntroProps = {
 export function Intro({ content }: IntroProps) {
   return (
     <div className="flex flex-col gap-4">
-      <h1 className="text-4xl font-bold sm:text-6xl">
-        <span className="block text-2xl text-acc">{content.greeting}</span>{" "}
+      <h1 className="font-display text-4xl font-bold tracking-tight sm:text-6xl">
+        <span className="block font-hand text-3xl text-accent">
+          {content.greeting}
+        </span>{" "}
         Karolina Średniawa
       </h1>
       <p className="font-bold">{content.role}</p>

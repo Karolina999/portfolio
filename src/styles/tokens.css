@@ -1,0 +1,143 @@
+/*
+ * Design tokens. The theme is set with `data-theme` and the "about" section
+ * recolors the whole page with `data-tone="about"`. Both live on <html>, but
+ * they work on any element, which Storybook uses to show themes side by side.
+ */
+
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+
+  --bg: #fbfafe;
+  --surface: #ffffff;
+  --ink: #1a1a1f;
+  --muted: #55555f;
+  --line: #e7e3f2;
+  --accent: #6a3fc0;
+  --button: #1a1a1f;
+  --button-ink: #ffffff;
+  --tint: #e9e4fb;
+  --pink: #fbe3ec;
+  --pink-line: #ee7fae;
+  --success: #2fa36b;
+  --highlight: #e0d6ff;
+
+  --blob-a: #ddd4ff;
+  --blob-b: #ffd5e5;
+  --stroke-a: rgb(106 63 192 / 0.2);
+  --stroke-b: rgb(238 110 170 / 0.42);
+
+  --paper: #fffdf8;
+  --paper-back: #efe9fb;
+  --grid: rgb(106 63 192 / 0.08);
+  --polaroid: #ffffff;
+  --note-1: #fff0a6;
+  --note-2: #ffd6e6;
+  --note-3: #dfd6ff;
+  --note-4: #cdf0dd;
+  --note-ink: #1a1a1f;
+  --note-muted: #44444e;
+  --tape-a: rgb(238 127 174 / 0.5);
+  --tape-b: rgb(140 110 255 / 0.38);
+  --photo-filter: none;
+
+  --shadow: 0 16px 48px rgb(26 26 31 / 0.08);
+  --glow: 0 10px 30px rgb(26 26 31 / 0.18);
+  --paper-shadow: 0 24px 60px rgb(26 26 31 / 0.12);
+}
+
+[data-theme="light"][data-tone="about"] {
+  --bg: #f9ccdf;
+  --line: #eda9c6;
+  --accent: #a81f66;
+  --muted: #4a3a44;
+  --tint: #f2b3ce;
+  --pink: #ddd4ff;
+  --pink-line: #d9458f;
+  --highlight: #ffc4dc;
+
+  --blob-a: #f2a3c5;
+  --blob-b: #cfc2ff;
+  --stroke-a: rgb(168 31 102 / 0.34);
+  --stroke-b: rgb(110 80 220 / 0.4);
+
+  --paper-back: #f2b3ce;
+  --grid: rgb(200 60 130 / 0.09);
+  --tape-a: rgb(217 69 143 / 0.5);
+
+  --shadow: 0 16px 44px rgb(120 30 80 / 0.16);
+  --glow: 0 10px 30px rgb(120 30 80 / 0.25);
+  --paper-shadow: 0 26px 60px rgb(120 30 80 / 0.24);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg: #15161c;
+  --surface: #1d1f28;
+  --ink: #f3f2fb;
+  --muted: #b7b9ce;
+  --line: #30323f;
+  --accent: #b9a2ff;
+  --button: #f3f2fb;
+  --button-ink: #15161c;
+  --tint: rgb(185 162 255 / 0.18);
+  --pink: rgb(255 143 199 / 0.2);
+  --pink-line: #ff8fc7;
+  --highlight: rgb(185 162 255 / 0.34);
+
+  --blob-a: rgb(185 162 255 / 0.22);
+  --blob-b: rgb(255 143 199 / 0.22);
+  --stroke-a: rgb(185 162 255 / 0.24);
+  --stroke-b: rgb(255 143 199 / 0.34);
+
+  --paper: #22242f;
+  --paper-back: #1a1c25;
+  --grid: rgb(185 162 255 / 0.07);
+  --polaroid: #eceaf4;
+  --note-1: #f1df86;
+  --note-2: #f4afcd;
+  --note-3: #c7b8ff;
+  --note-4: #a6e2c4;
+  --note-muted: #3a3a44;
+  --tape-a: rgb(255 143 199 / 0.42);
+  --tape-b: rgb(185 162 255 / 0.42);
+  --photo-filter: brightness(0.84) saturate(0.92);
+
+  --shadow: 0 0 0 1px #30323f;
+  --glow: 0 0 36px rgb(185 162 255 / 0.45);
+  --paper-shadow: 0 0 0 1px #30323f, 0 24px 60px rgb(0 0 0 / 0.35);
+}
+
+[data-theme="dark"][data-tone="about"] {
+  --bg: #1c1533;
+  --surface: #271f45;
+  --line: #3d3163;
+  --muted: #c4bedd;
+  --accent: #ff9fcf;
+  --tint: rgb(255 143 199 / 0.16);
+  --highlight: rgb(255 143 199 / 0.32);
+
+  --blob-a: rgb(255 143 199 / 0.2);
+  --stroke-a: rgb(255 143 199 / 0.26);
+
+  --paper: #2b2249;
+  --paper-back: #221a3d;
+  --grid: rgb(255 143 199 / 0.08);
+
+  --shadow: 0 0 0 1px #3d3163;
+  --glow: 0 0 36px rgb(255 143 199 / 0.4);
+  --paper-shadow: 0 0 0 1px #3d3163, 0 24px 60px rgb(0 0 0 / 0.35);
+}
+
+/* Declared last so it mixes the colors of the current theme and tone. */
+:root,
+[data-theme] {
+  --strip: color-mix(in srgb, var(--accent) 20%, var(--paper));
+  --strip-ink: var(--ink);
+}
+
+[data-theme="dark"] {
+  --strip: #e2d8ff;
+  --strip-ink: #1a1a1f;
+}
