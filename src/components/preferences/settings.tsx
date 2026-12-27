@@ -4,7 +4,11 @@ import { useId, type ReactNode } from "react";
 import type { Dictionary } from "@/i18n/dictionaries/en";
 import { cx } from "@/lib/cx";
 import { textSizes } from "@/lib/apply-preferences";
-import { updatePreferences, usePreferences } from "@/lib/preferences";
+import {
+  resetAccessibility,
+  updatePreferences,
+  usePreferences,
+} from "@/lib/preferences";
 import styles from "./settings.module.scss";
 
 type SettingRowProps = {
@@ -16,7 +20,7 @@ export function SettingRow({ label, children }: SettingRowProps) {
   const labelId = useId();
 
   return (
-    <div className="flex min-h-11 items-center justify-between gap-4 border-t border-line font-medium">
+    <div className="flex min-h-[var(--row-height,44px)] items-center justify-between gap-4 border-t border-line font-medium">
       <span id={labelId}>{label}</span>
       {children(labelId)}
     </div>
@@ -56,11 +60,15 @@ type AccessibilitySettingsProps = {
   labels: Dictionary["accessibility"];
 };
 
+/** Titled group of options with a reset, used on desktop and in the menu. */
 export function AccessibilitySettings({ labels }: AccessibilitySettingsProps) {
   const { highContrast, reduceMotion, plainFont, textSize } = usePreferences();
 
   return (
-    <>
+    <div role="group" aria-label={labels.title}>
+      <p className="mb-2.5 font-display text-[19px] font-semibold">
+        {labels.title}
+      </p>
       <SwitchRow
         label={labels.highContrast}
         checked={highContrast}
@@ -94,6 +102,13 @@ export function AccessibilitySettings({ labels }: AccessibilitySettingsProps) {
           </div>
         )}
       </SettingRow>
-    </>
+      <button
+        type="button"
+        className="mt-1.5 cursor-pointer px-0.5 py-2 text-sm font-bold text-accent underline underline-offset-4"
+        onClick={resetAccessibility}
+      >
+        {labels.reset}
+      </button>
+    </div>
   );
 }

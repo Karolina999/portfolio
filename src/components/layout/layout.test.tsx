@@ -79,6 +79,22 @@ describe("Header", () => {
     expect(button).toHaveFocus();
   });
 
+  it("resets accessibility options from the mobile menu", async () => {
+    await userEvent.click(screen.getByRole("button", { name: "Menu" }));
+    const menu = screen.getByRole("dialog", { name: "Menu" });
+    const options = within(menu).getByRole("group", { name: "Accessibility" });
+
+    await userEvent.click(
+      within(options).getByRole("switch", { name: "High contrast" }),
+    );
+    expect(dataset.contrast).toBe("high");
+
+    await userEvent.click(
+      within(options).getByRole("button", { name: "Reset" }),
+    );
+    expect(dataset.contrast).toBe("normal");
+  });
+
   it("closes the mobile menu after choosing a section", async () => {
     await userEvent.click(screen.getByRole("button", { name: "Menu" }));
     const menu = screen.getByRole("dialog", { name: "Menu" });

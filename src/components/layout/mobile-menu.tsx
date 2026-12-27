@@ -66,7 +66,7 @@ export function MobileMenu({ locale, labels }: MobileMenuProps) {
               </a>
             ))}
           </nav>
-          <div className="[&>*]:min-h-[52px] [&>:first-child]:border-t-0">
+          <div className="[--row-height:52px] [&>:first-child]:border-t-0">
             <SettingRow label={menu.language}>
               {() => (
                 <LanguageLinks
@@ -84,6 +84,8 @@ export function MobileMenu({ locale, labels }: MobileMenuProps) {
                 updatePreferences({ theme: dark ? "dark" : "light" })
               }
             />
+          </div>
+          <div className="border-t-[1.5px] border-ink pt-5 [--row-height:52px]">
             <AccessibilitySettings labels={accessibility} />
           </div>
         </div>

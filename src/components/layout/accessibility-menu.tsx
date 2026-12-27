@@ -5,7 +5,6 @@ import { AccessibilitySettings } from "@/components/preferences/settings";
 import { ToggleButton } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
 import type { Dictionary } from "@/i18n/dictionaries/en";
-import { resetAccessibility } from "@/lib/preferences";
 
 type AccessibilityMenuProps = {
   labels: Dictionary["accessibility"];
@@ -51,22 +50,10 @@ export function AccessibilityMenu({ labels }: AccessibilityMenuProps) {
       </ToggleButton>
       <div
         id={panelId}
-        role="group"
-        aria-label={labels.title}
         hidden={!open}
         className="absolute top-[calc(100%+14px)] right-0 w-[300px] rounded-[20px] border-2 border-ink bg-surface px-[18px] pt-[18px] pb-3.5 text-[15px] leading-[1.3] shadow-[4px_4px_0_var(--accent)]"
       >
-        <p className="mb-2.5 font-display text-[19px] font-semibold">
-          {labels.title}
-        </p>
         <AccessibilitySettings labels={labels} />
-        <button
-          type="button"
-          className="mt-1.5 cursor-pointer px-0.5 py-2 text-sm font-bold text-accent underline underline-offset-4"
-          onClick={resetAccessibility}
-        >
-          {labels.reset}
-        </button>
       </div>
     </div>
   );
