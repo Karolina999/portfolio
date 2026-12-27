@@ -1,0 +1,200 @@
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.title {
+  // Leaves room for the role sticker, which sits below the name here.
+  position: relative;
+  padding-bottom: 56px;
+  font-family: var(--font-bricolage), sans-serif;
+  font-size: clamp(56px, 11vw, 160px);
+  font-weight: 700;
+  line-height: 0.9;
+  letter-spacing: -0.045em;
+  white-space: nowrap;
+
+  @media (min-width: 640px) {
+    padding-bottom: 64px;
+  }
+
+  @media (min-width: 1024px) {
+    padding-bottom: 0;
+  }
+}
+
+.greeting {
+  display: block;
+  width: max-content;
+  margin-bottom: 0.08em;
+  font-size: 0.5em;
+  line-height: 1;
+  letter-spacing: 0;
+  transform: rotate(-3deg);
+  transform-origin: 0 100%;
+}
+
+.firstName {
+  display: block;
+  width: max-content;
+
+  // The sticker moves next to the first name.
+  @media (min-width: 1024px) {
+    position: relative;
+  }
+}
+
+.sticker {
+  position: absolute;
+  bottom: 2px;
+  left: 2px;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  width: max-content;
+  padding: 9px 16px 9px 12px;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  background: var(--accent);
+  box-shadow: 4px 4px 0 var(--ink);
+  color: var(--bg);
+  font-family: var(--font-dm-sans), system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1;
+  letter-spacing: 0;
+  transform: rotate(-2deg);
+
+  @media (min-width: 640px) {
+    padding: 10px 18px 10px 14px;
+    font-size: 18px;
+  }
+
+  @media (min-width: 768px) {
+    padding: 11px 20px 11px 16px;
+    font-size: 19px;
+  }
+
+  @media (min-width: 1024px) {
+    top: 0.06em;
+    bottom: auto;
+    left: 100%;
+    margin-left: -0.12em;
+    padding: 12px 22px 12px 18px;
+    font-size: 21px;
+    transform: rotate(7deg);
+  }
+}
+
+.photo {
+  position: absolute;
+  z-index: 1;
+  top: 14px;
+  right: -44px;
+  width: 180px;
+  pointer-events: none;
+
+  @media (min-width: 640px) {
+    position: relative;
+    top: auto;
+    right: auto;
+    flex: 0 0 clamp(180px, 29vw, 220px);
+    width: auto;
+    margin: 28px 16px 28px 0;
+    pointer-events: auto;
+  }
+
+  @media (min-width: 768px) {
+    flex-basis: clamp(240px, 30vw, 320px);
+    margin: 36px 24px 36px 0;
+  }
+
+  @media (min-width: 1024px) {
+    flex: 0 1 380px;
+    min-width: 240px;
+    margin-right: 32px;
+  }
+}
+
+// The blobs follow the pointer; see pointer-parallax.tsx.
+.blobLarge,
+.blobSmall {
+  position: absolute;
+  transition:
+    translate 0.5s ease-out,
+    background-color 0.6s ease;
+}
+
+.blobLarge {
+  top: -17%;
+  left: -48%;
+  width: 160%;
+  height: 130%;
+  border-radius: 58% 42% 47% 53% / 46% 55% 45% 54%;
+  background: var(--blob-a);
+  translate: calc(var(--pointer-x, 0) * 26px) calc(var(--pointer-y, 0) * 18px);
+}
+
+.blobSmall {
+  right: -19%;
+  bottom: -16%;
+  width: 48%;
+  height: 42%;
+  border-radius: 45% 55% 62% 38% / 58% 44% 56% 42%;
+  background: var(--blob-b);
+  translate: calc(var(--pointer-x, 0) * -18px) calc(var(--pointer-y, 0) * -14px);
+}
+
+.orbit {
+  position: absolute;
+  top: -13%;
+  left: -13%;
+  width: 126%;
+  height: 126%;
+  overflow: visible;
+  pointer-events: none;
+  animation: spin 90s linear infinite;
+}
+
+.portrait {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 54% 46% 44% 56% / 48% 53% 47% 52%;
+  background: var(--tint);
+  box-shadow: var(--shadow);
+  filter: var(--photo-filter);
+}
+
+.ring {
+  position: absolute;
+  bottom: -22%;
+  left: -9%;
+  display: none;
+  width: 116px;
+  height: 116px;
+  border-radius: 50%;
+  background: var(--button);
+  box-shadow: var(--glow);
+  color: var(--button-ink);
+
+  @media (min-width: 768px) {
+    display: block;
+  }
+
+  @media (min-width: 1024px) {
+    width: 172px;
+    height: 172px;
+  }
+}
+
+.ringText {
+  display: block;
+  width: 100%;
+  height: 100%;
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  animation: spin 28s linear infinite;
+}

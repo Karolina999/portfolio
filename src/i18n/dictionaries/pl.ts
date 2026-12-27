@@ -35,11 +35,70 @@ export const pl: Dictionary = {
     greeting: "Cześć! Jestem",
     role: "frontend developer",
     text: "Tworzę interfejsy webowe, w których czysty kod spotyka się z dbałością o design.",
+    status: "Szukam pracy",
+    location: "Bielsko-Biała, Polska",
+    seeWork: "Zobacz projekty",
+    getInTouch: "Napisz do mnie",
+    ring: "SZUKAM PRACY ✦ REACT ✦ TYPESCRIPT ✦ NEXT.JS ✦",
   },
   about: {
+    strip: [
+      "React",
+      "TypeScript",
+      "Next.js",
+      "Czysty kod",
+      "Dbałość o detale",
+      "UI/UX",
+      "Tailwind CSS",
+      "Storybook",
+    ],
     eyebrow: "O mnie",
     title: "Kod z",
     emphasis: "wyczuciem estetyki.",
+    lead: "Jestem Frontend Developerką z ponad 4-letnim doświadczeniem komercyjnym w rozwoju aplikacji webowych. Doświadczenie zdobywałam przy rozwoju platformy CI/CD Buddy Works, gdzie specjalizowałam się w React, TypeScript i Next.js.",
+    text: "Szczególną uwagę zwracam na jakość, czytelność i utrzymywalność kodu.",
+    stats: {
+      experience: "lata komercyjnego doświadczenia we frontendzie",
+      english: "angielski, poziom zaawansowany",
+    },
+    photos: {
+      selfie: {
+        caption: "to ja!",
+        alt: "Karolina w różowej czapce na zamglonym szlaku",
+      },
+      dog: {
+        caption: "dobra ekipa",
+        alt: "Karolina w słonecznym ogrodzie z długowłosym owczarkiem",
+      },
+      mountains: {
+        caption: "po godzinach",
+        alt: "Karolina patrząca na wulkan na horyzoncie",
+      },
+    },
+    design: {
+      title: "Zanim pojawił się kod, był design.",
+      text: "Jestem z wykształcenia technikiem cyfrowych procesów graficznych — znam podstawy kompozycji i typografii. To wyczucie wizualnej spójności i detali zostało ze mną w każdym interfejsie, który tworzę.",
+    },
+    notes: [
+      {
+        title: "Samodzielność i odpowiedzialność",
+        text: "Prowadzę zadania od początku do końca.",
+      },
+      {
+        title: "Dbałość o jakość",
+        text: "Dokładne, kompletne i łatwe w utrzymaniu rozwiązania.",
+      },
+      {
+        title: "Wyczucie UI/UX",
+        text: "Zmysł estetyczny w każdym interfejsie.",
+      },
+      {
+        title: "Otwartość na nowe technologie",
+        text: "Narzędzia AI to część mojej codziennej pracy.",
+      },
+    ],
+    previousNote: "Poprzednia notatka",
+    nextNote: "Następna notatka",
   },
   experience: {
     eyebrow: "Doświadczenie",

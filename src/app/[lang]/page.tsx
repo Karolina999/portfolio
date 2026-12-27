@@ -1,12 +1,12 @@
 import { notFound } from "next/navigation";
-import { Intro } from "@/components/intro/intro";
+import { About } from "@/components/about/about";
+import { Hero } from "@/components/hero/hero";
 import { SectionNav } from "@/components/layout/section-nav";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { isLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
 
 const placeholderSections = [
-  "about",
   "experience",
   "projects",
   "stack",
@@ -22,12 +22,8 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
     <>
       <SectionNav label={dictionary.menu.sections} labels={dictionary.nav} />
       <main id="content">
-        <section
-          id="top"
-          className="flex min-h-[min(100vh-250px,700px)] scroll-mt-40 items-center py-12"
-        >
-          <Intro content={dictionary.hero} />
-        </section>
+        <Hero content={dictionary.hero} />
+        <About content={dictionary.about} />
         {/* Headings only; the content of each section comes next. */}
         {placeholderSections.map((id) => (
           <section
