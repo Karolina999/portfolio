@@ -41,7 +41,7 @@ export function AllProjects({
           {content.lead}
         </p>
       </div>
-      <div className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,300px),1fr))] gap-[30px]">
+      <div className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,330px),1fr))] gap-[30px]">
         {projects.map(({ id, slug, technologies, repository }, index) => {
           const { kind, title, text } = labels.items[id];
 
@@ -68,7 +68,7 @@ export function AllProjects({
                     </li>
                   ))}
                 </ul>
-                <div className="mt-auto flex items-center gap-5 pt-2">
+                <div className="mt-auto flex flex-wrap items-center gap-x-4 pt-2">
                   <ButtonLink href={`${href}/${slug}`} size="sm">
                     {labels.seeProject}
                     <span className="sr-only">: {title}</span>

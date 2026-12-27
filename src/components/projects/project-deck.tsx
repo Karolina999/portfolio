@@ -105,14 +105,14 @@ export function ProjectDeck({ content, allProjectsHref }: ProjectDeckProps) {
                     </li>
                   ))}
                 </ul>
-                <div className="mt-1.5 flex items-center gap-5">
+                <div className="mt-1.5 flex flex-wrap items-center gap-x-4 sm:gap-x-5">
                   <ButtonLink
                     href={`${allProjectsHref}/${slug}`}
                     size="sm"
                     tabIndex={isActive ? undefined : -1}
                   >
                     {content.seeProject}
-                    <Icon name="arrow-right" />
+                    <Icon name="arrow-right" className="max-sm:hidden" />
                   </ButtonLink>
                   <ExternalLink
                     href={repository}
