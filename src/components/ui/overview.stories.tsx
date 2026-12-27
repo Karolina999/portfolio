@@ -26,7 +26,7 @@ const swatches = [
 
 type OverviewProps = {
   theme: "light" | "dark";
-  tone?: "vivid";
+  tone?: "paper";
 };
 
 function Overview({ theme, tone }: OverviewProps) {
@@ -106,9 +106,9 @@ export const Light: Story = { args: { theme: "light" } };
 
 export const Dark: Story = { args: { theme: "dark" } };
 
-export const LightPink: Story = { args: { theme: "light", tone: "vivid" } };
+export const LightPaper: Story = { args: { theme: "light", tone: "paper" } };
 
-export const DarkPurple: Story = { args: { theme: "dark", tone: "vivid" } };
+export const DarkInk: Story = { args: { theme: "dark", tone: "paper" } };
 
 export const AllThemes: Story = {
   args: { theme: "light" },
@@ -116,8 +116,8 @@ export const AllThemes: Story = {
     <div className="grid xl:grid-cols-2">
       <Overview theme="light" />
       <Overview theme="dark" />
-      <Overview theme="light" tone="vivid" />
-      <Overview theme="dark" tone="vivid" />
+      <Overview theme="light" tone="paper" />
+      <Overview theme="dark" tone="paper" />
     </div>
   ),
 };

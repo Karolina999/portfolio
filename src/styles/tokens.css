@@ -1,7 +1,8 @@
 /*
- * Design tokens. The theme is set with `data-theme` and the About section
- * recolors the whole page with `data-tone="vivid"`. Both live on <html>, but
- * they work on any element, which Storybook uses to show themes side by side.
+ * Design tokens. The theme is set with `data-theme` and the About section turns
+ * the whole page into paper and ink with `data-tone="paper"`. Both live on
+ * <html>, but they work on any element, which Storybook uses to show themes
+ * side by side.
  */
 
 :root,
@@ -46,28 +47,36 @@
   --paper-shadow: 0 24px 60px rgb(26 26 31 / 0.12);
 }
 
-[data-theme="light"][data-tone="vivid"] {
-  --bg: #f9ccdf;
-  --line: #eda9c6;
-  --accent: #a81f66;
-  --muted: #4a3a44;
-  --tint: #f2b3ce;
-  --pink: #ddd4ff;
-  --pink-line: #d9458f;
-  --highlight: #ffc4dc;
+[data-theme="light"][data-tone="paper"] {
+  --bg: #efe5d0;
+  --surface: #fffaf0;
+  --ink: #1c2547;
+  --muted: #4b5170;
+  --line: #d9cbb0;
+  --accent: #2a3fa0;
+  --button: #1c2547;
+  --tint: #dfe2f0;
+  --pink: #f6d9d2;
+  --pink-line: #d4574e;
+  --highlight: #ffe48a;
 
-  --blob-a: #f2a3c5;
-  --blob-b: #cfc2ff;
-  --stroke-a: rgb(168 31 102 / 0.34);
-  --stroke-b: rgb(110 80 220 / 0.4);
+  --blob-a: #e3d3b2;
+  --blob-b: #cdd6ee;
+  --stroke-a: rgb(42 63 160 / 0.22);
+  --stroke-b: rgb(150 112 60 / 0.32);
 
-  --paper-back: #f2b3ce;
-  --grid: rgb(200 60 130 / 0.09);
-  --tape-a: rgb(217 69 143 / 0.5);
+  --paper: #fffbf0;
+  --paper-back: #e2d3b3;
+  --grid: rgb(42 63 160 / 0.1);
+  --polaroid: #fffdf7;
+  --tape-a: rgb(212 87 78 / 0.4);
+  --tape-b: rgb(196 164 104 / 0.5);
+  --strip: #1c2547;
+  --strip-ink: #fffbf0;
 
-  --shadow: 0 16px 44px rgb(120 30 80 / 0.16);
-  --glow: 0 10px 30px rgb(120 30 80 / 0.25);
-  --paper-shadow: 0 26px 60px rgb(120 30 80 / 0.24);
+  --shadow: 0 16px 44px rgb(90 66 24 / 0.16);
+  --glow: 0 10px 30px rgb(90 66 24 / 0.25);
+  --paper-shadow: 0 26px 60px rgb(90 66 24 / 0.24);
 }
 
 [data-theme="dark"] {
@@ -109,25 +118,36 @@
   --paper-shadow: 0 0 0 1px #30323f, 0 24px 60px rgb(0 0 0 / 0.35);
 }
 
-[data-theme="dark"][data-tone="vivid"] {
-  --bg: #1c1533;
-  --surface: #271f45;
-  --line: #3d3163;
-  --muted: #c4bedd;
-  --accent: #ff9fcf;
-  --tint: rgb(255 143 199 / 0.16);
-  --highlight: rgb(255 143 199 / 0.32);
+[data-theme="dark"][data-tone="paper"] {
+  --bg: #0f1830;
+  --surface: #18233f;
+  --ink: #f4efe2;
+  --muted: #b9c0d6;
+  --line: #2b395e;
+  --accent: #9db4ff;
+  --button: #f4efe2;
+  --button-ink: #0f1830;
+  --tint: rgb(157 180 255 / 0.17);
+  --pink: rgb(255 150 130 / 0.2);
+  --pink-line: #ff9585;
+  --highlight: rgb(255 220 120 / 0.3);
 
-  --blob-a: rgb(255 143 199 / 0.2);
-  --stroke-a: rgb(255 143 199 / 0.26);
+  --blob-a: rgb(157 180 255 / 0.17);
+  --blob-b: rgb(255 214 140 / 0.15);
+  --stroke-a: rgb(157 180 255 / 0.26);
+  --stroke-b: rgb(255 214 140 / 0.26);
 
-  --paper: #2b2249;
-  --paper-back: #221a3d;
-  --grid: rgb(255 143 199 / 0.08);
+  --paper: #1a2644;
+  --paper-back: #131d38;
+  --grid: rgb(157 180 255 / 0.1);
+  --tape-a: rgb(255 150 130 / 0.5);
+  --tape-b: rgb(226 194 130 / 0.5);
+  --strip: #f4e6c4;
+  --strip-ink: #1c2547;
 
-  --shadow: 0 0 0 1px #3d3163;
-  --glow: 0 0 36px rgb(255 143 199 / 0.4);
-  --paper-shadow: 0 0 0 1px #3d3163, 0 24px 60px rgb(0 0 0 / 0.35);
+  --shadow: 0 0 0 1px #2b395e;
+  --glow: 0 0 36px rgb(157 180 255 / 0.35);
+  --paper-shadow: 0 0 0 1px #2b395e, 0 24px 60px rgb(0 0 0 / 0.35);
 }
 
 /* High contrast, chosen by the visitor or by the system. */

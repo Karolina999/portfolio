@@ -20,15 +20,15 @@ export function SectionNav({ label, labels }: SectionNavProps) {
   const [fade, setFade] = useState({ start: false, end: false });
 
   // The About section recolors the whole page while it is being read.
-  const vivid = active === "about" && !reduceMotion;
+  const paperTone = active === "about" && !reduceMotion;
   useEffect(() => {
-    if (!vivid) return;
+    if (!paperTone) return;
     const { dataset } = document.documentElement;
-    dataset.tone = "vivid";
+    dataset.tone = "paper";
     return () => {
       delete dataset.tone;
     };
-  }, [vivid]);
+  }, [paperTone]);
 
   // Keeps the current link in view where the row scrolls sideways.
   useEffect(() => {
