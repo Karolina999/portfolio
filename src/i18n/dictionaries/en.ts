@@ -68,9 +68,9 @@ export const en = {
         caption: "best company",
         alt: "Karolina in a sunny garden with a long-haired shepherd dog",
       },
-      mountains: {
+      rocks: {
         caption: "off the clock",
-        alt: "Karolina looking at a volcano on the horizon",
+        alt: "Karolina standing on volcanic rocks under a blue sky",
       },
     },
     design: {

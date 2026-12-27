@@ -1,13 +1,13 @@
 import Image from "next/image";
 import dog from "@/assets/photos/dog.webp";
-import mountains from "@/assets/photos/mountains.webp";
+import rocks from "@/assets/photos/rocks.webp";
 import selfie from "@/assets/photos/selfie.webp";
 import type { Dictionary } from "@/i18n/dictionaries/en";
 import styles from "./photo-pile.module.scss";
 
-const sources = { selfie, dog, mountains };
+const sources = { selfie, dog, rocks };
 
-const order = ["selfie", "dog", "mountains"] as const;
+const order = ["selfie", "dog", "rocks"] as const;
 
 type PhotoPileProps = {
   photos: Dictionary["about"]["photos"];

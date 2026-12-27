@@ -70,9 +70,9 @@ export const pl: Dictionary = {
         caption: "dobra ekipa",
         alt: "Karolina w słonecznym ogrodzie z długowłosym owczarkiem",
       },
-      mountains: {
+      rocks: {
         caption: "po godzinach",
-        alt: "Karolina patrząca na wulkan na horyzoncie",
+        alt: "Karolina na wulkanicznych skałach pod błękitnym niebem",
       },
     },
     design: {
