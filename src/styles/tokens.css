@@ -1,6 +1,6 @@
 /*
- * Design tokens. The theme is set with `data-theme` and the About section turns
- * the whole page into paper and notes with `data-tone="paper"`. Both live on
+ * Design tokens. The theme is set with `data-theme` and the Toolkit section
+ * recolors the whole page with `data-tone="spotlight"`. Both live on
  * <html>, but they work on any element, which Storybook uses to show themes
  * side by side.
  */
@@ -28,63 +28,24 @@
   --stroke-a: rgb(106 63 192 / 0.2);
   --stroke-b: rgb(238 110 170 / 0.42);
 
-  --paper: #fffdf8;
-  --paper-back: #efe9fb;
-  --grid: rgb(106 63 192 / 0.08);
-  /* Fine texture of the page and the notebook, only in the paper tone. */
-  --page-grain: none;
-  --paper-grain: none;
-  --polaroid: #ffffff;
-  --note-1: #fff0a6;
-  --note-2: #ffd6e6;
-  --note-3: #dfd6ff;
-  --note-4: #cdf0dd;
-  --note-ink: #1a1a1f;
-  --note-muted: #44444e;
-  --tape-a: rgb(238 127 174 / 0.5);
-  --tape-b: rgb(140 110 255 / 0.38);
-  --photo-filter: none;
-
-  --shadow: 0 16px 48px rgb(26 26 31 / 0.08);
-  --glow: 0 10px 30px rgb(26 26 31 / 0.18);
-  --paper-shadow: 0 24px 60px rgb(26 26 31 / 0.12);
-}
-
-[data-theme="light"][data-tone="paper"] {
-  --bg: #ddd3fb;
-  --surface: #fffefa;
-  --ink: #1c1a1f;
-  --muted: #4c4753;
-  --line: #c3b4ee;
-  --button: #1c1a1f;
-  --tint: #ebe4fd;
-  --pink: #ffd5e5;
-  --pink-line: #e8619b;
-  --highlight: #ffc0da;
-
-  --blob-a: #c9b9ff;
-  --blob-b: #ffc6dd;
-  --stroke-a: rgb(106 63 192 / 0.3);
-  --stroke-b: rgb(232 97 155 / 0.5);
-
   --paper: #fcfaf0;
   --paper-back: #f08fb8;
-  --grid: rgb(106 63 192 / 0.1);
-  --page-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .24 0 0 0 0 .12 0 0 0 .12 0'/%3E%3C/filter%3E%3Crect width='260' height='260' filter='url(%23n)'/%3E%3C/svg%3E");
+  --grid: rgb(106 63 192 / 0.08);
   --paper-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .24 0 0 0 0 .12 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='260' height='260' filter='url(%23n)'/%3E%3C/svg%3E");
   --polaroid: #fffefa;
   --note-1: #ffe873;
   --note-2: #ffb5d3;
   --note-3: #cbbaff;
   --note-4: #aeeccb;
+  --note-ink: #1a1a1f;
+  --note-muted: #44444e;
   --tape-a: rgb(240 110 165 / 0.6);
   --tape-b: rgb(130 95 235 / 0.5);
-  --strip: #6a3fc0;
-  --strip-ink: #fffaf0;
+  --photo-filter: none;
 
-  --shadow: 0 14px 34px rgb(70 40 140 / 0.16);
-  --glow: 0 10px 30px rgb(70 40 140 / 0.25);
-  --paper-shadow: 0 22px 48px rgb(70 40 140 / 0.28);
+  --shadow: 0 16px 48px rgb(26 26 31 / 0.08);
+  --glow: 0 10px 30px rgb(26 26 31 / 0.18);
+  --paper-shadow: 0 24px 60px rgb(26 26 31 / 0.12);
 }
 
 [data-theme="dark"] {
@@ -109,16 +70,17 @@
   --stroke-b: rgb(255 143 199 / 0.34);
 
   --paper: #22242f;
-  --paper-back: #1a1c25;
+  --paper-back: #c05a92;
   --grid: rgb(185 162 255 / 0.07);
+  --paper-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .03' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .08 0'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23n)'/%3E%3C/svg%3E");
   --polaroid: #eceaf4;
   --note-1: #f1df86;
   --note-2: #f4afcd;
   --note-3: #c7b8ff;
   --note-4: #a6e2c4;
   --note-muted: #3a3a44;
-  --tape-a: rgb(255 143 199 / 0.42);
-  --tape-b: rgb(185 162 255 / 0.42);
+  --tape-a: rgb(255 143 199 / 0.62);
+  --tape-b: rgb(175 150 255 / 0.65);
   --photo-filter: brightness(0.84) saturate(0.92);
 
   --shadow: 0 0 0 1px #30323f;
@@ -126,7 +88,13 @@
   --paper-shadow: 0 0 0 1px #30323f, 0 24px 60px rgb(0 0 0 / 0.35);
 }
 
-[data-theme="dark"][data-tone="paper"] {
+/*
+ * The Toolkit section recolors the page while it is being read: night in the
+ * light theme and berry in the dark one, which is already close to night.
+ */
+[data-theme="light"][data-tone="spotlight"] {
+  color-scheme: dark;
+
   --bg: #1c1533;
   --surface: #271f45;
   --ink: #f8f4ec;
@@ -135,31 +103,44 @@
   --accent: #c3aeff;
   --button: #f8f4ec;
   --button-ink: #1c1533;
-  --tint: rgb(195 174 255 / 0.2);
-  --highlight: rgb(255 143 199 / 0.42);
+  --tint: #3a2f63;
+  --pink: #4a2b55;
+  --pink-line: #ff8fc7;
+  --highlight: #5b4a93;
 
-  --blob-a: rgb(255 143 199 / 0.2);
-  --blob-b: rgb(185 162 255 / 0.22);
-  --stroke-a: rgb(255 143 199 / 0.26);
-  --stroke-b: rgb(185 162 255 / 0.34);
+  --blob-a: #33265e;
+  --blob-b: #4a2b55;
+  --stroke-a: rgb(255 143 199 / 0.3);
+  --stroke-b: rgb(185 162 255 / 0.38);
 
   --paper: #2c2448;
-  --paper-back: #c05a92;
-  --grid: rgb(248 244 236 / 0.05);
-  --paper-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .03' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .08 0'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23n)'/%3E%3C/svg%3E");
-  --polaroid: #f8f4ec;
-  --note-1: #ffe873;
-  --note-2: #ffb5d3;
-  --note-3: #cbbaff;
-  --note-4: #aeeccb;
-  --tape-a: rgb(255 143 199 / 0.62);
-  --tape-b: rgb(175 150 255 / 0.65);
-  --strip: #ffb5d3;
-  --strip-ink: #1c1a1f;
 
   --shadow: 0 0 0 1px #43366e;
-  --glow: 0 0 36px rgb(255 143 199 / 0.4);
-  --paper-shadow: 0 24px 60px rgb(0 0 0 / 0.4);
+  --glow: 0 0 36px rgb(195 174 255 / 0.4);
+}
+[data-theme="dark"][data-tone="spotlight"] {
+  --bg: #4d1b3d;
+  --surface: #5e274c;
+  --ink: #fff6f0;
+  --muted: #efcfdf;
+  --line: #8a4a72;
+  --accent: #ffb5d3;
+  --button: #fff6f0;
+  --button-ink: #4d1b3d;
+  --tint: #6f325b;
+  --pink: #8d3a6b;
+  --pink-line: #ff9fcb;
+  --highlight: #8d3a6b;
+
+  --blob-a: #64264f;
+  --blob-b: #5b2a5e;
+  --stroke-a: rgb(255 181 211 / 0.28);
+  --stroke-b: rgb(255 181 211 / 0.36);
+
+  --paper: #5e274c;
+
+  --shadow: 0 0 0 1px #8a4a72;
+  --glow: 0 0 36px rgb(255 181 211 / 0.35);
 }
 
 /* High contrast, chosen by the visitor or by the system. */
@@ -175,7 +156,6 @@
   --blob-a: transparent;
   --blob-b: transparent;
   --grid: transparent;
-  --page-grain: none;
   --paper-grain: none;
 }
 

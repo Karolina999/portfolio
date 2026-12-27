@@ -15,20 +15,20 @@ type SectionNavProps = {
 
 export function SectionNav({ label, labels }: SectionNavProps) {
   const active = useActiveSection();
-  const { reduceMotion } = usePreferences();
+  const { reduceMotion, highContrast } = usePreferences();
   const scrollerRef = useRef<HTMLDivElement>(null);
   const [fade, setFade] = useState({ start: false, end: false });
 
-  // The About section recolors the whole page while it is being read.
-  const paperTone = active === "about" && !reduceMotion;
+  // The Toolkit section recolors the whole page while it is being read.
+  const spotlight = active === "stack" && !reduceMotion && !highContrast;
   useEffect(() => {
-    if (!paperTone) return;
+    if (!spotlight) return;
     const { dataset } = document.documentElement;
-    dataset.tone = "paper";
+    dataset.tone = "spotlight";
     return () => {
       delete dataset.tone;
     };
-  }, [paperTone]);
+  }, [spotlight]);
 
   // Keeps the current link in view where the row scrolls sideways.
   useEffect(() => {
