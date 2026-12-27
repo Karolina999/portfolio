@@ -59,3 +59,27 @@ export function IconButton({ icon, className, ...props }: IconButtonProps) {
     </button>
   );
 }
+
+type ToggleButtonProps = ComponentProps<"button"> & {
+  shadow?: "pink" | "accent";
+};
+
+/** Round header control that tilts on hover. */
+export function ToggleButton({
+  shadow = "pink",
+  className,
+  ...props
+}: ToggleButtonProps) {
+  return (
+    <button
+      type="button"
+      className={cx(
+        styles.toggle,
+        styles.round,
+        shadow === "accent" && styles.accentShadow,
+        className,
+      )}
+      {...props}
+    />
+  );
+}
