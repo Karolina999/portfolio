@@ -101,9 +101,38 @@ export const pl: Dictionary = {
     nextNote: "Następna notatka",
   },
   experience: {
-    eyebrow: "Doświadczenie",
-    title: "Moja droga",
-    emphasis: "do tej pory.",
+    heading: {
+      eyebrow: "Doświadczenie",
+      title: "Moja droga",
+      emphasis: "do tej pory.",
+    },
+    job: {
+      place: "Buddy Works · Bielsko-Biała, Polska",
+      note: "pół etatu do 02.2023 w trakcie studiów, potem pełny etat",
+      dutiesTitle: "Czym się zajmowałam",
+      lead: "Rozwój głównej aplikacji platformy CI/CD Buddy Works oraz strony dokumentacyjnej.",
+      duties: [
+        "Implementacja nowych funkcjonalności, widoków i komponentów interfejsu w React i TypeScript na podstawie wymagań oraz projektów w Figmie.",
+        "Tworzenie responsywnych interfejsów w SCSS i Tailwind CSS, zintegrowanych z REST API.",
+        "Udział w migracji dokumentacji Next.js z Pages Router do App Router.",
+        "Testy jednostkowe w Jest oraz dokumentowanie komponentów w Storybook.",
+        "Refaktoryzacja kodu oraz współpraca z zespołami backendowymi, UX/UI i QA.",
+      ],
+    },
+    university: {
+      kind: "Studia",
+      title: "Informatyka – studia inżynierskie",
+      text: "Akademia Techniczno-Humanistyczna w Bielsku-Białej. Specjalność: Inżynieria oprogramowania.",
+      note: "Od 2023 r. uczelnia działa pod nazwą Uniwersytet Bielsko-Bialski.",
+      thesis: "Praca inżynierska: Culinary Planner",
+      grade: "5,0",
+      gradeLabel: "ocena końcowa",
+    },
+    school: {
+      kind: "Technikum",
+      title: "Technik cyfrowych procesów graficznych",
+      text: "Bielska Szkoła Przemysłowa. Podstawy projektowania graficznego, kompozycji i typografii.",
+    },
   },
   projects: {
     eyebrow: "Wybrane projekty",

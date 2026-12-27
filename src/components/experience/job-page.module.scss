@@ -1,0 +1,145 @@
+// The text has to sit on the ruled lines, so everything follows --line-height.
+.sheet {
+  --line-height: 28px;
+  --margin: 12px;
+
+  position: relative;
+  padding: 28px 18px 28px 26px;
+  border-radius: 3px;
+  background-color: var(--paper);
+  background-image: repeating-linear-gradient(
+    transparent 0,
+    transparent calc(var(--line-height) - 1px),
+    var(--line) calc(var(--line-height) - 1px),
+    var(--line) var(--line-height)
+  );
+  background-position: 0 -5px;
+  box-shadow: var(--paper-shadow);
+  font-size: 16px;
+  line-height: var(--line-height);
+  transform: rotate(0.4deg);
+
+  // An element stays smooth when rotated; a thin gradient does not.
+  &::before {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    left: var(--margin);
+    width: 1.5px;
+    background: var(--pink-line);
+  }
+
+  @media (min-width: 640px) {
+    --line-height: 32px;
+    --margin: 33px;
+
+    padding: 32px 22px 32px 50px;
+    background-position: 0 -6px;
+    font-size: 17px;
+  }
+
+  @media (min-width: 1024px) {
+    --margin: 67px;
+
+    padding: 32px 40px 32px 92px;
+  }
+
+  // Tailwind sets a line height together with some font sizes.
+  h3,
+  h4 {
+    line-height: var(--line-height);
+  }
+}
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 0 14px;
+  margin-bottom: var(--line-height);
+
+  @media (min-width: 1024px) {
+    align-items: center;
+    gap: 0 18px;
+    min-height: 64px;
+  }
+}
+
+.logo {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  margin-top: 6px;
+
+  @media (min-width: 640px) {
+    width: 46px;
+    height: 46px;
+    margin-top: 5px;
+  }
+
+  @media (min-width: 1024px) {
+    width: 54px;
+    height: 54px;
+    margin-top: 0;
+  }
+}
+
+.title {
+  font-family: var(--font-bricolage), sans-serif;
+  font-size: 22px;
+  font-weight: 600;
+
+  @media (min-width: 640px) {
+    font-size: 25px;
+  }
+
+  @media (min-width: 768px) {
+    font-size: 26px;
+  }
+
+  @media (min-width: 1024px) {
+    font-size: 28px;
+  }
+}
+
+.note {
+  display: flex;
+  flex: 1 1 100%;
+  align-items: center;
+  gap: 8px;
+  font-size: 21px;
+  font-weight: 700;
+  line-height: var(--line-height);
+  transform: rotate(-1.5deg);
+  transform-origin: 0 50%;
+
+  @media (min-width: 640px) {
+    font-size: 22px;
+  }
+
+  @media (min-width: 1024px) {
+    flex: none;
+    max-width: 330px;
+    margin-left: 14px;
+    line-height: 1.05;
+    transform: rotate(-3deg);
+    transform-origin: center;
+  }
+}
+
+.arrow {
+  flex: none;
+  width: 36px;
+  height: 29px;
+  // Puts the tip below the middle of the logo.
+  margin-left: 8px;
+  translate: 0 -14px;
+
+  @media (min-width: 640px) {
+    translate: none;
+  }
+
+  @media (min-width: 1024px) {
+    margin-left: 0;
+  }
+}

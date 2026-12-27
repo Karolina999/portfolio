@@ -1,0 +1,117 @@
+.paper {
+  padding: 9px;
+  border-radius: 3px;
+  background: var(--paper);
+  box-shadow: var(--paper-shadow);
+
+  @media (min-width: 1024px) {
+    padding: 12px;
+  }
+}
+
+.frame {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  padding: 22px 20px;
+  border: 1.5px solid var(--ink);
+  outline: 1px solid var(--ink);
+  outline-offset: -7px;
+
+  @media (min-width: 1024px) {
+    gap: 20px 32px;
+    padding: 32px 36px;
+  }
+}
+
+.compact {
+  @media (min-width: 1024px) {
+    padding: 26px 30px;
+  }
+}
+
+// Below 1024px the logo shares a row with the first line only, and the rest
+// of the text takes the full width.
+.content {
+  display: grid;
+  flex: 1 1 100%;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 12px 14px;
+
+  @media (min-width: 1024px) {
+    display: flex;
+    flex: 999 1 380px;
+    align-items: flex-start;
+    gap: 24px;
+    min-width: 0;
+  }
+}
+
+.text {
+  display: contents;
+
+  > * {
+    grid-column: 1 / -1;
+  }
+
+  > :first-child {
+    grid-area: 1 / 2;
+  }
+
+  > a {
+    justify-self: start;
+  }
+
+  @media (min-width: 1024px) {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+}
+
+.logo {
+  grid-area: 1 / 1;
+  flex: none;
+  width: 48px;
+  height: 48px;
+  border: 1.5px solid var(--ink);
+  border-radius: 50%;
+  background: #fff;
+  object-fit: cover;
+
+  @media (min-width: 1024px) {
+    width: 68px;
+    height: 68px;
+  }
+}
+
+.largeLogo {
+  border: 0;
+
+  @media (min-width: 1024px) {
+    width: 88px;
+    height: 88px;
+  }
+}
+
+.title {
+  font-family: var(--font-bricolage), sans-serif;
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.2;
+
+  @media (min-width: 640px) {
+    font-size: 24px;
+  }
+
+  @media (min-width: 1024px) {
+    font-size: 26px;
+
+    .compact & {
+      font-size: 24px;
+    }
+  }
+}
