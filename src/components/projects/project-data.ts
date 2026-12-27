@@ -15,12 +15,13 @@ export const projects: ProjectData[] = [
     technologies: ["React", "Next.js", "TypeScript", "PrimeReact"],
     repository: "https://github.com/Karolina999/culinary-front",
   },
+  // Placeholders until the next projects are chosen.
   {
-    id: "buddyPlatform",
-    technologies: ["React", "TypeScript", "SCSS", "Jest", "Storybook"],
+    id: "placeholderOne",
+    technologies: ["Lorem", "Ipsum", "Dolor"],
   },
   {
-    id: "buddyDocs",
-    technologies: ["Next.js", "App Router", "Tailwind CSS"],
+    id: "placeholderTwo",
+    technologies: ["Lorem", "Ipsum"],
   },
 ];

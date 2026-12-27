@@ -1,59 +1,28 @@
+import Image, { type StaticImageData } from "next/image";
 import type { ReactNode } from "react";
+import culinaryPlanner from "@/assets/projects/culinary-planner.webp";
 import { cx } from "@/lib/cx";
 import type { ProjectId } from "./project-data";
 import styles from "./project-preview.module.scss";
 
-function MealPlanSketch() {
-  const planned = [1, 8, 12];
-
+function GallerySketch() {
   return (
     <div className="flex flex-col gap-3 p-4">
-      <div className="flex items-center justify-between">
-        <div className="h-3 w-[38%] rounded-md bg-ink" />
-        <div className="h-[22px] w-[62px] rounded-full bg-accent" />
-      </div>
-      <div className="grid grid-cols-5 gap-2">
-        {Array.from({ length: 15 }, (_, day) => (
-          <div
-            key={day}
-            className={cx(
-              "h-10 rounded-[10px]",
-              planned.includes(day) ? "bg-pink-line" : "bg-tint",
-            )}
-          />
+      <div className="h-3 w-[44%] rounded-md bg-ink" />
+      <div className="grid grid-cols-3 gap-2.5">
+        {["bg-accent", "bg-tint", "bg-pink-line"].map((color) => (
+          <div key={color} className="flex flex-col gap-2">
+            <div className={`h-[70px] rounded-[10px] ${color}`} />
+            <div className="h-2 rounded-sm bg-line" />
+            <div className="h-2 w-3/5 rounded-sm bg-line" />
+          </div>
         ))}
       </div>
     </div>
   );
 }
 
-function PipelineSketch() {
-  const step = "size-[38px] flex-none";
-  const action = `${step} rounded-xl border-[1.5px] border-accent bg-tint`;
-  const connector = <div className="h-[3px] max-w-9 flex-1 bg-accent" />;
-
-  return (
-    <div className="flex flex-col gap-3.5 p-4">
-      <div className="h-3 w-[44%] rounded-md bg-ink" />
-      <div className="flex items-center justify-center py-[18px]">
-        <div className={`${step} rounded-full bg-accent`} />
-        {connector}
-        <div className={action} />
-        {connector}
-        <div className={action} />
-        {connector}
-        <div className={`${step} rounded-full border-3 border-accent`} />
-      </div>
-      <div className="flex gap-2">
-        <div className="h-2 flex-1 rounded-sm bg-line" />
-        <div className="h-2 flex-2 rounded-sm bg-line" />
-        <div className="h-2 flex-1 rounded-sm bg-pink-line" />
-      </div>
-    </div>
-  );
-}
-
-function DocsSketch() {
+function ArticleSketch() {
   return (
     <div className="flex gap-3.5 p-4">
       <div className="flex w-[26%] flex-none flex-col gap-[9px]">
@@ -75,25 +44,38 @@ function DocsSketch() {
   );
 }
 
-const sketches: Record<ProjectId, ReactNode> = {
-  culinaryPlanner: <MealPlanSketch />,
-  buddyPlatform: <PipelineSketch />,
-  buddyDocs: <DocsSketch />,
+const screenshots: Partial<Record<ProjectId, StaticImageData>> = {
+  culinaryPlanner,
+};
+
+const sketches: Partial<Record<ProjectId, ReactNode>> = {
+  placeholderOne: <GallerySketch />,
+  placeholderTwo: <ArticleSketch />,
 };
 
 type ProjectPreviewProps = {
   project: ProjectId;
+  /** Shown only with a drawing. */
   caption?: string;
+  /** Short version for the cards on the projects page. */
+  compact?: boolean;
 };
 
-/** Simplified drawing of the project in a browser window. */
-export function ProjectPreview({ project, caption }: ProjectPreviewProps) {
+/** Browser window with a screenshot of the project, or a drawing if there is none. */
+export function ProjectPreview({
+  project,
+  caption,
+  compact,
+}: ProjectPreviewProps) {
+  const screenshot = screenshots[project];
+
   return (
     <div
       aria-hidden="true"
       className={cx(
         styles.preview,
-        project === "buddyPlatform" ? "bg-blob-b" : "bg-blob-a",
+        compact && styles.compact,
+        project === "placeholderOne" ? "bg-blob-b" : "bg-blob-a",
       )}
     >
       <div className={styles.window}>
@@ -103,10 +85,26 @@ export function ProjectPreview({ project, caption }: ProjectPreviewProps) {
           <i className={styles.dot} />
           <span className="ml-2 h-[9px] flex-1 rounded-[5px] bg-line" />
         </div>
-        {sketches[project]}
+        {screenshot ? (
+          <Image
+            src={screenshot}
+            alt=""
+            sizes="380px"
+            loading={compact ? "eager" : "lazy"}
+            draggable={false}
+            className="block h-auto w-full"
+          />
+        ) : (
+          sketches[project]
+        )}
       </div>
-      {caption && (
-        <p className="absolute right-4 bottom-2.5 -rotate-3 rounded-lg bg-surface px-2 font-hand text-lg leading-tight font-bold lg:bg-transparent lg:p-0 lg:text-xl lg:opacity-70">
+      {caption && !screenshot && (
+        <p
+          className={cx(
+            "absolute right-4 bottom-2.5 -rotate-3 rounded-lg bg-surface px-2 font-hand text-lg leading-tight font-bold",
+            !compact && "lg:bg-transparent lg:p-0 lg:text-xl lg:opacity-70",
+          )}
+        >
           {caption}
         </p>
       )}

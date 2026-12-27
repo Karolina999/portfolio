@@ -11,6 +11,8 @@ import { preferencesScript } from "@/lib/apply-preferences";
 import { fontVariables } from "@/styles/fonts";
 import "../globals.css";
 
+const siteName = "Karolina Średniawa";
+
 export const dynamicParams = false;
 
 export function generateStaticParams() {
@@ -22,7 +24,11 @@ export async function generateMetadata({
 }: LayoutProps<"/[lang]">): Promise<Metadata> {
   const { lang } = await params;
   if (!isLocale(lang)) notFound();
-  return getDictionary(lang).meta;
+  const { title, description } = getDictionary(lang).meta;
+  return {
+    title: { default: title, template: `%s | ${siteName}` },
+    description,
+  };
 }
 
 export default async function RootLayout({

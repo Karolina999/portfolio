@@ -44,6 +44,23 @@
   }
 }
 
+.compact {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  height: 240px;
+  min-height: 0;
+  padding: 20px 26px 36px;
+  border-bottom: 2px solid var(--ink);
+
+  .window {
+    position: static;
+    width: 100%;
+    transform: rotate(-1.5deg) scale(0.84);
+  }
+}
+
 .dot {
   width: 9px;
   height: 9px;
