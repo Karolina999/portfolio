@@ -1,0 +1,176 @@
+.card {
+  --radius: 32px;
+
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  gap: 30px;
+  padding: 36px 22px;
+  border-radius: var(--radius);
+
+  // Tilted pink sheet underneath.
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    border: 1.5px solid var(--pink-line);
+    border-radius: var(--radius);
+    background: var(--pink);
+    transform: rotate(1.3deg);
+  }
+
+  // Background of the card itself. The tint is see-through in dark themes, so
+  // it needs a solid colour below to hide the sheet and keep texts readable.
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: var(--radius);
+    background: linear-gradient(var(--tint), var(--tint)) var(--bg);
+  }
+
+  @media (min-width: 640px) {
+    gap: 36px;
+    padding: 48px 32px;
+  }
+
+  @media (min-width: 768px) {
+    gap: 40px;
+    padding: 56px 40px;
+  }
+
+  @media (min-width: 1024px) {
+    --radius: 48px;
+
+    grid-template-columns: minmax(0, 5fr) minmax(0, 8fr);
+    gap: 48px 56px;
+    padding: 72px 64px;
+  }
+
+  @media (min-width: 1280px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 48px 64px;
+  }
+}
+
+.decoration {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.square,
+.circle {
+  position: absolute;
+}
+
+.square {
+  top: 9px;
+  right: 22px;
+  width: 12px;
+  height: 12px;
+  background: var(--ink);
+  transform: rotate(18deg);
+
+  @media (min-width: 640px) {
+    top: 14px;
+    right: 30px;
+    width: 14px;
+    height: 14px;
+  }
+
+  @media (min-width: 1024px) {
+    top: 44px;
+    right: auto;
+    left: 47%;
+  }
+}
+
+.circle {
+  top: 17px;
+  right: 44px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--accent);
+
+  @media (min-width: 640px) {
+    top: 24px;
+    right: 56px;
+    width: 16px;
+    height: 16px;
+  }
+
+  @media (min-width: 1024px) {
+    top: 84px;
+    right: auto;
+    left: 40%;
+  }
+}
+
+.title {
+  font-family: var(--font-bricolage), sans-serif;
+  font-size: 34px;
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+
+  @media (min-width: 640px) {
+    font-size: clamp(40px, 5vw, 68px);
+  }
+}
+
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 2px 16px;
+  min-height: 66px;
+  padding: 12px 4px;
+  border-top: 1.5px solid var(--ink);
+
+  @media (min-width: 640px) {
+    grid-template-columns: 92px minmax(0, 1fr) auto;
+    gap: 16px;
+    padding: 0 4px;
+  }
+}
+
+.label {
+  grid-column: 1 / -1;
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+
+  @media (min-width: 640px) {
+    grid-column: auto;
+  }
+}
+
+.value {
+  font-family: var(--font-bricolage), sans-serif;
+  font-weight: 600;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.arrow {
+  transition: translate 0.25s ease;
+}
+
+a.value:hover,
+a.row:hover .value {
+  color: var(--accent);
+}
+
+a.row:hover .arrow {
+  translate: 4px -4px;
+}
