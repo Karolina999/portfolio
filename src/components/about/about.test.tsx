@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { act, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { getDictionary } from "@/i18n/get-dictionary";
 import { About } from "./about";
@@ -11,6 +11,24 @@ const noteOnTop = () =>
     .find((item) => item.dataset.depth === "0")
     ?.querySelector("h3")?.textContent;
 
+let scrollTitle: (isIntersecting: boolean) => void;
+const disconnect = jest.fn();
+
+beforeAll(() => {
+  window.IntersectionObserver = jest.fn(
+    (callback: IntersectionObserverCallback) => {
+      scrollTitle = (isIntersecting) =>
+        act(() =>
+          callback(
+            [{ isIntersecting } as IntersectionObserverEntry],
+            {} as IntersectionObserver,
+          ),
+        );
+      return { observe: jest.fn(), disconnect };
+    },
+  ) as unknown as typeof IntersectionObserver;
+});
+
 describe("About", () => {
   beforeEach(() => {
     render(<About content={about} />);
@@ -21,6 +39,16 @@ describe("About", () => {
       expect(screen.getByRole("img", { name: alt })).toBeInTheDocument();
       expect(screen.getByText(caption)).toBeInTheDocument();
     }
+  });
+
+  it("highlights the title once it scrolls into view", () => {
+    const title = screen.getByText(about.emphasis);
+    scrollTitle(false);
+    expect(title).toHaveAttribute("data-drawn", "false");
+
+    scrollTitle(true);
+    expect(title).toHaveAttribute("data-drawn", "true");
+    expect(disconnect).toHaveBeenCalled();
   });
 
   it("flips through the notes in both directions", async () => {
