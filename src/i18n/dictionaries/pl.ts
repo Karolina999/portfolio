@@ -183,9 +183,14 @@ export const pl: Dictionary = {
       "Korzystam z Claude Code jako wsparcia w codziennej pracy: przy analizie kodu, refaktoryzacji, debugowaniu i wdrażaniu nowych funkcjonalności.",
   },
   contact: {
-    eyebrow: "Kontakt",
+    sayHi: "odezwij się!",
     title: "Stwórzmy coś",
     emphasis: "razem.",
+    workMode: "Mieszkam w Bielsku-Białej, chętnie pracuję zdalnie i hybrydowo.",
+    write: "Napisz do mnie",
+    email: "E-mail",
+    copy: "Kopiuj e-mail",
+    copied: "Skopiowano!",
   },
   footer: {
     backToTop: "Do góry",

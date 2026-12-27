@@ -10,6 +10,7 @@ const paths = {
   close: "M6 6l12 12M18 6L6 18",
   code: "M8 6l-6 6 6 6M16 6l6 6-6 6",
   copy: "M9 9h11v11H9zM5 15V4h11",
+  copied: "M9 9h11v11H9zM5 15V4h11M11.7 14.6l2 2 3.6-4.2",
   download: "M12 4v12M7 11l5 5 5-5M5 20h14",
   mail: "M3 6h18v12H3zM3 7l9 7 9-7",
   menu: "M4 7h16M4 12h16M4 17h16",
