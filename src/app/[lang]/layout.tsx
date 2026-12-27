@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { isLocale, locales } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
+import { fontVariables } from "@/styles/fonts";
 import "../globals.css";
 
 export const dynamicParams = false;
@@ -25,7 +26,7 @@ export default async function RootLayout({
   const { lang } = await params;
 
   return (
-    <html lang={lang}>
+    <html lang={lang} data-theme="light" className={fontVariables}>
       <body>{children}</body>
     </html>
   );

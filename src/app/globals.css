@@ -1,18 +1,59 @@
 @import "tailwindcss";
-
-:root {
-  --bg: #fbfafe;
-  --ink: #1a1a1f;
-  --acc: #6a3fc0;
-}
+@import "../styles/tokens.css";
 
 @theme inline {
+  --color-*: initial;
+  --color-transparent: transparent;
+  --color-current: currentColor;
   --color-bg: var(--bg);
+  --color-surface: var(--surface);
   --color-ink: var(--ink);
-  --color-acc: var(--acc);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-button: var(--button);
+  --color-button-ink: var(--button-ink);
+  --color-tint: var(--tint);
+  --color-pink: var(--pink);
+  --color-pink-line: var(--pink-line);
+  --color-success: var(--success);
+  --color-highlight: var(--highlight);
+  --color-blob-a: var(--blob-a);
+  --color-blob-b: var(--blob-b);
+  --color-paper: var(--paper);
+  --color-paper-back: var(--paper-back);
+  --color-polaroid: var(--polaroid);
+  --color-note-1: var(--note-1);
+  --color-note-2: var(--note-2);
+  --color-note-3: var(--note-3);
+  --color-note-4: var(--note-4);
+  --color-note-ink: var(--note-ink);
+  --color-note-muted: var(--note-muted);
+  --color-tape-a: var(--tape-a);
+  --color-tape-b: var(--tape-b);
+  --color-strip: var(--strip);
+  --color-strip-ink: var(--strip-ink);
+
+  --font-sans: var(--font-dm-sans), system-ui, sans-serif;
+  --font-display: var(--font-bricolage), sans-serif;
+  --font-hand: var(--font-caveat), cursive;
 }
 
-body {
-  background: var(--bg);
-  color: var(--ink);
+@layer base {
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-dm-sans), system-ui, sans-serif;
+    font-size: 16px;
+    line-height: 1.65;
+
+    @variant lg {
+      font-size: 17px;
+    }
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+  }
 }
