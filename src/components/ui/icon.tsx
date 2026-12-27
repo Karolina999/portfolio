@@ -1,4 +1,6 @@
 const paths = {
+  accessibility:
+    "M13.8 4.5a1.8 1.8 0 1 1-3.6 0 1.8 1.8 0 0 1 3.6 0zM4.5 8.5c5 1.6 10 1.6 15 0M12 9.7v5M12 14.7l-3.4 6M12 14.7l3.4 6",
   "arrow-right": "M5 12h14M13 6l6 6-6 6",
   "arrow-left": "M19 12H5M11 6l-6 6 6 6",
   "arrow-up": "M12 19V5M6 11l6-6 6 6",

@@ -77,15 +77,23 @@
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .button,
-  .button svg {
-    transition: none;
-  }
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 3px 3px 0 var(--pink-line);
+  cursor: pointer;
+  transition: transform 0.25s ease;
 
-  .button:hover,
-  .button:active,
-  .button:hover svg {
-    transform: none;
+  &:hover {
+    transform: rotate(24deg) scale(1.08);
   }
+}
+
+.accentShadow {
+  box-shadow: 3px 3px 0 var(--accent);
 }
