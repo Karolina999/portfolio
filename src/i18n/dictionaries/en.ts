@@ -99,9 +99,38 @@ export const en = {
     nextNote: "Next note",
   },
   experience: {
-    eyebrow: "Experience",
-    title: "My path",
-    emphasis: "so far.",
+    heading: {
+      eyebrow: "Experience",
+      title: "My path",
+      emphasis: "so far.",
+    },
+    job: {
+      place: "Buddy Works · Bielsko-Biała, Poland",
+      note: "half-time until 02.2023 while finishing my degree, full-time after",
+      dutiesTitle: "What I did there",
+      lead: "Developed the core Buddy Works CI/CD platform application and its documentation website.",
+      duties: [
+        "Implemented new features, views and UI components in React and TypeScript from requirements and Figma designs.",
+        "Built responsive interfaces with SCSS and Tailwind CSS, integrated with REST APIs.",
+        "Contributed to migrating the Next.js documentation from Pages Router to App Router.",
+        "Wrote unit tests in Jest and documented components in Storybook.",
+        "Refactored existing code and collaborated with backend, UX/UI and QA specialists.",
+      ],
+    },
+    university: {
+      kind: "University",
+      title: "Bachelor of Engineering in Computer Science",
+      text: "University of Technology and Humanities in Bielsko-Biała. Specialisation: Software Engineering.",
+      note: "Since 2023 the school is called the University of Bielsko-Biała (Uniwersytet Bielsko-Bialski).",
+      thesis: "Engineering thesis: Culinary Planner",
+      grade: "5.0",
+      gradeLabel: "final grade",
+    },
+    school: {
+      kind: "Technical school",
+      title: "Digital Graphic Processes Technician",
+      text: "Bielsko School of Industry. Fundamentals of graphic design, composition and typography.",
+    },
   },
   projects: {
     eyebrow: "Selected projects",
