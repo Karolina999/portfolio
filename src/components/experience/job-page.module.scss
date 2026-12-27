@@ -119,10 +119,27 @@
 
   @media (min-width: 1024px) {
     flex: none;
-    max-width: 300px;
-    margin-left: auto;
+    max-width: 330px;
+    margin-left: 14px;
     line-height: 1.05;
     transform: rotate(-3deg);
     transform-origin: center;
+  }
+}
+
+.arrow {
+  flex: none;
+  width: 36px;
+  height: 29px;
+  // Puts the tip below the middle of the logo.
+  margin-left: 8px;
+  translate: 0 -14px;
+
+  @media (min-width: 640px) {
+    translate: none;
+  }
+
+  @media (min-width: 1024px) {
+    margin-left: 0;
   }
 }

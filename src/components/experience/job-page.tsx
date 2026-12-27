@@ -20,17 +20,23 @@ export function JobPage({ job }: JobPageProps) {
         <p className={`${styles.note} font-hand text-accent`}>
           <svg
             aria-hidden="true"
-            width="26"
-            height="22"
             viewBox="0 0 30 24"
             fill="none"
             stroke="currentColor"
             strokeWidth="2.2"
             strokeLinecap="round"
             strokeLinejoin="round"
-            className="flex-none rotate-90 lg:rotate-0"
+            className={styles.arrow}
           >
-            <path d="M27 4C17 3 8 7 4 17M2 9l2 9 8-4" />
+            {/* Up to the logo, or left to the job title on wide screens. */}
+            <path
+              className="lg:hidden"
+              d="M25 19C15 21 11 14 12 3M6.8 9.1L12 3l4 6.9"
+            />
+            <path
+              className="hidden lg:block"
+              d="M28 5C21 15 12 16 3 12M10.9 10.5L3 12l4.1 6.9"
+            />
           </svg>
           {job.note}
         </p>
