@@ -72,7 +72,10 @@
 
 /* Visitor preferences, set on <html> by src/lib/apply-preferences.ts. */
 
-[data-motion="reduce"] :is(*, ::before, ::after) {
+[data-motion="reduce"] *,
+[data-motion="reduce"] ::before,
+[data-motion="reduce"] ::after,
+[data-motion="reduce"] ::backdrop {
   animation: none !important;
   transition: none !important;
 }

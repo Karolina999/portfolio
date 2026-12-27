@@ -1,0 +1,90 @@
+.backSheet {
+  position: absolute;
+  inset: 0;
+  border-radius: 8px 28px 28px 8px;
+  background: var(--paper-back);
+  box-shadow: var(--paper-shadow);
+  transform: rotate(1.1deg);
+}
+
+.paper {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 34px;
+  padding: 28px 20px 36px;
+  border-radius: 8px 28px 28px 8px;
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(var(--grid) 1.5px, transparent 1.5px),
+    linear-gradient(90deg, var(--grid) 1.5px, transparent 1.5px);
+  background-size: 28px 28px;
+  box-shadow: var(--paper-shadow);
+
+  @media (min-width: 640px) {
+    gap: 40px;
+    padding: 40px 22px 48px 58px;
+  }
+
+  @media (min-width: 768px) {
+    gap: 46px;
+    padding: 52px 36px 60px 84px;
+  }
+
+  @media (min-width: 1024px) {
+    gap: 52px;
+    padding: 60px 56px 68px 116px;
+  }
+}
+
+.holes {
+  position: absolute;
+  inset-block: 0;
+  left: 12px;
+  display: none;
+  flex-direction: column;
+  justify-content: space-around;
+  padding: 60px 0;
+
+  @media (min-width: 640px) {
+    display: flex;
+  }
+
+  @media (min-width: 768px) {
+    left: 20px;
+  }
+
+  @media (min-width: 1024px) {
+    left: 32px;
+  }
+
+  span {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--bg);
+    box-shadow: inset 0 2px 4px rgb(26 26 31 / 0.22);
+  }
+}
+
+.margin {
+  position: absolute;
+  inset-block: 0;
+  left: 44px;
+  display: none;
+  width: 2px;
+  background: var(--pink-line);
+  opacity: 0.55;
+
+  @media (min-width: 640px) {
+    display: block;
+  }
+
+  @media (min-width: 768px) {
+    left: 60px;
+  }
+
+  @media (min-width: 1024px) {
+    left: 88px;
+  }
+}

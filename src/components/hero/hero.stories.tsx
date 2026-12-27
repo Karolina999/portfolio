@@ -1,11 +1,11 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { getDictionary } from "@/i18n/get-dictionary";
-import { Intro } from "./intro";
+import { Hero } from "./hero";
 
 const meta = {
-  title: "Sections/Intro",
-  component: Intro,
-} satisfies Meta<typeof Intro>;
+  title: "Sections/Hero",
+  component: Hero,
+} satisfies Meta<typeof Hero>;
 
 export default meta;
 
