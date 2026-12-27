@@ -1,7 +1,8 @@
 /*
- * Design tokens. The theme is set with `data-theme` and the About section
- * recolors the whole page with `data-tone="vivid"`. Both live on <html>, but
- * they work on any element, which Storybook uses to show themes side by side.
+ * Design tokens. The theme is set with `data-theme` and the Toolkit section
+ * recolors the whole page with `data-tone="spotlight"`. Both live on
+ * <html>, but they work on any element, which Storybook uses to show themes
+ * side by side.
  */
 
 :root,
@@ -27,47 +28,45 @@
   --stroke-a: rgb(106 63 192 / 0.2);
   --stroke-b: rgb(238 110 170 / 0.42);
 
-  --paper: #fffdf8;
-  --paper-back: #efe9fb;
+  --paper: #fcfaf0;
+  --paper-back: #f08fb8;
   --grid: rgb(106 63 192 / 0.08);
-  --polaroid: #ffffff;
-  --note-1: #fff0a6;
-  --note-2: #ffd6e6;
-  --note-3: #dfd6ff;
-  --note-4: #cdf0dd;
+  --paper-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .24 0 0 0 0 .12 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='260' height='260' filter='url(%23n)'/%3E%3C/svg%3E");
+  --polaroid: #fffefa;
+  --note-1: #ffe873;
+  --note-2: #ffb5d3;
+  --note-3: #cbbaff;
+  --note-4: #aeeccb;
   --note-ink: #1a1a1f;
   --note-muted: #44444e;
-  --tape-a: rgb(238 127 174 / 0.5);
-  --tape-b: rgb(140 110 255 / 0.38);
+  --tape-a: rgb(240 110 165 / 0.6);
+  --tape-b: rgb(130 95 235 / 0.5);
   --photo-filter: none;
+
+  /* Soft lights behind the Toolkit section; always set, so they can fade out. */
+  --noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='260' height='260' filter='url(%23n)'/%3E%3C/svg%3E");
+  --spotlight:
+    var(--noise),
+    radial-gradient(
+      60vmax 50vmax at 88% 12%,
+      rgb(112 76 214 / 0.48),
+      transparent 70%
+    ),
+    radial-gradient(
+      55vmax 45vmax at 4% 92%,
+      rgb(178 58 128 / 0.45),
+      transparent 70%
+    ),
+    radial-gradient(
+      45vmax 40vmax at 12% 0%,
+      rgb(48 78 176 / 0.4),
+      transparent 70%
+    );
+  --tile-edge: transparent;
 
   --shadow: 0 16px 48px rgb(26 26 31 / 0.08);
   --glow: 0 10px 30px rgb(26 26 31 / 0.18);
   --paper-shadow: 0 24px 60px rgb(26 26 31 / 0.12);
-}
-
-[data-theme="light"][data-tone="vivid"] {
-  --bg: #f9ccdf;
-  --line: #eda9c6;
-  --accent: #a81f66;
-  --muted: #4a3a44;
-  --tint: #f2b3ce;
-  --pink: #ddd4ff;
-  --pink-line: #d9458f;
-  --highlight: #ffc4dc;
-
-  --blob-a: #f2a3c5;
-  --blob-b: #cfc2ff;
-  --stroke-a: rgb(168 31 102 / 0.34);
-  --stroke-b: rgb(110 80 220 / 0.4);
-
-  --paper-back: #f2b3ce;
-  --grid: rgb(200 60 130 / 0.09);
-  --tape-a: rgb(217 69 143 / 0.5);
-
-  --shadow: 0 16px 44px rgb(120 30 80 / 0.16);
-  --glow: 0 10px 30px rgb(120 30 80 / 0.25);
-  --paper-shadow: 0 26px 60px rgb(120 30 80 / 0.24);
 }
 
 [data-theme="dark"] {
@@ -92,16 +91,17 @@
   --stroke-b: rgb(255 143 199 / 0.34);
 
   --paper: #22242f;
-  --paper-back: #1a1c25;
+  --paper-back: #c05a92;
   --grid: rgb(185 162 255 / 0.07);
+  --paper-grain: var(--noise);
   --polaroid: #eceaf4;
   --note-1: #f1df86;
   --note-2: #f4afcd;
   --note-3: #c7b8ff;
   --note-4: #a6e2c4;
   --note-muted: #3a3a44;
-  --tape-a: rgb(255 143 199 / 0.42);
-  --tape-b: rgb(185 162 255 / 0.42);
+  --tape-a: rgb(255 143 199 / 0.62);
+  --tape-b: rgb(175 150 255 / 0.65);
   --photo-filter: brightness(0.84) saturate(0.92);
 
   --shadow: 0 0 0 1px #30323f;
@@ -109,25 +109,33 @@
   --paper-shadow: 0 0 0 1px #30323f, 0 24px 60px rgb(0 0 0 / 0.35);
 }
 
-[data-theme="dark"][data-tone="vivid"] {
-  --bg: #1c1533;
+/* The Toolkit section turns the page into night, the same in both themes. */
+[data-theme][data-tone="spotlight"] {
+  color-scheme: dark;
+
+  --bg: #161029;
   --surface: #271f45;
-  --line: #3d3163;
-  --muted: #c4bedd;
-  --accent: #ff9fcf;
-  --tint: rgb(255 143 199 / 0.16);
-  --highlight: rgb(255 143 199 / 0.32);
+  --ink: #f8f4ec;
+  --muted: #cbc4df;
+  --line: #43366e;
+  --accent: #c3aeff;
+  --button: #f8f4ec;
+  --button-ink: #1c1533;
+  --tint: rgb(214 200 255 / 0.15);
+  --pink: rgb(255 143 199 / 0.22);
+  --pink-line: #ff8fc7;
+  --highlight: #5b4a93;
 
-  --blob-a: rgb(255 143 199 / 0.2);
-  --stroke-a: rgb(255 143 199 / 0.26);
+  --blob-a: #33265e;
+  --blob-b: #4a2b55;
+  --stroke-a: rgb(255 143 199 / 0.3);
+  --stroke-b: rgb(185 162 255 / 0.38);
 
-  --paper: #2b2249;
-  --paper-back: #221a3d;
-  --grid: rgb(255 143 199 / 0.08);
+  --paper: #2c2448;
+  --tile-edge: rgb(255 255 255 / 0.16);
 
-  --shadow: 0 0 0 1px #3d3163;
-  --glow: 0 0 36px rgb(255 143 199 / 0.4);
-  --paper-shadow: 0 0 0 1px #3d3163, 0 24px 60px rgb(0 0 0 / 0.35);
+  --shadow: 0 0 0 1px #43366e;
+  --glow: 0 0 36px rgb(195 174 255 / 0.4);
 }
 
 /* High contrast, chosen by the visitor or by the system. */
@@ -143,6 +151,7 @@
   --blob-a: transparent;
   --blob-b: transparent;
   --grid: transparent;
+  --paper-grain: none;
 }
 
 [data-theme="dark"][data-contrast="high"] {

@@ -41,7 +41,8 @@ export default async function RootLayout({
       // The script below changes the data attributes before React starts.
       suppressHydrationWarning
     >
-      <body>
+      {/* Browser extensions often add their own attributes to the body. */}
+      <body suppressHydrationWarning>
         <PreferencesInit script={preferencesScript} />
         <a
           href="#content"

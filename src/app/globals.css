@@ -42,18 +42,22 @@
 }
 
 @layer base {
-  *,
-  ::before,
-  ::after {
+  a,
+  button {
     transition:
-      background-color 0.6s ease,
-      color 0.6s ease,
-      border-color 0.6s ease,
-      box-shadow 0.4s ease;
+      background-color 0.2s ease,
+      color 0.2s ease,
+      border-color 0.2s ease,
+      box-shadow 0.2s ease;
   }
 
+  /*
+   * Only the page background fades when the colors change. Fading every element
+   * drops the frame rate, and the fast start keeps the text readable meanwhile.
+   */
   body {
     background: var(--bg);
+    transition: background-color 0.45s cubic-bezier(0.16, 1, 0.3, 1);
     color: var(--ink);
     font-family: var(--font-dm-sans), system-ui, sans-serif;
     font-size: 16px;
@@ -62,6 +66,23 @@
     @variant lg {
       font-size: 17px;
     }
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background: var(--spotlight);
+    /* Not quite zero, so the browser paints the lights before they are needed. */
+    opacity: 0.001;
+    transition: opacity 0.45s ease;
+    pointer-events: none;
+    will-change: opacity;
+  }
+
+  [data-tone="spotlight"] body::before {
+    opacity: 1;
   }
 
   :focus-visible {

@@ -15,20 +15,20 @@ type SectionNavProps = {
 
 export function SectionNav({ label, labels }: SectionNavProps) {
   const active = useActiveSection();
-  const { reduceMotion } = usePreferences();
+  const { reduceMotion, highContrast } = usePreferences();
   const scrollerRef = useRef<HTMLDivElement>(null);
   const [fade, setFade] = useState({ start: false, end: false });
 
-  // The About section recolors the whole page while it is being read.
-  const vivid = active === "about" && !reduceMotion;
+  // The Toolkit section recolors the whole page while it is being read.
+  const spotlight = active === "stack" && !reduceMotion && !highContrast;
   useEffect(() => {
-    if (!vivid) return;
+    if (!spotlight) return;
     const { dataset } = document.documentElement;
-    dataset.tone = "vivid";
+    dataset.tone = "spotlight";
     return () => {
       delete dataset.tone;
     };
-  }, [vivid]);
+  }, [spotlight]);
 
   // Keeps the current link in view where the row scrolls sideways.
   useEffect(() => {
@@ -69,10 +69,10 @@ export function SectionNav({ label, labels }: SectionNavProps) {
   }, []);
 
   return (
-    <div className="sticky top-4 z-10 flex justify-center">
+    <div className="sticky top-3 z-10 sm:top-4 flex justify-center">
       <nav
         aria-label={label}
-        className="max-w-full min-w-0 rounded-[30px] border-[1.5px] border-ink bg-surface p-1.5 [box-shadow:var(--shadow)]"
+        className="max-w-full min-w-0 rounded-[30px] border-[1.5px] border-ink bg-surface p-1 lg:p-1.5 [box-shadow:var(--shadow)]"
       >
         <div
           ref={scrollerRef}

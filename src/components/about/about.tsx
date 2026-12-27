@@ -1,5 +1,5 @@
-import { Mark } from "@/components/ui/section-heading";
 import type { Dictionary } from "@/i18n/dictionaries/en";
+import { Highlighter } from "./highlighter";
 import { Marquee } from "./marquee";
 import { Notes } from "./notes";
 import { PhotoPile } from "./photo-pile";
@@ -53,7 +53,7 @@ export function About({ content }: AboutProps) {
                 id="about-title"
                 className="order-2 mt-1 font-display text-[28px] leading-[1.12] font-semibold tracking-[-0.02em] sm:text-[34px] md:text-[40px] lg:text-[46px]"
               >
-                {content.title} <Mark>{content.emphasis}</Mark>
+                {content.title} <Highlighter>{content.emphasis}</Highlighter>
               </h2>
               <p className="order-4 text-lg lg:text-[19px]">{content.lead}</p>
               <p className="order-4 text-muted">{content.text}</p>

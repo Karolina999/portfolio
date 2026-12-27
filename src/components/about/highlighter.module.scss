@@ -1,0 +1,21 @@
+// The background spans all lines of the text, so a wrapped title is
+// highlighted line by line.
+.highlighter {
+  padding-inline: 0.1em;
+  background: linear-gradient(
+      transparent 54%,
+      var(--highlight) 54%,
+      var(--highlight) 92%,
+      transparent 92%
+    )
+    no-repeat;
+  background-size: 100% 100%;
+
+  &[data-drawn="true"] {
+    transition: background-size 0.9s cubic-bezier(0.6, 0, 0.2, 1) 0.15s;
+  }
+
+  html:not([data-motion="reduce"]) &[data-drawn="false"] {
+    background-size: 0% 100%;
+  }
+}

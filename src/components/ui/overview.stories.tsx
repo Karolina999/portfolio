@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
+import { cx } from "@/lib/cx";
 import { Button, IconButton } from "./button";
 import { Icon, iconNames, Sparkle } from "./icon";
 import { SectionHeading } from "./section-heading";
@@ -26,7 +27,7 @@ const swatches = [
 
 type OverviewProps = {
   theme: "light" | "dark";
-  tone?: "vivid";
+  tone?: "spotlight";
 };
 
 function Overview({ theme, tone }: OverviewProps) {
@@ -34,7 +35,10 @@ function Overview({ theme, tone }: OverviewProps) {
     <div
       data-theme={theme}
       data-tone={tone}
-      className="flex flex-col gap-8 bg-bg p-8 text-ink"
+      className={cx(
+        "flex flex-col gap-8 bg-bg p-8 text-ink",
+        tone && "bg-[image:var(--spotlight)]",
+      )}
     >
       <div className="flex flex-wrap items-center gap-5">
         <StatusPill>Open to work</StatusPill>
@@ -106,9 +110,9 @@ export const Light: Story = { args: { theme: "light" } };
 
 export const Dark: Story = { args: { theme: "dark" } };
 
-export const LightPink: Story = { args: { theme: "light", tone: "vivid" } };
-
-export const DarkPurple: Story = { args: { theme: "dark", tone: "vivid" } };
+export const Spotlight: Story = {
+  args: { theme: "dark", tone: "spotlight" },
+};
 
 export const AllThemes: Story = {
   args: { theme: "light" },
@@ -116,8 +120,7 @@ export const AllThemes: Story = {
     <div className="grid xl:grid-cols-2">
       <Overview theme="light" />
       <Overview theme="dark" />
-      <Overview theme="light" tone="vivid" />
-      <Overview theme="dark" tone="vivid" />
+      <Overview theme="dark" tone="spotlight" />
     </div>
   ),
 };
