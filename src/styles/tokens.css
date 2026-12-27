@@ -1,6 +1,6 @@
 /*
  * Design tokens. The theme is set with `data-theme` and the About section turns
- * the whole page into paper and ink with `data-tone="paper"`. Both live on
+ * the whole page into paper and notes with `data-tone="paper"`. Both live on
  * <html>, but they work on any element, which Storybook uses to show themes
  * side by side.
  */
@@ -31,6 +31,9 @@
   --paper: #fffdf8;
   --paper-back: #efe9fb;
   --grid: rgb(106 63 192 / 0.08);
+  /* Fine texture of the page and the notebook, only in the paper tone. */
+  --page-grain: none;
+  --paper-grain: none;
   --polaroid: #ffffff;
   --note-1: #fff0a6;
   --note-2: #ffd6e6;
@@ -48,35 +51,40 @@
 }
 
 [data-theme="light"][data-tone="paper"] {
-  --bg: #efe5d0;
-  --surface: #fffaf0;
-  --ink: #1c2547;
-  --muted: #4b5170;
-  --line: #d9cbb0;
-  --accent: #2a3fa0;
-  --button: #1c2547;
-  --tint: #dfe2f0;
-  --pink: #f6d9d2;
-  --pink-line: #d4574e;
-  --highlight: #ffe48a;
+  --bg: #ddd3fb;
+  --surface: #fffefa;
+  --ink: #1c1a1f;
+  --muted: #4c4753;
+  --line: #c3b4ee;
+  --button: #1c1a1f;
+  --tint: #ebe4fd;
+  --pink: #ffd5e5;
+  --pink-line: #e8619b;
+  --highlight: #ffc0da;
 
-  --blob-a: #e3d3b2;
-  --blob-b: #cdd6ee;
-  --stroke-a: rgb(42 63 160 / 0.22);
-  --stroke-b: rgb(150 112 60 / 0.32);
+  --blob-a: #c9b9ff;
+  --blob-b: #ffc6dd;
+  --stroke-a: rgb(106 63 192 / 0.3);
+  --stroke-b: rgb(232 97 155 / 0.5);
 
-  --paper: #fffbf0;
-  --paper-back: #e2d3b3;
-  --grid: rgb(42 63 160 / 0.1);
-  --polaroid: #fffdf7;
-  --tape-a: rgb(212 87 78 / 0.4);
-  --tape-b: rgb(196 164 104 / 0.5);
-  --strip: #1c2547;
-  --strip-ink: #fffbf0;
+  --paper: #fcfaf0;
+  --paper-back: #f08fb8;
+  --grid: rgb(106 63 192 / 0.1);
+  --page-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .24 0 0 0 0 .12 0 0 0 .12 0'/%3E%3C/filter%3E%3Crect width='260' height='260' filter='url(%23n)'/%3E%3C/svg%3E");
+  --paper-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .24 0 0 0 0 .12 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='260' height='260' filter='url(%23n)'/%3E%3C/svg%3E");
+  --polaroid: #fffefa;
+  --note-1: #ffe873;
+  --note-2: #ffb5d3;
+  --note-3: #cbbaff;
+  --note-4: #aeeccb;
+  --tape-a: rgb(240 110 165 / 0.6);
+  --tape-b: rgb(130 95 235 / 0.5);
+  --strip: #6a3fc0;
+  --strip-ink: #fffaf0;
 
-  --shadow: 0 16px 44px rgb(90 66 24 / 0.16);
-  --glow: 0 10px 30px rgb(90 66 24 / 0.25);
-  --paper-shadow: 0 26px 60px rgb(90 66 24 / 0.24);
+  --shadow: 0 14px 34px rgb(70 40 140 / 0.16);
+  --glow: 0 10px 30px rgb(70 40 140 / 0.25);
+  --paper-shadow: 0 22px 48px rgb(70 40 140 / 0.28);
 }
 
 [data-theme="dark"] {
@@ -119,35 +127,39 @@
 }
 
 [data-theme="dark"][data-tone="paper"] {
-  --bg: #0f1830;
-  --surface: #18233f;
-  --ink: #f4efe2;
-  --muted: #b9c0d6;
-  --line: #2b395e;
-  --accent: #9db4ff;
-  --button: #f4efe2;
-  --button-ink: #0f1830;
-  --tint: rgb(157 180 255 / 0.17);
-  --pink: rgb(255 150 130 / 0.2);
-  --pink-line: #ff9585;
-  --highlight: rgb(255 220 120 / 0.3);
+  --bg: #1c1533;
+  --surface: #271f45;
+  --ink: #f8f4ec;
+  --muted: #cbc4df;
+  --line: #43366e;
+  --accent: #c3aeff;
+  --button: #f8f4ec;
+  --button-ink: #1c1533;
+  --tint: rgb(195 174 255 / 0.2);
+  --highlight: rgb(255 143 199 / 0.42);
 
-  --blob-a: rgb(157 180 255 / 0.17);
-  --blob-b: rgb(255 214 140 / 0.15);
-  --stroke-a: rgb(157 180 255 / 0.26);
-  --stroke-b: rgb(255 214 140 / 0.26);
+  --blob-a: rgb(255 143 199 / 0.2);
+  --blob-b: rgb(185 162 255 / 0.22);
+  --stroke-a: rgb(255 143 199 / 0.26);
+  --stroke-b: rgb(185 162 255 / 0.34);
 
-  --paper: #1a2644;
-  --paper-back: #131d38;
-  --grid: rgb(157 180 255 / 0.1);
-  --tape-a: rgb(255 150 130 / 0.5);
-  --tape-b: rgb(226 194 130 / 0.5);
-  --strip: #f4e6c4;
-  --strip-ink: #1c2547;
+  --paper: #2c2448;
+  --paper-back: #c05a92;
+  --grid: rgb(248 244 236 / 0.05);
+  --paper-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .03' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .08 0'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23n)'/%3E%3C/svg%3E");
+  --polaroid: #f8f4ec;
+  --note-1: #ffe873;
+  --note-2: #ffb5d3;
+  --note-3: #cbbaff;
+  --note-4: #aeeccb;
+  --tape-a: rgb(255 143 199 / 0.62);
+  --tape-b: rgb(175 150 255 / 0.65);
+  --strip: #ffb5d3;
+  --strip-ink: #1c1a1f;
 
-  --shadow: 0 0 0 1px #2b395e;
-  --glow: 0 0 36px rgb(157 180 255 / 0.35);
-  --paper-shadow: 0 0 0 1px #2b395e, 0 24px 60px rgb(0 0 0 / 0.35);
+  --shadow: 0 0 0 1px #43366e;
+  --glow: 0 0 36px rgb(255 143 199 / 0.4);
+  --paper-shadow: 0 24px 60px rgb(0 0 0 / 0.4);
 }
 
 /* High contrast, chosen by the visitor or by the system. */
@@ -163,6 +175,8 @@
   --blob-a: transparent;
   --blob-b: transparent;
   --grid: transparent;
+  --page-grain: none;
+  --paper-grain: none;
 }
 
 [data-theme="dark"][data-contrast="high"] {

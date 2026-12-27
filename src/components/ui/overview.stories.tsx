@@ -108,7 +108,7 @@ export const Dark: Story = { args: { theme: "dark" } };
 
 export const LightPaper: Story = { args: { theme: "light", tone: "paper" } };
 
-export const DarkInk: Story = { args: { theme: "dark", tone: "paper" } };
+export const DarkPaper: Story = { args: { theme: "dark", tone: "paper" } };
 
 export const AllThemes: Story = {
   args: { theme: "light" },
