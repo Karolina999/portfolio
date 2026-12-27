@@ -1,0 +1,52 @@
+.preview {
+  position: relative;
+  flex: none;
+  height: 150px;
+  overflow: hidden;
+
+  @media (min-width: 640px) {
+    height: 200px;
+  }
+
+  @media (min-width: 1024px) {
+    display: flex;
+    flex: 1 1 0;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    height: auto;
+    min-height: 300px;
+    padding: 36px 32px;
+  }
+}
+
+// Below 1024px the window hangs off the bottom edge of the preview.
+.window {
+  position: absolute;
+  top: 20px;
+  inset-inline: 24px;
+  max-width: 380px;
+  margin-inline: auto;
+  border: 2px solid var(--ink);
+  border-radius: 14px;
+  background: var(--surface);
+  box-shadow: 5px 5px 0 var(--ink);
+  overflow: hidden;
+  transform: rotate(-1.5deg);
+
+  @media (min-width: 640px) {
+    top: 26px;
+  }
+
+  @media (min-width: 1024px) {
+    position: static;
+    width: 100%;
+  }
+}
+
+.dot {
+  width: 9px;
+  height: 9px;
+  border: 1.5px solid var(--ink);
+  border-radius: 50%;
+}

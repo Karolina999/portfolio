@@ -135,9 +135,32 @@ export const pl: Dictionary = {
     },
   },
   projects: {
-    eyebrow: "Wybrane projekty",
-    title: "Nad czym",
-    emphasis: "pracowałam.",
+    heading: {
+      eyebrow: "Wybrane projekty",
+      title: "Nad czym",
+      emphasis: "pracowałam.",
+    },
+    previous: "Poprzedni projekt",
+    next: "Następny projekt",
+    viewOnGithub: "Zobacz na GitHubie",
+    sample: "przykładowy podgląd",
+    items: {
+      culinaryPlanner: {
+        kind: "Praca inżynierska · 2023",
+        title: "Culinary Planner",
+        text: "Aplikacja webowa wspierająca planowanie posiłków i zarządzanie przepisami, z klientem API generowanym przez Orval i backendem w ASP.NET.",
+      },
+      buddyPlatform: {
+        kind: "Buddy Works · 2022 – 2026",
+        title: "Platforma CI/CD Buddy",
+        text: "Nowe funkcjonalności, widoki i komponenty interfejsu głównej aplikacji, tworzone na podstawie projektów w Figmie i zintegrowane z REST API.",
+      },
+      buddyDocs: {
+        kind: "Buddy Works · Dokumentacja",
+        title: "Migracja Buddy Docs",
+        text: "Udział w migracji strony dokumentacyjnej w Next.js z Pages Router do App Router, z responsywnymi interfejsami w Tailwind CSS.",
+      },
+    },
   },
   stack: {
     eyebrow: "Technologie i narzędzia",
