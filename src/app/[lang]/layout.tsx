@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
 import { PageBackdrop } from "@/components/layout/page-backdrop";
+import { PointerParallax } from "@/components/layout/pointer-parallax";
 import { PreferencesInit } from "@/components/preferences/preferences-init";
 import { isLocale, locales } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
@@ -48,7 +49,8 @@ export default async function RootLayout({
         >
           {dictionary.skipToContent}
         </a>
-        <div className="relative min-h-screen">
+        <PointerParallax />
+        <div className="relative min-h-screen overflow-x-clip">
           <PageBackdrop />
           <div className="relative mx-auto max-w-[1224px] px-5 sm:px-6 md:px-8">
             <Header locale={lang} dictionary={dictionary} />
