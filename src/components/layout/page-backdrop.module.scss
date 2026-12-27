@@ -1,0 +1,17 @@
+.float {
+  animation: float 20s ease-in-out infinite alternate;
+}
+
+.floatBack {
+  animation: float 26s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes float {
+  from {
+    transform: translate(0, 0) rotate(0deg);
+  }
+
+  to {
+    transform: translate(40px, -30px) rotate(8deg);
+  }
+}

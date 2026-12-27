@@ -1,0 +1,58 @@
+.scroller {
+  --fade-start: 0px;
+  --fade-end: 0px;
+
+  position: relative;
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+  border-radius: 999px;
+  scrollbar-width: none;
+  mask-image: linear-gradient(
+    90deg,
+    transparent,
+    #000 var(--fade-start),
+    #000 calc(100% - var(--fade-end)),
+    transparent
+  );
+}
+
+.fadeStart {
+  --fade-start: 40px;
+}
+
+.fadeEnd {
+  --fade-end: 40px;
+}
+
+.link {
+  flex: none;
+  padding: 11px 14px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+  text-decoration: none;
+
+  @media (min-width: 1024px) {
+    padding: 10px 20px;
+    font-size: 15px;
+  }
+
+  &:hover {
+    background: var(--tint);
+    color: var(--accent);
+  }
+
+  // The scroller clips outlines drawn outside the link.
+  &:focus-visible {
+    outline-offset: -3px;
+  }
+
+  // A stroke instead of a bolder weight, so the row does not shift.
+  &[aria-current] {
+    background: var(--tint);
+    color: var(--ink);
+    -webkit-text-stroke: 0.55px currentColor;
+  }
+}

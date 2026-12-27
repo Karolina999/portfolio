@@ -1,0 +1,38 @@
+import Link from "next/link";
+import type { Locale } from "@/i18n/config";
+import type { Dictionary } from "@/i18n/dictionaries/en";
+import { AccessibilityMenu } from "./accessibility-menu";
+import { LanguageLinks } from "./language-links";
+import { MobileMenu } from "./mobile-menu";
+import { Signature } from "./signature";
+import { ThemeToggle } from "./theme-toggle";
+
+type HeaderProps = {
+  locale: Locale;
+  dictionary: Dictionary;
+};
+
+export function Header({ locale, dictionary }: HeaderProps) {
+  const { nav, menu, accessibility } = dictionary;
+
+  return (
+    <header className="flex items-center justify-between gap-3 pt-4 pb-3 sm:pt-5 sm:pb-4 md:pt-6 md:pb-[18px] lg:gap-4 lg:pt-7 lg:pb-5">
+      <Link href={`/${locale}`}>
+        <Signature className="text-[26px] sm:text-3xl md:text-[34px]" />
+      </Link>
+      <div className="hidden items-center gap-2 sm:flex lg:gap-3">
+        <LanguageLinks
+          locale={locale}
+          label={menu.language}
+          className="flex rounded-full border-2 border-ink bg-surface p-[3px] shadow-[3px_3px_0_var(--pink-line)]"
+          linkClassName="flex h-10 min-w-11 items-center justify-center rounded-full px-3 text-sm font-bold hover:bg-tint aria-[current=true]:bg-button aria-[current=true]:text-button-ink"
+        />
+        <ThemeToggle label={menu.darkMode} />
+        <AccessibilityMenu labels={accessibility} />
+      </div>
+      <div className="sm:hidden">
+        <MobileMenu locale={locale} labels={{ nav, menu, accessibility }} />
+      </div>
+    </header>
+  );
+}

@@ -1,0 +1,27 @@
+.drawer {
+  // Percentages, not vw: they stay correct when the text size zooms the page.
+  width: min(330px, 88%);
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0 0 0 auto;
+  overflow-y: auto;
+  border-left: 2px solid var(--ink);
+  background: var(--bg);
+  color: var(--ink);
+  box-shadow: -6px 0 0 var(--accent);
+
+  &[open] {
+    animation: slide-in 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  &::backdrop {
+    background: rgb(20 18 30 / 0.5);
+  }
+}
+
+@keyframes slide-in {
+  from {
+    transform: translateX(100%);
+  }
+}
