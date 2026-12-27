@@ -2,6 +2,8 @@ import { fireEvent, render, screen } from "@testing-library/react";
 import { getDictionary } from "@/i18n/get-dictionary";
 import { Projects } from "./projects";
 
+const { items } = getDictionary("en").projects;
+
 // Cards behind the front one are hidden from the accessibility tree.
 const frontCard = () => screen.getByRole("heading", { level: 3 }).textContent;
 
@@ -22,36 +24,36 @@ describe("Projects", () => {
 
   it("goes through the projects in a loop with the arrows", () => {
     const next = screen.getByRole("button", { name: "Next project" });
-    expect(frontCard()).toBe("Culinary Planner");
+    expect(frontCard()).toBe(items.culinaryPlanner.title);
 
     fireEvent.click(next);
-    expect(frontCard()).toBe("Buddy CI/CD platform");
+    expect(frontCard()).toBe(items.buddyPlatform.title);
     fireEvent.click(next);
-    expect(frontCard()).toBe("Buddy Docs migration");
+    expect(frontCard()).toBe(items.buddyDocs.title);
     fireEvent.click(next);
-    expect(frontCard()).toBe("Culinary Planner");
+    expect(frontCard()).toBe(items.culinaryPlanner.title);
 
     fireEvent.click(screen.getByRole("button", { name: "Previous project" }));
-    expect(frontCard()).toBe("Buddy Docs migration");
+    expect(frontCard()).toBe(items.buddyDocs.title);
   });
 
   it("opens a project picked by name", () => {
-    const tab = screen.getByRole("button", { name: "Buddy Docs migration" });
+    const tab = screen.getByRole("button", { name: items.buddyDocs.title });
 
     fireEvent.click(tab);
 
-    expect(frontCard()).toBe("Buddy Docs migration");
+    expect(frontCard()).toBe(items.buddyDocs.title);
     expect(tab).toHaveAttribute("aria-pressed", "true");
   });
 
   it("changes one card per swipe and ignores short moves", () => {
     swipe(200, 180);
-    expect(frontCard()).toBe("Culinary Planner");
+    expect(frontCard()).toBe(items.culinaryPlanner.title);
 
     swipe(200, 100);
-    expect(frontCard()).toBe("Buddy CI/CD platform");
+    expect(frontCard()).toBe(items.buddyPlatform.title);
 
     swipe(100, 200);
-    expect(frontCard()).toBe("Culinary Planner");
+    expect(frontCard()).toBe(items.culinaryPlanner.title);
   });
 });
