@@ -25,7 +25,9 @@ export function Tile({ children, highlighted = false }: TileProps) {
     <span
       className={cx(
         "rounded-[10px] border px-2.5 py-1.5 font-display text-sm leading-[1.2] font-semibold whitespace-nowrap sm:rounded-xl sm:px-[13px] sm:py-2 sm:text-base md:px-3.5 md:py-[9px] md:text-[17px] lg:px-4 lg:py-2.5 lg:text-lg",
-        highlighted ? "border-pink-line bg-pink" : "border-transparent bg-tint",
+        highlighted
+          ? "border-pink-line bg-pink"
+          : "border-(--tile-edge) bg-tint",
       )}
     >
       {children}

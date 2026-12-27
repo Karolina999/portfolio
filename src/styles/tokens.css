@@ -43,6 +43,27 @@
   --tape-b: rgb(130 95 235 / 0.5);
   --photo-filter: none;
 
+  /* Soft lights behind the Toolkit section; always set, so they can fade out. */
+  --noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='260' height='260' filter='url(%23n)'/%3E%3C/svg%3E");
+  --spotlight:
+    var(--noise),
+    radial-gradient(
+      60vmax 50vmax at 88% 12%,
+      rgb(112 76 214 / 0.48),
+      transparent 70%
+    ),
+    radial-gradient(
+      55vmax 45vmax at 4% 92%,
+      rgb(178 58 128 / 0.45),
+      transparent 70%
+    ),
+    radial-gradient(
+      45vmax 40vmax at 12% 0%,
+      rgb(48 78 176 / 0.4),
+      transparent 70%
+    );
+  --tile-edge: transparent;
+
   --shadow: 0 16px 48px rgb(26 26 31 / 0.08);
   --glow: 0 10px 30px rgb(26 26 31 / 0.18);
   --paper-shadow: 0 24px 60px rgb(26 26 31 / 0.12);
@@ -72,7 +93,7 @@
   --paper: #22242f;
   --paper-back: #c05a92;
   --grid: rgb(185 162 255 / 0.07);
-  --paper-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='260' height='260' filter='url(%23n)'/%3E%3C/svg%3E");
+  --paper-grain: var(--noise);
   --polaroid: #eceaf4;
   --note-1: #f1df86;
   --note-2: #f4afcd;
@@ -88,14 +109,11 @@
   --paper-shadow: 0 0 0 1px #30323f, 0 24px 60px rgb(0 0 0 / 0.35);
 }
 
-/*
- * The Toolkit section recolors the page while it is being read: night in the
- * light theme and berry in the dark one, which is already close to night.
- */
-[data-theme="light"][data-tone="spotlight"] {
+/* The Toolkit section turns the page into night, the same in both themes. */
+[data-theme][data-tone="spotlight"] {
   color-scheme: dark;
 
-  --bg: #1c1533;
+  --bg: #161029;
   --surface: #271f45;
   --ink: #f8f4ec;
   --muted: #cbc4df;
@@ -103,8 +121,8 @@
   --accent: #c3aeff;
   --button: #f8f4ec;
   --button-ink: #1c1533;
-  --tint: #3a2f63;
-  --pink: #4a2b55;
+  --tint: rgb(214 200 255 / 0.15);
+  --pink: rgb(255 143 199 / 0.22);
   --pink-line: #ff8fc7;
   --highlight: #5b4a93;
 
@@ -114,33 +132,10 @@
   --stroke-b: rgb(185 162 255 / 0.38);
 
   --paper: #2c2448;
+  --tile-edge: rgb(255 255 255 / 0.16);
 
   --shadow: 0 0 0 1px #43366e;
   --glow: 0 0 36px rgb(195 174 255 / 0.4);
-}
-[data-theme="dark"][data-tone="spotlight"] {
-  --bg: #4d1b3d;
-  --surface: #5e274c;
-  --ink: #fff6f0;
-  --muted: #efcfdf;
-  --line: #8a4a72;
-  --accent: #ffb5d3;
-  --button: #fff6f0;
-  --button-ink: #4d1b3d;
-  --tint: #6f325b;
-  --pink: #8d3a6b;
-  --pink-line: #ff9fcb;
-  --highlight: #8d3a6b;
-
-  --blob-a: #64264f;
-  --blob-b: #5b2a5e;
-  --stroke-a: rgb(255 181 211 / 0.28);
-  --stroke-b: rgb(255 181 211 / 0.36);
-
-  --paper: #5e274c;
-
-  --shadow: 0 0 0 1px #8a4a72;
-  --glow: 0 0 36px rgb(255 181 211 / 0.35);
 }
 
 /* High contrast, chosen by the visitor or by the system. */

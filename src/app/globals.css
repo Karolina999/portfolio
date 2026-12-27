@@ -68,6 +68,23 @@
     }
   }
 
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background: var(--spotlight);
+    /* Not quite zero, so the browser paints the lights before they are needed. */
+    opacity: 0.001;
+    transition: opacity 0.45s ease;
+    pointer-events: none;
+    will-change: opacity;
+  }
+
+  [data-tone="spotlight"] body::before {
+    opacity: 1;
+  }
+
   :focus-visible {
     outline: 3px solid var(--accent);
     outline-offset: 3px;
