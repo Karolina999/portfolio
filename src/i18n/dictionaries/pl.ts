@@ -135,9 +135,32 @@ export const pl: Dictionary = {
     },
   },
   projects: {
-    eyebrow: "Wybrane projekty",
-    title: "Nad czym",
-    emphasis: "pracowałam.",
+    heading: {
+      eyebrow: "Wybrane projekty",
+      title: "Nad czym",
+      emphasis: "pracowałam.",
+    },
+    previous: "Poprzedni projekt",
+    next: "Następny projekt",
+    viewOnGithub: "Zobacz na GitHubie",
+    sample: "przykładowy podgląd",
+    items: {
+      culinaryPlanner: {
+        kind: "Praca inżynierska · 2023",
+        title: "Culinary Planner",
+        text: "Aplikacja webowa wspierająca planowanie posiłków i zarządzanie przepisami, z klientem API generowanym przez Orval i backendem w ASP.NET.",
+      },
+      buddyPlatform: {
+        kind: "Lorem ipsum · dolor",
+        title: "Lorem ipsum dolor",
+        text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
+      },
+      buddyDocs: {
+        kind: "Lorem ipsum · amet",
+        title: "Consectetur elit",
+        text: "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
+      },
+    },
   },
   stack: {
     eyebrow: "Technologie i narzędzia",

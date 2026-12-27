@@ -1,0 +1,151 @@
+.deck {
+  --middle: translate(7px, 14px) rotate(1.2deg);
+  --back: translate(-7px, 26px) rotate(-1.4deg);
+
+  display: grid;
+  isolation: isolate;
+  padding: 10px clamp(14px, 3vw, 30px) 44px;
+  // Horizontal swipes change the card, vertical ones still scroll the page.
+  touch-action: pan-y;
+
+  @media (min-width: 640px) {
+    --middle: translate(22px, 20px) rotate(2.5deg);
+    --back: translate(-20px, 36px) rotate(-3deg);
+  }
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  grid-area: 1 / 1;
+  min-width: 0;
+  border: 2px solid var(--ink);
+  border-radius: 32px;
+  background: var(--surface);
+  overflow: hidden;
+  transform-origin: 50% 60%;
+  transition:
+    transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 0.4s ease,
+    background-color 0.6s ease,
+    border-color 0.6s ease,
+    z-index 0s 0.12s;
+
+  @media (min-width: 1024px) {
+    flex-direction: row;
+  }
+}
+
+.front {
+  z-index: 3;
+  box-shadow: 7px 7px 0 var(--accent);
+}
+
+.middle,
+.back {
+  cursor: pointer;
+
+  // Only the card itself reacts, not the texts and links on it.
+  > * {
+    pointer-events: none;
+  }
+}
+
+.middle {
+  z-index: 2;
+  transform: var(--middle);
+
+  @media (min-width: 640px) {
+    &:hover {
+      transform: translate(28px, 22px) rotate(3.4deg);
+    }
+  }
+}
+
+.back {
+  z-index: 1;
+  transform: var(--back);
+
+  @media (min-width: 640px) {
+    &:hover {
+      transform: translate(-26px, 40px) rotate(-4deg);
+    }
+  }
+}
+
+.leaving {
+  animation: send-to-back 0.75s cubic-bezier(0.3, 0.7, 0.2, 1);
+}
+
+@keyframes send-to-back {
+  0% {
+    z-index: 4;
+    transform: none;
+  }
+
+  45% {
+    z-index: 4;
+    transform: translate(5%, -40px) rotate(6deg);
+  }
+
+  46% {
+    z-index: 0;
+    transform: translate(5%, -40px) rotate(6deg);
+  }
+
+  100% {
+    z-index: 1;
+    transform: var(--back);
+  }
+}
+
+.title {
+  font-family: var(--font-bricolage), sans-serif;
+  font-size: 30px;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+
+  @media (min-width: 1024px) {
+    font-size: 34px;
+  }
+}
+
+.tabs {
+  display: none;
+
+  @media (min-width: 768px) {
+    display: flex;
+    gap: 4px;
+    min-width: 0;
+    padding: 6px;
+    border: 1.5px solid var(--ink);
+    border-radius: 28px;
+    background: var(--surface);
+    box-shadow: var(--shadow);
+  }
+}
+
+.tab {
+  padding: 10px 14px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+
+  &:hover {
+    background: var(--tint);
+  }
+
+  // A stroke instead of a bolder weight keeps the width of the tab.
+  &[aria-pressed="true"] {
+    background: var(--tint);
+    -webkit-text-stroke: 0.55px currentColor;
+  }
+
+  @media (min-width: 1024px) {
+    padding: 10px 18px;
+    font-size: 15px;
+  }
+}
