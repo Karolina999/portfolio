@@ -1,0 +1,91 @@
+// Hard offset shadow that grows on hover and collapses when pressed.
+@mixin lifted($color, $rest: 4px, $hover: 7px) {
+  box-shadow: $rest $rest 0 $color;
+
+  &:hover {
+    box-shadow: $hover $hover 0 $color;
+  }
+
+  &:active {
+    box-shadow: 1px 1px 0 $color;
+  }
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  font-weight: 700;
+  line-height: 1.65;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    transform 0.18s ease,
+    box-shadow 0.18s ease,
+    background-color 0.6s ease,
+    color 0.6s ease;
+
+  svg {
+    flex: none;
+    transition: transform 0.2s ease;
+  }
+
+  &:hover svg {
+    transform: scale(1.2) rotate(-8deg);
+  }
+}
+
+.primary {
+  @include lifted(var(--accent));
+
+  background: var(--button);
+  color: var(--button-ink);
+
+  &:hover {
+    transform: translateY(-2px);
+  }
+}
+
+.secondary {
+  @include lifted(var(--pink-line));
+
+  background: var(--surface);
+  color: var(--ink);
+
+  &:hover {
+    transform: translate(-3px, -3px);
+  }
+}
+
+.primary:active,
+.secondary:active {
+  transform: translate(2px, 2px);
+}
+
+.round {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+
+  @media (min-width: 768px) {
+    width: 48px;
+    height: 48px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button,
+  .button svg {
+    transition: none;
+  }
+
+  .button:hover,
+  .button:active,
+  .button:hover svg {
+    transform: none;
+  }
+}
