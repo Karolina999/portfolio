@@ -36,6 +36,13 @@ describe("Header", () => {
     expect(first("link", "English")).toHaveAttribute("aria-current", "true");
   });
 
+  it("downloads the CV in the language of the page", () => {
+    const link = screen.getByRole("link", { name: "Download CV" });
+
+    expect(link).toHaveAttribute("href", "/cv/Karolina_Sredniawa_CV_EN.pdf");
+    expect(link).toHaveAttribute("download");
+  });
+
   it("switches the theme and remembers it", async () => {
     await userEvent.click(first("switch", "Dark mode"));
 

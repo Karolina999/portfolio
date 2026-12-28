@@ -162,7 +162,8 @@
   overflow-wrap: anywhere;
 }
 
-.arrow {
+.arrow,
+.downArrow {
   transition: translate 0.25s ease;
 }
 
@@ -173,4 +174,8 @@ a.row:hover .value {
 
 a.row:hover .arrow {
   translate: 4px -4px;
+}
+
+a.row:hover .downArrow {
+  translate: 0 4px;
 }

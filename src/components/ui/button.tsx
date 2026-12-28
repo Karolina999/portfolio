@@ -36,7 +36,10 @@ export function Button({ variant, size, className, ...props }: ButtonProps) {
 
 type ButtonLinkProps = ButtonStyle & ComponentProps<"a">;
 
-/** Link styled as a button. Other pages of the site open without a reload. */
+/**
+ * Link styled as a button. Other pages of the site open without a reload;
+ * files to download need a regular link.
+ */
 export function ButtonLink({
   variant,
   size,
@@ -49,7 +52,7 @@ export function ButtonLink({
     ...props,
   };
 
-  return href?.startsWith("/") ? (
+  return href?.startsWith("/") && !props.download ? (
     <Link href={href} {...linkProps} />
   ) : (
     <a href={href} {...linkProps} />
