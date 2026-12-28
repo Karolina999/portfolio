@@ -309,7 +309,18 @@ export const pl: Dictionary = {
     copy: "Kopiuj e-mail",
     copied: "Skopiowano!",
   },
+  markdown: {
+    title: "Wersja Markdown",
+    lead: "Ta sama treść co na stronie, jako zwykły tekst dla narzędzi AI i do skopiowania.",
+    copy: "Kopiuj",
+    copied: "Skopiowano!",
+    download: "Pobierz .md",
+    education: "Wykształcenie",
+    languages: "Języki",
+    languageLevels: "polski (ojczysty), angielski (C1)",
+  },
   footer: {
+    viewAsMarkdown: "Zobacz jako Markdown",
     backToTop: "Do góry",
     credit: "Zaprojektowane i zbudowane z dbałością w Bielsku-Białej",
   },

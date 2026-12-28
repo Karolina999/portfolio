@@ -62,7 +62,7 @@ export default async function RootLayout({
           <div className="relative mx-auto max-w-[1224px] px-5 sm:px-6 md:px-8">
             <Header locale={lang} dictionary={dictionary} />
             {children}
-            <Footer labels={dictionary.footer} />
+            <Footer locale={lang} labels={dictionary.footer} />
           </div>
         </div>
       </body>

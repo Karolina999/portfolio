@@ -319,7 +319,18 @@ export const en = {
     copy: "Copy email",
     copied: "Copied!",
   },
+  markdown: {
+    title: "Markdown version",
+    lead: "The same content as on this site, as plain text ready for AI tools and copy-paste.",
+    copy: "Copy",
+    copied: "Copied!",
+    download: "Download .md",
+    education: "Education",
+    languages: "Languages",
+    languageLevels: "Polish (native), English (C1)",
+  },
   footer: {
+    viewAsMarkdown: "View as Markdown",
     backToTop: "Back to top",
     credit: "Designed & built with care in Bielsko-Biała",
   },

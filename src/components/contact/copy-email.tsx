@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import { Icon } from "@/components/ui/icon";
+import { useCopy } from "@/lib/use-copy";
 import { EMAIL } from "./contact-data";
 
 type CopyEmailProps = {
@@ -10,22 +10,7 @@ type CopyEmailProps = {
 };
 
 export function CopyEmail({ label, copiedLabel }: CopyEmailProps) {
-  const [copied, setCopied] = useState(false);
-
-  useEffect(() => {
-    if (!copied) return;
-    const timer = setTimeout(() => setCopied(false), 2000);
-    return () => clearTimeout(timer);
-  }, [copied]);
-
-  const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(EMAIL);
-      setCopied(true);
-    } catch {
-      // Blocked by the browser; the address next to it can still be selected.
-    }
-  };
+  const { copied, copy } = useCopy(EMAIL);
 
   return (
     <>
