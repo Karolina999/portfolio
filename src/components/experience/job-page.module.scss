@@ -10,8 +10,8 @@
   background-image: repeating-linear-gradient(
     transparent 0,
     transparent calc(var(--line-height) - 1px),
-    var(--line) calc(var(--line-height) - 1px),
-    var(--line) var(--line-height)
+    var(--rule) calc(var(--line-height) - 1px),
+    var(--rule) var(--line-height)
   );
   background-position: 0 -5px;
   box-shadow: var(--paper-shadow);

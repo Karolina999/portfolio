@@ -38,7 +38,7 @@
   --note-3: #cbbaff;
   --note-4: #aeeccb;
   --note-ink: #1a1a1f;
-  --note-muted: #44444e;
+  --note-muted: #33333b;
   --tape-a: rgb(240 110 165 / 0.6);
   --tape-b: rgb(130 95 235 / 0.5);
   --photo-filter: none;
@@ -99,7 +99,7 @@
   --note-2: #f4afcd;
   --note-3: #c7b8ff;
   --note-4: #a6e2c4;
-  --note-muted: #3a3a44;
+  --note-muted: #2e2e36;
   --tape-a: rgb(255 143 199 / 0.62);
   --tape-b: rgb(175 150 255 / 0.65);
   --photo-filter: brightness(0.84) saturate(0.92);
@@ -146,11 +146,14 @@
   --accent: #4a1fa0;
   --line: #1a1a1f;
   --pink-line: #b3125f;
+  --success: #146c42;
+  --note-muted: var(--note-ink);
   --stroke-a: transparent;
   --stroke-b: transparent;
   --blob-a: transparent;
   --blob-b: transparent;
   --grid: transparent;
+  --rule: transparent;
   --paper-grain: none;
 }
 
@@ -163,6 +166,7 @@
   --accent: #d9ccff;
   --line: #f3f2fb;
   --pink-line: #ffb8dc;
+  --success: #2fa36b;
 }
 
 /* Declared last so it mixes the colors of the current theme and tone. */
@@ -170,6 +174,8 @@
 [data-theme] {
   --strip: color-mix(in srgb, var(--accent) 20%, var(--paper));
   --strip-ink: var(--ink);
+  /* Ruled lines of the notebook page; high contrast removes them. */
+  --rule: var(--line);
 }
 
 [data-theme="dark"] {
