@@ -4,7 +4,7 @@ export const pl: Dictionary = {
   meta: {
     title: "Karolina Średniawa – Frontend Developer",
     description:
-      "Tworzę interfejsy webowe, w których czysty kod spotyka się z dbałością o design.",
+      "Od ponad 4 lat tworzę interfejsy webowe, w których czysty kod spotyka się z dbałością o design.",
   },
   skipToContent: "Przejdź do treści",
   nav: {
@@ -39,8 +39,8 @@ export const pl: Dictionary = {
   hero: {
     greeting: "Cześć! Jestem",
     role: "frontend developer",
-    text: "Tworzę interfejsy webowe, w których czysty kod spotyka się z dbałością o design.",
-    status: "Otwarta na propozycje",
+    text: "Od ponad 4 lat tworzę interfejsy webowe, w których czysty kod spotyka się z dbałością o design.",
+    status: "Otwarta na oferty pracy",
     location: "Bielsko-Biała, Polska",
     seeWork: "Poznaj moje projekty",
     getInTouch: "Napisz do mnie",
@@ -60,7 +60,7 @@ export const pl: Dictionary = {
     eyebrow: "O mnie",
     title: "Kod z",
     emphasis: "wyczuciem estetyki.",
-    lead: "Jestem Frontend Developerką z ponad 4-letnim doświadczeniem komercyjnym w rozwoju aplikacji webowych. Doświadczenie zdobywałam przy rozwoju platformy CI/CD Buddy Works, gdzie specjalizowałam się w React, TypeScript i Next.js.",
+    lead: "Jestem frontend developerką z ponad 4-letnim doświadczeniem komercyjnym w tworzeniu aplikacji webowych. Zdobywałam je przy rozwoju platformy CI/CD Buddy Works, gdzie specjalizowałam się w React, TypeScript i Next.js.",
     text: "Zależy mi na tym, żeby kod był dopracowany, czytelny i łatwy w utrzymaniu.",
     stats: {
       experience: "lata komercyjnego doświadczenia we frontendzie",
@@ -71,9 +71,9 @@ export const pl: Dictionary = {
         caption: "to ja!",
         alt: "Karolina na szlaku we mgle",
       },
-      dog: {
-        caption: "przerwa na psa",
-        alt: "Karolina z psem w ogrodzie",
+      dunes: {
+        caption: "w podróży",
+        alt: "Karolina na piaszczystych wydmach",
       },
       rocks: {
         caption: "po godzinach",
@@ -82,7 +82,7 @@ export const pl: Dictionary = {
     },
     design: {
       title: "Zanim pojawił się kod, był design.",
-      text: "Jestem z wykształcenia technikiem cyfrowych procesów graficznych i znam podstawy kompozycji oraz typografii. To wyczucie wizualnej spójności i detali zostało ze mną w każdym interfejsie, który tworzę.",
+      text: "Z wykształcenia jestem technikiem cyfrowych procesów graficznych, znam podstawy kompozycji i typografii. Dzięki temu w każdym interfejsie, który tworzę, dbam o wizualną spójność i detale.",
     },
     notes: [
       {
@@ -99,7 +99,7 @@ export const pl: Dictionary = {
       },
       {
         title: "Otwartość na nowe technologie",
-        text: "Chętnie poznaję nowe narzędzia, a AI wspiera mnie na co dzień.",
+        text: "Chętnie poznaję nowe narzędzia, a z AI korzystam na co dzień.",
       },
     ],
     previousNote: "Poprzednia notatka",
@@ -142,7 +142,7 @@ export const pl: Dictionary = {
   projects: {
     heading: {
       eyebrow: "Wybrane projekty",
-      title: "Rzeczy, które",
+      title: "To, co",
       emphasis: "stworzyłam.",
     },
     previous: "Poprzedni projekt",
@@ -175,7 +175,7 @@ export const pl: Dictionary = {
     lead: "Zobacz, jak działają i z czego są zbudowane.",
     more: {
       title: "Więcej na GitHubie",
-      text: "Kod moich projektów znajdziesz na moim profilu GitHub.",
+      text: "Kod projektów znajdziesz na moim profilu na GitHubie.",
       open: "Otwórz GitHub",
     },
   },
@@ -187,10 +187,12 @@ export const pl: Dictionary = {
     items: {
       culinaryPlanner: {
         lead: "Aplikacja webowa z mojej pracy inżynierskiej. Pomaga odpowiedzieć na dwa codzienne pytania: co ugotować i co kupić.",
+        demoNote:
+          "Nie ma wersji demo: aplikacja potrzebuje własnego serwera i bazy danych.",
         features: [
-          "Wyszukiwarka przepisów z filtrami kategorii, trudności i liczby osób",
+          "Wyszukiwarka przepisów z filtrami kategorii, trudności i liczby porcji",
           "Planer dnia z pięcioma posiłkami, do których dodaje się przepisy lub pojedyncze produkty",
-          "Lista zakupów tworzona z zaplanowanego dnia jednym przyciskiem",
+          "Lista zakupów tworzona z zaplanowanego dnia jednym kliknięciem",
           "Dodawanie i edycja przepisów ze składnikami i krokami",
           "Konta, ulubione przepisy i recenzje",
         ],
@@ -222,6 +224,8 @@ export const pl: Dictionary = {
       },
       culinaryApi: {
         lead: "Serwerowa część mojej pracy inżynierskiej. Przechowuje przepisy, plany posiłków, listy zakupów i konta oraz udostępnia je aplikacji webowej.",
+        demoNote:
+          "Nie ma wersji demo: API potrzebuje własnego serwera i bazy danych.",
         features: [
           "Endpointy dla przepisów, planów posiłków, list zakupów, ulubionych i recenzji",
           "Logowanie z tokenami JWT i hasła haszowane algorytmem BCrypt",
@@ -264,7 +268,7 @@ export const pl: Dictionary = {
           },
           {
             title: "Kolory w jednym miejscu",
-            text: "Wszystkie kolory to zmienne CSS. Motyw zmienia jeden atrybut strony, bez ponownego renderowania.",
+            text: "Wszystkie kolory to zmienne CSS. Do zmiany motywu wystarcza jeden atrybut strony, bez ponownego renderowania.",
           },
           {
             title: "Automatyczna kontrola jakości",
@@ -290,7 +294,7 @@ export const pl: Dictionary = {
       languages: "Języki programowania",
       frameworks: "Frameworki i biblioteki",
       styling: "Stylowanie",
-      api: "API i autoryzacja",
+      api: "API i uwierzytelnianie",
       forms: "Formularze i walidacja",
       testing: "Testy i dokumentacja",
       tools: "Narzędzia",
@@ -305,7 +309,8 @@ export const pl: Dictionary = {
     sayHi: "odezwij się!",
     title: "Stwórzmy coś",
     emphasis: "razem.",
-    workMode: "Mieszkam w Bielsku-Białej, chętnie pracuję zdalnie i hybrydowo.",
+    workMode:
+      "Mieszkam w Bielsku-Białej. Interesuje mnie praca zdalna lub hybrydowa, mogę zacząć od zaraz.",
     write: "Napisz do mnie",
     email: "E-mail",
     copy: "Kopiuj e-mail",
@@ -324,6 +329,6 @@ export const pl: Dictionary = {
   footer: {
     viewAsMarkdown: "Zobacz jako Markdown",
     backToTop: "Do góry",
-    credit: "Stworzone z dbałością w Bielsku-Białej",
+    credit: "Zaprojektowane i napisane w Bielsku-Białej",
   },
 };
