@@ -1,5 +1,6 @@
 import { act, fireEvent, render, screen } from "@testing-library/react";
 import { getDictionary } from "@/i18n/get-dictionary";
+import { cvFiles } from "@/lib/cv";
 import { Contact } from "./contact";
 import { EMAIL } from "./contact-data";
 
@@ -11,7 +12,13 @@ beforeEach(() => {
     configurable: true,
     value: { writeText },
   });
-  render(<Contact status="Open" content={getDictionary("en").contact} />);
+  render(
+    <Contact
+      status="Open"
+      content={getDictionary("en").contact}
+      cv={{ href: cvFiles.en, label: "Download CV (PDF)" }}
+    />,
+  );
 });
 
 afterEach(() => {
@@ -25,7 +32,7 @@ const clickCopy = () =>
   });
 
 describe("Contact", () => {
-  it("links to the email and profiles", () => {
+  it("links to the email, profiles and CV", () => {
     const links = screen
       .getAllByRole("link")
       .map((link) => link.getAttribute("href"));
@@ -35,6 +42,7 @@ describe("Contact", () => {
       `mailto:${EMAIL}`,
       expect.stringContaining("linkedin.com"),
       expect.stringContaining("github.com"),
+      cvFiles.en,
     ]);
   });
 

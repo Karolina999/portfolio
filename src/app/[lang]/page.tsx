@@ -8,6 +8,7 @@ import { Projects } from "@/components/projects/projects";
 import { Stack } from "@/components/stack/stack";
 import { isLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
+import { cvFiles } from "@/lib/cv";
 
 export default async function HomePage({ params }: PageProps<"/[lang]">) {
   const { lang } = await params;
@@ -26,7 +27,11 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
           allProjectsHref={`/${lang}/projects`}
         />
         <Stack content={dictionary.stack} />
-        <Contact status={dictionary.hero.status} content={dictionary.contact} />
+        <Contact
+          status={dictionary.hero.status}
+          content={dictionary.contact}
+          cv={{ href: cvFiles[lang], label: dictionary.cv.downloadPdf }}
+        />
       </main>
     </>
   );

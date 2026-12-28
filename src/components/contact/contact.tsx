@@ -9,6 +9,7 @@ import styles from "./contact.module.scss";
 type ContactProps = {
   status: string;
   content: Dictionary["contact"];
+  cv: { href: string; label: string };
 };
 
 function Decoration() {
@@ -33,7 +34,7 @@ function Decoration() {
   );
 }
 
-export function Contact({ status, content }: ContactProps) {
+export function Contact({ status, content, cv }: ContactProps) {
   return (
     <section
       id="contact"
@@ -92,6 +93,15 @@ export function Contact({ status, content }: ContactProps) {
               </a>
             </li>
           ))}
+          <li>
+            <a href={cv.href} download className={styles.row}>
+              <span className={styles.label}>CV</span>{" "}
+              <span className={`${styles.value} text-lg lg:text-xl`}>
+                {cv.label}
+              </span>
+              <Icon name="download" size={20} className={styles.downArrow} />
+            </a>
+          </li>
         </ul>
       </div>
     </section>

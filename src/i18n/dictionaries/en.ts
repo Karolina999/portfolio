@@ -39,6 +39,10 @@ export const en = {
     textSize: "Text size",
     reset: "Reset",
   },
+  cv: {
+    download: "Download CV",
+    downloadPdf: "Download CV (PDF)",
+  },
   hero: {
     greeting: "Hi! I'm",
     role: "frontend developer",

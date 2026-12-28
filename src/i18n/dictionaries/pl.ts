@@ -32,6 +32,10 @@ export const pl: Dictionary = {
     textSize: "Rozmiar tekstu",
     reset: "Przywróć domyślne",
   },
+  cv: {
+    download: "Pobierz CV",
+    downloadPdf: "Pobierz CV (PDF)",
+  },
   hero: {
     greeting: "Cześć! Jestem",
     role: "frontend developer",
