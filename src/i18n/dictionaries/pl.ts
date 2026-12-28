@@ -60,7 +60,7 @@ export const pl: Dictionary = {
     eyebrow: "O mnie",
     title: "Kod z",
     emphasis: "wyczuciem estetyki.",
-    lead: "Jestem frontend developerką z ponad 4-letnim doświadczeniem komercyjnym w tworzeniu aplikacji webowych. Zdobywałam je przy rozwoju platformy CI/CD Buddy Works, gdzie specjalizowałam się w React, TypeScript i Next.js.",
+    lead: "Jestem frontend developerką z ponad 4-letnim doświadczeniem komercyjnym w tworzeniu aplikacji webowych. Zdobywałam je przy rozwoju platformy CI/CD Buddy Works, gdzie specjalizowałam się w **React**, **TypeScript** i **Next.js**.",
     text: "Zależy mi na tym, żeby kod był dopracowany, czytelny i łatwy w utrzymaniu.",
     stats: {
       experience: "lata komercyjnego doświadczenia we frontendzie",
@@ -117,9 +117,10 @@ export const pl: Dictionary = {
       dutiesTitle: "Czym się zajmowałam",
       lead: "Rozwój frontendu platformy CI/CD Buddy Works.",
       duties: [
-        "Tworzenie nowych widoków i komponentów interfejsu w React i TypeScript.",
-        "Budowanie responsywnych interfejsów na podstawie projektów graficznych.",
-        "Testy jednostkowe w Jest i dokumentacja komponentów w Storybooku.",
+        "Tworzenie nowych widoków i komponentów interfejsu w **React**, **TypeScript** i **Next.js**.",
+        "Budowanie responsywnych interfejsów w **SCSS** i **Tailwind CSS** na podstawie projektów w **Figmie**.",
+        "Integracja aplikacji z **REST API**.",
+        "Testy jednostkowe w **Jest** i dokumentacja komponentów w **Storybooku**.",
         "Refaktoryzacja kodu i poprawa jego czytelności.",
         "Współpraca z zespołami backendowymi, UX/UI i QA.",
       ],

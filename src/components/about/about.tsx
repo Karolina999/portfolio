@@ -1,3 +1,4 @@
+import { RichText } from "@/components/ui/rich-text";
 import type { Dictionary } from "@/i18n/dictionaries/en";
 import { Highlighter } from "./highlighter";
 import { Marquee } from "./marquee";
@@ -55,7 +56,9 @@ export function About({ content }: AboutProps) {
               >
                 {content.title} <Highlighter>{content.emphasis}</Highlighter>
               </h2>
-              <p className="order-4 text-lg lg:text-[19px]">{content.lead}</p>
+              <p className="order-4 text-lg lg:text-[19px]">
+                <RichText text={content.lead} />
+              </p>
               <p className="order-4 text-muted">{content.text}</p>
               <Stats labels={content.stats} className="order-4 xl:hidden" />
             </div>
