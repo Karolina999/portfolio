@@ -52,7 +52,7 @@ describe("About", () => {
   });
 
   it("flips through the notes in both directions", async () => {
-    expect(noteOnTop()).toBe("Independent & accountable");
+    expect(noteOnTop()).toBe("Independent & reliable");
 
     await userEvent.click(screen.getByRole("button", { name: "Next note" }));
     expect(noteOnTop()).toBe("Quality-focused");

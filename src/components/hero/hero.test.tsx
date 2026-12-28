@@ -17,7 +17,7 @@ describe("Hero", () => {
   it("links to projects and contact", () => {
     render(<Hero content={getDictionary("en").hero} />);
 
-    expect(screen.getByRole("link", { name: "See my work" })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: "Explore my projects" })).toHaveAttribute(
       "href",
       "#projects",
     );
