@@ -69,7 +69,7 @@ export const en = {
     eyebrow: "About me",
     title: "A developer with a",
     emphasis: "designer's eye.",
-    lead: "I'm a Frontend Developer with over four years of professional experience building web applications. I gained it developing the Buddy Works CI/CD platform, where I specialized in React, TypeScript and Next.js.",
+    lead: "I'm a Frontend Developer with over four years of professional experience building web applications. I gained it developing the Buddy Works CI/CD platform, where I specialized in **React**, **TypeScript** and **Next.js**.",
     text: "I care about code quality, readability and maintainability.",
     stats: {
       experience: "years of commercial frontend experience",
@@ -126,9 +126,10 @@ export const en = {
       dutiesTitle: "What I worked on",
       lead: "Developed the frontend of the Buddy Works CI/CD platform.",
       duties: [
-        "Created new views and UI components in React and TypeScript.",
-        "Built responsive interfaces from design mockups.",
-        "Wrote unit tests in Jest and documented components in Storybook.",
+        "Created new views and UI components in **React**, **TypeScript** and **Next.js**.",
+        "Built responsive interfaces from **Figma** designs with **SCSS** and **Tailwind CSS**.",
+        "Integrated the application with **REST APIs**.",
+        "Wrote unit tests in **Jest** and documented components in **Storybook**.",
         "Refactored existing code to make it easier to read.",
         "Worked with backend, UX/UI and QA specialists.",
       ],

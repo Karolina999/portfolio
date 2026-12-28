@@ -1,4 +1,5 @@
 import { Icon } from "@/components/ui/icon";
+import { RichText } from "@/components/ui/rich-text";
 import type { Dictionary } from "@/i18n/dictionaries/en";
 import { BuddyLogo } from "./buddy-logo";
 import { JOB_TITLE } from "./experience-data";
@@ -46,7 +47,7 @@ export function JobPage({ job }: JobPageProps) {
         {job.dutiesTitle}
       </h4>
       <p className="max-w-[660px] font-medium">{job.lead}</p>
-      <ul className="max-w-[660px] text-muted">
+      <ul className="max-w-[760px] text-muted">
         {job.duties.map((duty) => (
           <li key={duty} className="flex gap-3">
             <Icon
@@ -55,7 +56,9 @@ export function JobPage({ job }: JobPageProps) {
               strokeWidth={2.8}
               className="mt-1 flex-none text-accent sm:mt-1.5"
             />
-            {duty}
+            <span>
+              <RichText text={duty} />
+            </span>
           </li>
         ))}
       </ul>

@@ -2,6 +2,7 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { Button, ButtonLink, IconButton } from "./button";
 import { Icon } from "./icon";
+import { RichText } from "./rich-text";
 import { SectionHeading } from "./section-heading";
 
 describe("Button", () => {
@@ -59,5 +60,14 @@ describe("SectionHeading", () => {
     expect(
       screen.getByRole("heading", { level: 2, name: "Things I've built." }),
     ).toBeInTheDocument();
+  });
+});
+
+describe("RichText", () => {
+  it("shows the words between asterisks in bold", () => {
+    const { container } = render(<RichText text="I use **React** daily." />);
+
+    expect(container).toHaveTextContent("I use React daily.");
+    expect(screen.getByText("React").tagName).toBe("STRONG");
   });
 });
