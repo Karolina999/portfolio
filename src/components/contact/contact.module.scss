@@ -23,7 +23,7 @@
   }
 
   // Background of the card itself. The tint is see-through in dark themes, so
-  // it needs a solid colour below to hide the sheet and keep texts readable.
+  // it needs a solid color below to hide the sheet and keep texts readable.
   &::after {
     content: "";
     position: absolute;

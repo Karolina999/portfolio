@@ -69,7 +69,7 @@ export const en = {
     eyebrow: "About me",
     title: "A developer with a",
     emphasis: "designer's eye.",
-    lead: "I'm a Frontend Developer with over four years of professional experience building web applications. I gained it developing the Buddy Works CI/CD platform, where I specialised in React, TypeScript and Next.js.",
+    lead: "I'm a Frontend Developer with over four years of professional experience building web applications. I gained it developing the Buddy Works CI/CD platform, where I specialized in React, TypeScript and Next.js.",
     text: "I care about code quality, readability and maintainability.",
     stats: {
       experience: "years of commercial frontend experience",
@@ -81,7 +81,7 @@ export const en = {
         alt: "Karolina on a misty trail",
       },
       dunes: {
-        caption: "travelling",
+        caption: "traveling",
         alt: "Karolina on sand dunes",
       },
       rocks: {
@@ -136,7 +136,7 @@ export const en = {
     university: {
       kind: "University",
       title: "Bachelor of Engineering in Computer Science",
-      text: "University of Technology and Humanities in Bielsko-Biała. Specialisation: Software Engineering.",
+      text: "University of Technology and Humanities in Bielsko-Biała. Specialization: Software Engineering.",
       note: "Since 2023 the school has been called the University of Bielsko-Biała (Uniwersytet Bielsko-Bialski).",
       thesis: "Engineering thesis: Culinary Planner",
       grade: "5.0",
@@ -203,7 +203,7 @@ export const en = {
           "A day planner with five meals, filled with recipes or individual products",
           "A shopping list made from the planned day in one click",
           "Adding and editing recipes with ingredients and steps",
-          "Accounts, favourite recipes and reviews",
+          "Accounts, favorite recipes and reviews",
         ],
         inside: [
           {
@@ -239,7 +239,7 @@ export const en = {
         demoNote:
           "There is no live demo: the API needs its own server and database.",
         features: [
-          "Endpoints for recipes, meal plans, shopping lists, favourites and reviews",
+          "Endpoints for recipes, meal plans, shopping lists, favorites and reviews",
           "Login with JWT tokens and passwords hashed with BCrypt",
           "Recipe ratings calculated from user reviews",
           "Interactive API documentation in Swagger",
@@ -279,8 +279,8 @@ export const en = {
             text: "Next.js generates every page when the project is built, so the server sends finished content right away.",
           },
           {
-            title: "Colours in one place",
-            text: "All colours are CSS variables. The theme changes with one attribute on the page, without rendering it again.",
+            title: "Colors in one place",
+            text: "All colors are CSS variables. The theme changes with one attribute on the page, without rendering it again.",
           },
           {
             title: "Automated quality checks",

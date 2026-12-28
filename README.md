@@ -57,6 +57,6 @@ docker run --rm -p 3000:3000 portfolio
 - `src/app` – pages, all built in advance for `/en` and `/pl`
 - `src/components` – one folder for each section, with its styles, stories and tests
 - `src/i18n/dictionaries` – all texts; the Markdown version and share images use them too
-- `src/styles/tokens.css` – colours of the light and dark theme
+- `src/styles/tokens.css` – colors of the light and dark theme
 
 To add a project, describe it in `src/components/projects/project-data.ts`, `project-screens.ts` and both dictionaries. Its page, sitemap entry, share image and Markdown section are created from there.

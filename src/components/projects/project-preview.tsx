@@ -12,7 +12,7 @@ type ProjectPreviewProps = {
   compact?: boolean;
 };
 
-/** Main picture of the project, tilted on a coloured background. */
+/** Main picture of the project, tilted on a colored background. */
 export function ProjectPreview({ project, compact }: ProjectPreviewProps) {
   const [screen] = screens[project];
 
