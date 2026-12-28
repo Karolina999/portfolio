@@ -19,11 +19,11 @@ function projectBlocks(
   { projects: { items }, projectDetails }: Dictionary,
 ) {
   const { title, kind } = items[id];
-  const { lead, features, inside } = projectDetails.items[id];
+  const { lead, demoNote, features, inside } = projectDetails.items[id];
 
   return [
     `### ${title}`,
-    `${kind}. ${lead}`,
+    [`${kind}. ${lead}`, demoNote].filter(Boolean).join(" "),
     `#### ${projectDetails.features}`,
     list(features),
     `#### ${projectDetails.inside}`,

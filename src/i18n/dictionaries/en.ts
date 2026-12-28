@@ -1,5 +1,7 @@
 type ProjectDetails = {
   lead: string;
+  /** Says why the project cannot be tried online. */
+  demoNote?: string;
   features: string[];
   inside: { title: string; text: string }[];
   /** Captions, in the order of the pictures. */
@@ -11,7 +13,7 @@ export const en = {
   meta: {
     title: "Karolina Średniawa – Frontend Developer",
     description:
-      "I build web interfaces where clean code meets a careful eye for design.",
+      "For over 4 years I have been building web interfaces where clean code meets a careful eye for design.",
   },
   skipToContent: "Skip to content",
   nav: {
@@ -46,7 +48,7 @@ export const en = {
   hero: {
     greeting: "Hi! I'm",
     role: "frontend developer",
-    text: "I build web interfaces where clean code meets a careful eye for design.",
+    text: "For over 4 years I have been building web interfaces where clean code meets a careful eye for design.",
     status: "Open to work",
     location: "Bielsko-Biała, Poland",
     seeWork: "Explore my projects",
@@ -78,9 +80,9 @@ export const en = {
         caption: "that's me!",
         alt: "Karolina on a misty trail",
       },
-      dog: {
-        caption: "dog break",
-        alt: "Karolina with a dog in a garden",
+      dunes: {
+        caption: "travelling",
+        alt: "Karolina on sand dunes",
       },
       rocks: {
         caption: "off the clock",
@@ -106,7 +108,7 @@ export const en = {
       },
       {
         title: "Open to new tech",
-        text: "I enjoy trying new tools, and AI supports my daily work.",
+        text: "I enjoy trying new tools, and I use AI in my daily work.",
       },
     ],
     previousNote: "Previous note",
@@ -135,7 +137,7 @@ export const en = {
       kind: "University",
       title: "Bachelor of Engineering in Computer Science",
       text: "University of Technology and Humanities in Bielsko-Biała. Specialisation: Software Engineering.",
-      note: "Since 2023 the school is called the University of Bielsko-Biała (Uniwersytet Bielsko-Bialski).",
+      note: "Since 2023 the school has been called the University of Bielsko-Biała (Uniwersytet Bielsko-Bialski).",
       thesis: "Engineering thesis: Culinary Planner",
       grade: "5.0",
       gradeLabel: "final grade",
@@ -194,10 +196,12 @@ export const en = {
     items: {
       culinaryPlanner: {
         lead: "The web app from my engineering thesis. It helps with two everyday questions: what to cook and what to buy.",
+        demoNote:
+          "There is no live demo: the app needs its own server and database. The screenshots show how it works.",
         features: [
           "Recipe search with filters for category, difficulty and servings",
           "A day planner with five meals, filled with recipes or individual products",
-          "A shopping list made from the planned day with one button",
+          "A shopping list made from the planned day in one click",
           "Adding and editing recipes with ingredients and steps",
           "Accounts, favourite recipes and reviews",
         ],
@@ -229,6 +233,8 @@ export const en = {
       },
       culinaryApi: {
         lead: "The server side of my engineering thesis. It stores recipes, meal plans, shopping lists and accounts, and shares them with the web app.",
+        demoNote:
+          "There is no live demo: the API needs its own server and database.",
         features: [
           "Endpoints for recipes, meal plans, shopping lists, favourites and reviews",
           "Login with JWT tokens and passwords hashed with BCrypt",
@@ -315,7 +321,8 @@ export const en = {
     sayHi: "say hi!",
     title: "Let's create something",
     emphasis: "together.",
-    workMode: "Based in Bielsko-Biała, open to remote and hybrid work.",
+    workMode:
+      "Based in Bielsko-Biała, open to remote and hybrid work. I can start right away.",
     write: "Email me",
     email: "Email",
     copy: "Copy email",

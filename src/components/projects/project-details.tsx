@@ -48,7 +48,8 @@ export function ProjectDetails({
   relatedHref,
 }: ProjectDetailsProps) {
   const { kind, title } = labels.items[id];
-  const { lead, features, inside, related, ...details } = content.items[id];
+  const { lead, demoNote, features, inside, related, ...details } =
+    content.items[id];
   const [mainCaption, ...captions] = details.screens;
   const [mainScreen, ...otherScreens] = screens[id];
 
@@ -77,6 +78,9 @@ export function ProjectDetails({
             <Icon name="github" />
             {labels.viewOnGithub}
           </ButtonLink>
+          {demoNote && (
+            <p className="max-w-[520px] text-sm text-muted">{demoNote}</p>
+          )}
         </div>
         {mainScreen ? (
           <Screen caption={mainCaption}>
