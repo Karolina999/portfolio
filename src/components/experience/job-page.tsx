@@ -47,7 +47,7 @@ export function JobPage({ job }: JobPageProps) {
         {job.dutiesTitle}
       </h4>
       <p className="max-w-[660px] font-medium">{job.lead}</p>
-      <ul className="max-w-[760px] text-muted">
+      <ul className="max-w-[840px] text-muted">
         {job.duties.map((duty) => (
           <li key={duty} className="flex gap-3">
             <Icon
