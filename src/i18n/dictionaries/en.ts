@@ -221,9 +221,12 @@ export const en = {
         ],
         screens: [
           "a recipe with ingredients and steps",
+          "the home page",
           "searching for recipes",
           "adding a recipe",
           "shopping lists",
+          "products on a list",
+          "the phone version",
         ],
         related: {
           title: "And the backend?",
