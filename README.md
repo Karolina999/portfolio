@@ -2,6 +2,8 @@
 
 Personal portfolio of Karolina Średniawa, frontend developer. Available in English and Polish.
 
+**Live site:** [karolinasredniawa.com](https://karolinasredniawa.com)
+
 ## Tech stack
 
 - Next.js (App Router), React and TypeScript
