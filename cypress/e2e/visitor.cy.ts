@@ -59,9 +59,39 @@ describe("A visitor", () => {
     cy.location("hash").should("eq", "#contact");
     cy.get("dialog[open]").should("not.exist");
   });
+
+  it("finds one menu on a phone, also further down the page", () => {
+    cy.viewport(390, 844);
+    cy.visit("/en");
+    cy.get("nav[aria-label='Page sections']").should("not.be.visible");
+
+    cy.get("#projects").scrollIntoView();
+    cy.get("button[aria-label='Menu']").then(($button) => {
+      const { top, bottom } = $button[0].getBoundingClientRect();
+      expect(top).to.be.at.least(0);
+      expect(bottom).to.be.at.most(844);
+    });
+  });
 });
 
 describe("Layout", () => {
+  for (const textSize of ["100", "112", "125"]) {
+    it(`keeps the menu on a small phone with text at ${textSize}%`, () => {
+      cy.viewport(320, 800);
+      cy.visit("/pl", {
+        onBeforeLoad({ localStorage }) {
+          localStorage.setItem(
+            "portfolio-preferences",
+            JSON.stringify({ textSize, plainFont: true }),
+          );
+        },
+      });
+      cy.get("button[aria-label='Menu']").then(($button) => {
+        expect($button[0].getBoundingClientRect().right).to.be.at.most(320);
+      });
+    });
+  }
+
   for (const width of [320, 390, 640, 768, 1024, 1280, 1440]) {
     it(`fits a screen ${width}px wide`, () => {
       cy.viewport(width, 800);

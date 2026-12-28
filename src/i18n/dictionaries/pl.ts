@@ -44,7 +44,6 @@ export const pl: Dictionary = {
     location: "Bielsko-Biała, Polska",
     seeWork: "Poznaj moje projekty",
     getInTouch: "Napisz do mnie",
-    ring: "FRONTEND ✦ REACT ✦ TYPESCRIPT ✦ NEXT.JS ✦",
   },
   about: {
     strip: [

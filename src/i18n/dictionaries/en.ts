@@ -53,7 +53,6 @@ export const en = {
     location: "Bielsko-Biała, Poland",
     seeWork: "Explore my projects",
     getInTouch: "Get in touch",
-    ring: "FRONTEND ✦ REACT ✦ TYPESCRIPT ✦ NEXT.JS ✦",
   },
   about: {
     strip: [

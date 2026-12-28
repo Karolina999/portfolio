@@ -1,0 +1,54 @@
+// On phones the header stays in view, because it holds the only menu there.
+.header {
+  @media (max-width: 639.98px) {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    margin-inline: -20px;
+    padding-inline: 20px;
+
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: color-mix(in srgb, var(--bg) 88%, transparent);
+      backdrop-filter: blur(12px);
+
+      // At the top of the page the bar would cut the shapes in the background.
+      // Browsers without scroll timelines show it all the time.
+      @supports (animation-timeline: scroll()) {
+        animation: appear linear both;
+        animation-timeline: scroll();
+        animation-range: 0 64px;
+      }
+    }
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+// Larger text leaves no room for everything on a phone. The menu has to stay
+// on the screen; the CV can also be downloaded in the contact section.
+:is(:global([data-text="112"]), :global([data-text="125"])) .header {
+  @media (max-width: 639.98px) {
+    .cv {
+      display: none;
+    }
+
+    .signature {
+      font-size: 21px;
+    }
+  }
+}
+
+// The plain font is wider than the handwriting.
+:global([data-font="plain"]) .signature {
+  @media (max-width: 379.98px) {
+    font-size: 21px;
+  }
+}

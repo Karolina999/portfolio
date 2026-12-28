@@ -7,6 +7,7 @@
 .title {
   // Leaves room for the role sticker, which sits below the name here.
   position: relative;
+  padding-top: 100px;
   padding-bottom: 56px;
   font-family: var(--font-bricolage), sans-serif;
   font-size: clamp(56px, 11vw, 160px);
@@ -16,6 +17,7 @@
   white-space: nowrap;
 
   @media (min-width: 640px) {
+    padding-top: 0;
     padding-bottom: 64px;
   }
 
@@ -89,7 +91,7 @@
 .photo {
   position: absolute;
   z-index: 1;
-  top: 14px;
+  top: 26px;
   right: -44px;
   width: 180px;
   pointer-events: none;
@@ -163,36 +165,4 @@
   background: var(--tint);
   box-shadow: var(--shadow);
   filter: var(--photo-filter);
-}
-
-.ring {
-  position: absolute;
-  bottom: -22%;
-  left: -9%;
-  display: none;
-  width: 116px;
-  height: 116px;
-  border-radius: 50%;
-  background: var(--button);
-  box-shadow: var(--glow);
-  color: var(--button-ink);
-
-  @media (min-width: 768px) {
-    display: block;
-  }
-
-  @media (min-width: 1024px) {
-    width: 172px;
-    height: 172px;
-  }
-}
-
-.ringText {
-  display: block;
-  width: 100%;
-  height: 100%;
-  font-size: 19px;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  animation: spin 28s linear infinite;
 }

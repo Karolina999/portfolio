@@ -1,13 +1,8 @@
 import Image from "next/image";
 import portrait from "@/assets/photos/portrait.webp";
-import { Sparkle } from "@/components/ui/icon";
 import styles from "./hero.module.scss";
 
-type HeroPhotoProps = {
-  ringText: string;
-};
-
-export function HeroPhoto({ ringText }: HeroPhotoProps) {
+export function HeroPhoto() {
   return (
     <div className={styles.photo}>
       <div aria-hidden="true" className={styles.blobLarge} />
@@ -53,21 +48,6 @@ export function HeroPhoto({ ringText }: HeroPhotoProps) {
         fetchPriority="high"
         className={styles.portrait}
       />
-      <div aria-hidden="true" className={styles.ring}>
-        <svg viewBox="0 0 200 200" className={styles.ringText}>
-          <path
-            id="hero-ring"
-            d="M100 100m-72 0a72 72 0 1 1 144 0a72 72 0 1 1-144 0"
-            fill="none"
-          />
-          <text fill="currentColor">
-            <textPath href="#hero-ring" textLength="446">
-              {ringText}
-            </textPath>
-          </text>
-        </svg>
-        <Sparkle size={44} className="absolute inset-0 m-auto text-pink-line" />
-      </div>
     </div>
   );
 }
