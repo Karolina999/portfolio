@@ -57,23 +57,8 @@
   width: max-content;
   padding: 11px 22px 11px 18px;
   background: var(--accent);
-  // A strip of tape with torn ends; a frame would make it look like a button.
-  clip-path: polygon(
-    0 0,
-    100% 0,
-    calc(100% - 6px) 17%,
-    100% 33%,
-    calc(100% - 6px) 50%,
-    100% 67%,
-    calc(100% - 6px) 83%,
-    100% 100%,
-    0 100%,
-    6px 83%,
-    0 67%,
-    6px 50%,
-    0 33%,
-    6px 17%
-  );
+  // Uneven like the portrait; a frame would make it look like a button.
+  border-radius: 22px 30px 20px 32px / 26px 22px 30px 20px;
   color: var(--bg);
   font-family: var(--font-dm-sans), system-ui, sans-serif;
   font-size: 16px;
