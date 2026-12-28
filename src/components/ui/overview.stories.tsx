@@ -110,7 +110,11 @@ export const Light: Story = { args: { theme: "light" } };
 
 export const Dark: Story = { args: { theme: "dark" } };
 
-export const Spotlight: Story = {
+export const SpotlightLight: Story = {
+  args: { theme: "light", tone: "spotlight" },
+};
+
+export const SpotlightDark: Story = {
   args: { theme: "dark", tone: "spotlight" },
 };
 
@@ -120,6 +124,7 @@ export const AllThemes: Story = {
     <div className="grid xl:grid-cols-2">
       <Overview theme="light" />
       <Overview theme="dark" />
+      <Overview theme="light" tone="spotlight" />
       <Overview theme="dark" tone="spotlight" />
     </div>
   ),

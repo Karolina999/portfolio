@@ -43,23 +43,23 @@
   --tape-b: rgb(130 95 235 / 0.5);
   --photo-filter: none;
 
-  /* Soft lights behind the Toolkit section; always set, so they can fade out. */
+  /* Grain for dark surfaces. */
   --noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='260' height='260' filter='url(%23n)'/%3E%3C/svg%3E");
+  /* Soft lights behind the Toolkit section; always set, so they can fade out. */
   --spotlight:
-    var(--noise),
     radial-gradient(
       60vmax 50vmax at 88% 12%,
-      rgb(112 76 214 / 0.48),
+      rgb(150 80 225 / 0.46),
       transparent 70%
     ),
     radial-gradient(
       55vmax 45vmax at 4% 92%,
-      rgb(178 58 128 / 0.45),
+      rgb(214 70 150 / 0.36),
       transparent 70%
     ),
     radial-gradient(
       45vmax 40vmax at 12% 0%,
-      rgb(48 78 176 / 0.4),
+      rgb(196 92 206 / 0.32),
       transparent 70%
     );
   --tile-edge: transparent;
@@ -104,13 +104,56 @@
   --tape-b: rgb(175 150 255 / 0.65);
   --photo-filter: brightness(0.84) saturate(0.92);
 
+  --spotlight:
+    var(--noise),
+    radial-gradient(
+      60vmax 50vmax at 88% 12%,
+      rgb(112 76 214 / 0.48),
+      transparent 70%
+    ),
+    radial-gradient(
+      55vmax 45vmax at 4% 92%,
+      rgb(178 58 128 / 0.45),
+      transparent 70%
+    ),
+    radial-gradient(
+      45vmax 40vmax at 12% 0%,
+      rgb(48 78 176 / 0.4),
+      transparent 70%
+    );
+
   --shadow: 0 0 0 1px #30323f;
   --glow: 0 0 36px rgb(185 162 255 / 0.45);
   --paper-shadow: 0 0 0 1px #30323f, 0 24px 60px rgb(0 0 0 / 0.35);
 }
 
-/* The Toolkit section turns the page into night, the same in both themes. */
-[data-theme][data-tone="spotlight"] {
+/*
+ * The Toolkit section recolors the page while it is being read. Each theme
+ * stays itself: the light one gets a pastel sky, the dark one turns into night.
+ */
+[data-theme="light"][data-tone="spotlight"] {
+  --bg: #eedff8;
+  --muted: #3b3a46;
+  --line: #cfb6e2;
+  --accent: #451f93;
+  --pink: rgb(255 226 238 / 0.92);
+  --pink-line: #d85a94;
+  --highlight: #cfc0ff;
+
+  --blob-a: #d3c6ff;
+  --blob-b: #ffc9de;
+  --stroke-a: rgb(106 63 192 / 0.28);
+  --stroke-b: rgb(238 110 170 / 0.5);
+
+  --paper: #f8f4ff;
+  --tile: rgb(255 255 255 / 0.66);
+  --tile-edge: rgb(91 47 179 / 0.22);
+
+  --shadow: 0 16px 48px rgb(60 30 120 / 0.12);
+  --glow: 0 10px 30px rgb(60 30 120 / 0.22);
+}
+
+[data-theme="dark"][data-tone="spotlight"] {
   color-scheme: dark;
 
   --bg: #161029;
@@ -176,6 +219,8 @@
   --strip-ink: var(--ink);
   /* Ruled lines of the notebook page; high contrast removes them. */
   --rule: var(--line);
+  /* Toolkit tiles; the light tone makes them glass over the colored sky. */
+  --tile: var(--tint);
 }
 
 [data-theme="dark"] {
