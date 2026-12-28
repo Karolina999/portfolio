@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { About } from "@/components/about/about";
 import { Contact } from "@/components/contact/contact";
@@ -9,6 +10,16 @@ import { Stack } from "@/components/stack/stack";
 import { isLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
 import { cvFiles } from "@/lib/cv";
+import { pageMetadata } from "@/lib/site";
+
+export async function generateMetadata({
+  params,
+}: PageProps<"/[lang]">): Promise<Metadata> {
+  const { lang } = await params;
+  if (!isLocale(lang)) notFound();
+  const { description } = getDictionary(lang).meta;
+  return pageMetadata({ locale: lang, description });
+}
 
 export default async function HomePage({ params }: PageProps<"/[lang]">) {
   const { lang } = await params;

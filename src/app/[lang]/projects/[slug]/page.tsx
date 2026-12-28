@@ -5,6 +5,7 @@ import { ProjectDetails } from "@/components/projects/project-details";
 import { Breadcrumbs } from "@/components/ui/breadcrumbs";
 import { isLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
+import { pageMetadata } from "@/lib/site";
 
 export const dynamicParams = false;
 
@@ -22,11 +23,14 @@ async function getPage(params: PageProps<"/[lang]/projects/[slug]">["params"]) {
 export async function generateMetadata({
   params,
 }: PageProps<"/[lang]/projects/[slug]">): Promise<Metadata> {
-  const { project, dictionary } = await getPage(params);
-  return {
+  const { lang, project, dictionary } = await getPage(params);
+  return pageMetadata({
+    locale: lang,
+    path: `/projects/${project.slug}`,
     title: dictionary.projects.items[project.id].title,
     description: dictionary.projectDetails.items[project.id].lead,
-  };
+    image: project.slug,
+  });
 }
 
 export default async function ProjectPage({

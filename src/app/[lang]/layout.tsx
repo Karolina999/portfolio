@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
@@ -11,24 +10,10 @@ import { preferencesScript } from "@/lib/apply-preferences";
 import { fontVariables } from "@/styles/fonts";
 import "../globals.css";
 
-const siteName = "Karolina Średniawa";
-
 export const dynamicParams = false;
 
 export function generateStaticParams() {
   return locales.map((lang) => ({ lang }));
-}
-
-export async function generateMetadata({
-  params,
-}: LayoutProps<"/[lang]">): Promise<Metadata> {
-  const { lang } = await params;
-  if (!isLocale(lang)) notFound();
-  const { title, description } = getDictionary(lang).meta;
-  return {
-    title: { default: title, template: `%s | ${siteName}` },
-    description,
-  };
 }
 
 export default async function RootLayout({
