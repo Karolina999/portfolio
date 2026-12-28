@@ -5,10 +5,9 @@
 }
 
 .title {
-  // Leaves room for the role sticker, which sits below the name here.
   position: relative;
-  padding-top: 100px;
-  padding-bottom: 56px;
+  // Starts next to the photo and ends below it, with room for the sticker.
+  padding: 100px 0 56px;
   font-family: var(--font-bricolage), sans-serif;
   font-size: clamp(56px, 11vw, 160px);
   font-weight: 700;
@@ -17,17 +16,20 @@
   white-space: nowrap;
 
   @media (min-width: 640px) {
-    padding-top: 0;
-    padding-bottom: 64px;
+    padding: 0 0 64px;
   }
 
+  // The second column holds the sticker, next to the first name.
   @media (min-width: 1024px) {
-    padding-bottom: 0;
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    padding: 0;
   }
 }
 
 .greeting {
   display: block;
+  grid-column: 1 / -1;
   width: max-content;
   margin-bottom: 0.08em;
   font-size: 0.5em;
@@ -39,11 +41,14 @@
 
 .firstName {
   display: block;
-  width: max-content;
+}
 
-  // The sticker moves next to the first name.
+.lastName {
+  position: relative;
+  display: block;
+
   @media (min-width: 1024px) {
-    position: relative;
+    grid-column: 1 / -1;
   }
 }
 
@@ -55,10 +60,11 @@
   align-items: center;
   gap: 9px;
   width: max-content;
-  padding: 11px 22px 11px 18px;
+  padding: 9px 16px 9px 12px;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
   background: var(--accent);
-  // Uneven like the portrait; a frame would make it look like a button.
-  border-radius: 22px 30px 20px 32px / 26px 22px 30px 20px;
+  box-shadow: 4px 4px 0 var(--ink);
   color: var(--bg);
   font-family: var(--font-dm-sans), system-ui, sans-serif;
   font-size: 16px;
@@ -67,21 +73,22 @@
   transform: rotate(-2deg);
 
   @media (min-width: 640px) {
-    padding: 12px 24px 12px 20px;
+    padding: 10px 18px 10px 14px;
     font-size: 18px;
   }
 
   @media (min-width: 768px) {
-    padding: 13px 26px 13px 22px;
+    padding: 11px 20px 11px 16px;
     font-size: 19px;
   }
 
   @media (min-width: 1024px) {
     top: 0.06em;
     bottom: auto;
-    left: 100%;
+    left: 0;
+    grid-area: 2 / 2;
     margin-left: -0.12em;
-    padding: 14px 28px 14px 24px;
+    padding: 12px 22px 12px 18px;
     font-size: 21px;
     transform: rotate(7deg);
   }

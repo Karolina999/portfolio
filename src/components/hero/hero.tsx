@@ -19,25 +19,22 @@ export function Hero({ content }: HeroProps) {
           <span className={`${styles.greeting} font-hand text-accent`}>
             {content.greeting}
           </span>{" "}
-          <span className={styles.firstName}>
-            Karolina
-            {/* Announced after the full name instead of in the middle of it. */}
-            <span aria-hidden="true" className={styles.sticker}>
-              <Sparkle />
-              {content.role}
-            </span>
-          </span>{" "}
+          <span className={styles.firstName}>Karolina</span>{" "}
           {/*
             Positioned, so it paints after the first name. Forced colors put a
             plate behind each line, and the one above covered the accent of Ś.
           */}
-          <span className="relative block">
+          <span className={styles.lastName}>
             Średniawa
             <span aria-hidden="true" className="text-accent">
               .
             </span>
           </span>{" "}
-          <span className="sr-only">{content.role}</span>
+          {/* Last in the code, so the full name is read in one piece. */}
+          <span className={styles.sticker}>
+            <Sparkle />
+            {content.role}
+          </span>
         </h1>
         <p className="max-w-[560px] text-lg leading-normal font-medium md:text-xl lg:text-[22px]">
           {content.text}
