@@ -4,7 +4,7 @@ export const pl: Dictionary = {
   meta: {
     title: "Karolina Średniawa – Frontend Developer",
     description:
-      "Od ponad 4 lat tworzę interfejsy webowe, w których czysty kod spotyka się z dbałością o design.",
+      "Od ponad 4 lat tworzę interfejsy webowe w React, TypeScript i Next.js.",
   },
   skipToContent: "Przejdź do treści",
   nav: {
@@ -39,7 +39,7 @@ export const pl: Dictionary = {
   hero: {
     greeting: "Cześć! Jestem",
     role: "frontend developer",
-    text: "Od ponad 4 lat tworzę interfejsy webowe, w których czysty kod spotyka się z dbałością o design.",
+    text: "Od ponad 4 lat tworzę interfejsy webowe w React, TypeScript i Next.js.",
     status: "Otwarta na oferty pracy",
     location: "Bielsko-Biała, Polska",
     seeWork: "Poznaj moje projekty",
@@ -56,9 +56,8 @@ export const pl: Dictionary = {
       "Tailwind CSS",
       "Storybook",
     ],
-    eyebrow: "O mnie",
-    title: "Kod z",
-    emphasis: "wyczuciem estetyki.",
+    title: "Kilka słów",
+    emphasis: "o\u00a0mnie.",
     lead: "Jestem frontend developerką z ponad 4-letnim doświadczeniem komercyjnym w tworzeniu aplikacji webowych. Zdobywałam je przy rozwoju platformy CI/CD Buddy Works, gdzie specjalizowałam się w **React**, **TypeScript** i **Next.js**.",
     text: "Zależy mi na tym, żeby kod był dopracowany, czytelny i łatwy w utrzymaniu.",
     stats: {
@@ -80,16 +79,16 @@ export const pl: Dictionary = {
       },
     },
     design: {
-      title: "Zanim pojawił się kod, był design.",
+      title: "Zaczynałam od grafiki.",
       text: "Z wykształcenia jestem technikiem cyfrowych procesów graficznych, znam podstawy kompozycji i typografii. Dzięki temu w każdym interfejsie, który tworzę, dbam o wizualną spójność i detale.",
     },
     notes: [
       {
-        title: "Samodzielność i rzetelność",
+        title: "Samodzielność i\u00a0rzetelność",
         text: "Biorę zadanie i doprowadzam je do końca.",
       },
       {
-        title: "Dbałość o jakość",
+        title: "Dbałość o\u00a0jakość",
         text: "Piszę kod z myślą o osobie, która przeczyta go po mnie.",
       },
       {
@@ -97,7 +96,7 @@ export const pl: Dictionary = {
         text: "Zwracam uwagę na odstępy, hierarchię i spójność.",
       },
       {
-        title: "Otwartość na nowe technologie",
+        title: "Otwartość na\u00a0nowości",
         text: "Chętnie poznaję nowe narzędzia, a z AI korzystam na co dzień.",
       },
     ],
@@ -106,9 +105,8 @@ export const pl: Dictionary = {
   },
   experience: {
     heading: {
-      eyebrow: "Doświadczenie",
-      title: "Moja droga",
-      emphasis: "do tej pory.",
+      title: "Moje",
+      emphasis: "doświadczenie.",
     },
     job: {
       place: "Buddy Works · Bielsko-Biała, Polska",
@@ -141,9 +139,8 @@ export const pl: Dictionary = {
   },
   projects: {
     heading: {
-      eyebrow: "Wybrane projekty",
-      title: "To, co",
-      emphasis: "stworzyłam.",
+      title: "Wybrane",
+      emphasis: "projekty.",
     },
     previous: "Poprzedni projekt",
     next: "Następny projekt",
@@ -289,9 +286,8 @@ export const pl: Dictionary = {
   },
   stack: {
     heading: {
-      eyebrow: "Technologie i narzędzia",
-      title: "Z czym pracuję",
-      emphasis: "na co dzień.",
+      title: "Narzędzia i",
+      emphasis: "technologie.",
     },
     groups: {
       languages: "Języki programowania",

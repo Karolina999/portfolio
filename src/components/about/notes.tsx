@@ -36,7 +36,8 @@ export function Notes({ notes, previousLabel, nextLabel }: NotesProps) {
             data-depth={(index - top + count) % count}
             className={cx(styles.note, index === peeled && styles.peeled)}
           >
-            <h3 className="font-hand text-2xl leading-[1.05] font-bold sm:text-[25px] md:text-[26px] lg:text-[28px]">
+            {/* Room for two lines, so the texts below start level. */}
+            <h3 className="flex min-h-[2.1em] items-center font-hand text-[21px] leading-[1.05] font-bold tracking-[0.04em] uppercase [-webkit-text-stroke:0.4px] lg:text-[22px]">
               {title}
             </h3>
             <p className="text-[15px] leading-normal text-note-muted">{text}</p>

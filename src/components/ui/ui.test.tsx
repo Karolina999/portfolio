@@ -49,16 +49,10 @@ describe("Button", () => {
 
 describe("SectionHeading", () => {
   it("reads as one sentence", () => {
-    render(
-      <SectionHeading
-        eyebrow="Selected projects"
-        title="Things I've"
-        emphasis="built."
-      />,
-    );
+    render(<SectionHeading title="Selected" emphasis="projects." />);
 
     expect(
-      screen.getByRole("heading", { level: 2, name: "Things I've built." }),
+      screen.getByRole("heading", { level: 2, name: "Selected projects." }),
     ).toBeInTheDocument();
   });
 });

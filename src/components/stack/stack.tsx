@@ -13,7 +13,7 @@ export function Stack({ content }: StackProps) {
       id="stack"
       className="flex scroll-mt-10 flex-col gap-[26px] py-12 sm:gap-[30px] sm:py-16 md:gap-[34px] md:py-20 lg:gap-10 lg:py-24"
     >
-      <SectionHeading {...content.heading} emphasisStyle="accent" />
+      <SectionHeading {...content.heading} />
       <div className="grid gap-x-10 lg:grid-cols-3">
         {stackGroups.map(({ id, technologies, core }, index) => (
           <div
