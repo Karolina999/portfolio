@@ -13,7 +13,7 @@ export const en = {
   meta: {
     title: "Karolina Średniawa – Frontend Developer",
     description:
-      "For over 4 years I have been building web interfaces where clean code meets a careful eye for design.",
+      "I have been building web interfaces in React, TypeScript and Next.js for over 4 years.",
   },
   skipToContent: "Skip to content",
   nav: {
@@ -48,7 +48,7 @@ export const en = {
   hero: {
     greeting: "Hi! I'm",
     role: "frontend developer",
-    text: "For over 4 years I have been building web interfaces where clean code meets a careful eye for design.",
+    text: "I have been building web interfaces in React, TypeScript and Next.js for over 4 years.",
     status: "Open to work",
     location: "Bielsko-Biała, Poland",
     seeWork: "Explore my projects",
@@ -65,9 +65,8 @@ export const en = {
       "Tailwind CSS",
       "Storybook",
     ],
-    eyebrow: "About me",
-    title: "A developer with a",
-    emphasis: "designer's eye.",
+    title: "A few words",
+    emphasis: "about me.",
     lead: "I'm a Frontend Developer with over four years of professional experience building web applications. I gained it developing the Buddy Works CI/CD platform, where I specialized in **React**, **TypeScript** and **Next.js**.",
     text: "I care about code quality, readability and maintainability.",
     stats: {
@@ -89,7 +88,7 @@ export const en = {
       },
     },
     design: {
-      title: "Before code, there was design.",
+      title: "I started with graphic design.",
       text: "I trained as a Digital Graphic Processes Technician, learning composition and typography. That eye for visual consistency and small details stays with me in every interface I build.",
     },
     notes: [
@@ -115,9 +114,8 @@ export const en = {
   },
   experience: {
     heading: {
-      eyebrow: "Experience",
-      title: "My path",
-      emphasis: "so far.",
+      title: "My",
+      emphasis: "experience.",
     },
     job: {
       place: "Buddy Works · Bielsko-Biała, Poland",
@@ -150,9 +148,8 @@ export const en = {
   },
   projects: {
     heading: {
-      eyebrow: "Selected projects",
-      title: "Things I've",
-      emphasis: "built.",
+      title: "Selected",
+      emphasis: "projects.",
     },
     previous: "Previous project",
     next: "Next project",
@@ -301,9 +298,8 @@ export const en = {
   },
   stack: {
     heading: {
-      eyebrow: "Technologies & tools",
-      title: "My everyday",
-      emphasis: "toolkit.",
+      title: "Tools &",
+      emphasis: "technologies.",
     },
     groups: {
       languages: "Programming languages",

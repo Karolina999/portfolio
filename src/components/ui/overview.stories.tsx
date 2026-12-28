@@ -46,11 +46,7 @@ function Overview({ theme, tone }: OverviewProps) {
           Cześć! Zażółć gęślą jaźń
         </span>
       </div>
-      <SectionHeading
-        eyebrow="Selected projects"
-        title="Things I've"
-        emphasis="built."
-      />
+      <SectionHeading title="Selected" emphasis="projects." />
       <p className="max-w-[560px] text-muted">
         I care about code quality, readability and maintainability.
       </p>

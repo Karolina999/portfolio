@@ -33,26 +33,9 @@ export function About({ content }: AboutProps) {
               between the title and the paragraphs. */}
           <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:gap-7 md:gap-8 lg:gap-10 xl:items-stretch xl:gap-12">
             <div className="contents min-w-0 flex-col gap-[22px] sm:flex sm:flex-1 xl:flex-[3_1_420px]">
-              <p className="relative order-1 -rotate-2 self-start font-hand text-[28px] leading-none font-bold text-accent sm:text-3xl md:text-[32px] lg:text-4xl">
-                {content.eyebrow}
-                <svg
-                  aria-hidden="true"
-                  viewBox="0 0 120 12"
-                  preserveAspectRatio="none"
-                  fill="none"
-                  strokeWidth="2.5"
-                  strokeLinecap="round"
-                  className="absolute -bottom-2.5 -left-1 h-2.5 w-[calc(100%+8px)] stroke-pink-line"
-                >
-                  <path
-                    vectorEffect="non-scaling-stroke"
-                    d="M2 7c14-6 22 5 36 0s22-6 38-1 26 2 42-3"
-                  />
-                </svg>
-              </p>
               <h2
                 id="about-title"
-                className="order-2 mt-1 font-display text-[28px] leading-[1.12] font-semibold tracking-[-0.02em] sm:text-[34px] md:text-[40px] lg:text-[46px]"
+                className="order-1 font-display text-[28px] leading-[1.12] font-semibold tracking-[-0.02em] sm:text-[34px] md:text-[40px] lg:text-[46px]"
               >
                 {content.title} <Highlighter>{content.emphasis}</Highlighter>
               </h2>
@@ -75,7 +58,7 @@ export function About({ content }: AboutProps) {
                 aria-hidden="true"
                 className="absolute -top-3.5 left-10 h-7 w-[104px] -rotate-3 bg-tape-a"
               />
-              <h3 className="flex-[1_1_260px] font-hand text-[28px] leading-[1.05] font-bold sm:text-[32px] md:text-[34px] lg:text-[38px]">
+              <h3 className="flex-[1_1_260px] font-hand text-[21px] leading-[1.05] font-bold tracking-[0.04em] uppercase [-webkit-text-stroke:0.4px] lg:text-[22px]">
                 {content.design.title}
               </h3>
               <p className="flex-[2_1_380px] text-base opacity-86">

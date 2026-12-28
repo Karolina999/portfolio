@@ -14,32 +14,15 @@ export function Mark({ children }: MarkProps) {
 }
 
 type SectionHeadingProps = {
-  eyebrow: string;
   title: string;
-  /** Last words of the title, shown with emphasis. */
+  /** Last words of the title, shown with a highlighter. */
   emphasis: string;
-  emphasisStyle?: "mark" | "accent";
 };
 
-export function SectionHeading({
-  eyebrow,
-  title,
-  emphasis,
-  emphasisStyle = "mark",
-}: SectionHeadingProps) {
+export function SectionHeading({ title, emphasis }: SectionHeadingProps) {
   return (
-    <div className="flex flex-col gap-5">
-      <p className="text-sm font-bold tracking-[0.14em] text-muted uppercase">
-        {eyebrow}
-      </p>
-      <h2 className="font-display text-3xl leading-[1.08] font-semibold tracking-[-0.02em] sm:text-4xl md:text-[42px] lg:text-5xl">
-        {title}{" "}
-        {emphasisStyle === "mark" ? (
-          <Mark>{emphasis}</Mark>
-        ) : (
-          <span className="text-accent">{emphasis}</span>
-        )}
-      </h2>
-    </div>
+    <h2 className="font-display text-3xl leading-[1.08] font-semibold tracking-[-0.02em] sm:text-4xl md:text-[42px] lg:text-5xl">
+      {title} <Mark>{emphasis}</Mark>
+    </h2>
   );
 }
