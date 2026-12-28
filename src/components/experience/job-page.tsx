@@ -1,6 +1,7 @@
 import { Icon } from "@/components/ui/icon";
 import type { Dictionary } from "@/i18n/dictionaries/en";
 import { BuddyLogo } from "./buddy-logo";
+import { JOB_TITLE } from "./experience-data";
 import styles from "./job-page.module.scss";
 
 type JobPageProps = {
@@ -14,7 +15,7 @@ export function JobPage({ job }: JobPageProps) {
       <div className={styles.header}>
         <BuddyLogo className={styles.logo} />
         <div className="min-w-0 flex-1 lg:flex-initial">
-          <h3 className={styles.title}>Frontend Developer</h3>
+          <h3 className={styles.title}>{JOB_TITLE}</h3>
           <p className="text-muted">{job.place}</p>
         </div>
         <p className={`${styles.note} font-hand text-accent`}>

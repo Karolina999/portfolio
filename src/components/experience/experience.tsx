@@ -3,6 +3,7 @@ import university from "@/assets/logos/university.webp";
 import { Icon } from "@/components/ui/icon";
 import { SectionHeading } from "@/components/ui/section-heading";
 import type { Dictionary } from "@/i18n/dictionaries/en";
+import { dates } from "./experience-data";
 import { Diploma } from "./diploma";
 import { GradeRosette } from "./grade-rosette";
 import { JobPage } from "./job-page";
@@ -39,12 +40,12 @@ export function Experience({ content }: ExperienceProps) {
           />
         </svg>
         <ol className={styles.timeline}>
-          <TimelineStop dates="07.2022 – 11.2026" current>
+          <TimelineStop dates={dates.job} current>
             <div className={styles.card}>
               <JobPage job={job} />
             </div>
           </TimelineStop>
-          <TimelineStop dates="10.2019 – 02.2023">
+          <TimelineStop dates={dates.university}>
             <Diploma
               kind={studies.kind}
               title={studies.title}
@@ -68,7 +69,7 @@ export function Experience({ content }: ExperienceProps) {
               </a>
             </Diploma>
           </TimelineStop>
-          <TimelineStop dates="09.2015 – 06.2019">
+          <TimelineStop dates={dates.school}>
             <Diploma
               kind={technicalSchool.kind}
               title={technicalSchool.title}
