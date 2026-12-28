@@ -84,7 +84,7 @@ export function SectionNav({ label, labels }: SectionNavProps) {
   }, []);
 
   return (
-    <div className="sticky top-3 z-10 sm:top-4 flex justify-center">
+    <div className="sticky top-4 z-10 hidden justify-center sm:flex">
       <nav
         aria-label={label}
         className="max-w-full min-w-0 rounded-[30px] border-[1.5px] border-ink bg-surface p-1 lg:p-1.5 [box-shadow:var(--shadow)]"

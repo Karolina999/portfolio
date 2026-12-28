@@ -44,7 +44,6 @@ export const pl: Dictionary = {
     location: "Bielsko-Biała, Polska",
     seeWork: "Poznaj moje projekty",
     getInTouch: "Napisz do mnie",
-    ring: "FRONTEND ✦ REACT ✦ TYPESCRIPT ✦ NEXT.JS ✦",
   },
   about: {
     strip: [
@@ -310,11 +309,10 @@ export const pl: Dictionary = {
       "Korzystam z Claude Code jako wsparcia w codziennej pracy: przy analizie kodu, refaktoryzacji, debugowaniu i wdrażaniu nowych funkcjonalności.",
   },
   contact: {
-    sayHi: "odezwij się!",
     title: "Stwórzmy coś",
     emphasis: "razem.",
     workMode:
-      "Mieszkam w Bielsku-Białej. Interesuje mnie praca zdalna lub hybrydowa, mogę zacząć od zaraz.",
+      "Mieszkam w Bielsku-Białej. Interesuje mnie praca stacjonarna, hybrydowa lub zdalna. Mogę zacząć od zaraz.",
     write: "Napisz do mnie",
     email: "E-mail",
     copy: "Kopiuj e-mail",
