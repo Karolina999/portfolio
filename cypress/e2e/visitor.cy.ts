@@ -1,3 +1,13 @@
+/** Clicks made before React has started are lost, so this waits for it. */
+const switchTheme = () =>
+  cy
+    .get("[role='switch'][aria-label='Dark mode']:visible")
+    .should(($switch) => {
+      const keys = Object.keys($switch[0]);
+      expect(keys.some((key) => key.startsWith("__reactProps"))).to.equal(true);
+    })
+    .click();
+
 describe("A visitor", () => {
   it("goes from the home page to a project and back", () => {
     cy.viewport(1280, 800);
@@ -26,7 +36,7 @@ describe("A visitor", () => {
   it("keeps the dark theme after a reload", () => {
     cy.viewport(1280, 800);
     cy.visit("/en");
-    cy.get("[role='switch'][aria-label='Dark mode']:visible").click();
+    switchTheme();
     cy.get("html").should("have.attr", "data-theme", "dark");
 
     cy.reload();
@@ -47,7 +57,7 @@ describe("A visitor", () => {
     cy.visit("/en", { onBeforeLoad: useDarkDevice });
     cy.get("html").should("have.attr", "data-theme", "dark");
 
-    cy.get("[role='switch'][aria-label='Dark mode']:visible").click();
+    switchTheme();
     cy.get("html").should("have.attr", "data-theme", "light");
 
     cy.visit("/pl", { onBeforeLoad: useDarkDevice });
