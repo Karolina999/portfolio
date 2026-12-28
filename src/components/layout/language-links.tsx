@@ -33,7 +33,8 @@ export function LanguageLinks({
           href={["", item, ...rest].join("/")}
           hrefLang={item}
           lang={item}
-          aria-label={languageNames[item]}
+          // Starts with the visible text, so voice control can use it.
+          aria-label={`${item.toUpperCase()}, ${languageNames[item]}`}
           aria-current={item === locale ? "true" : undefined}
           scroll={false}
           className={linkClassName}

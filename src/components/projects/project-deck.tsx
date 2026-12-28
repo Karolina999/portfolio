@@ -117,7 +117,7 @@ export function ProjectDeck({ content, allProjectsHref }: ProjectDeckProps) {
                   <ExternalLink
                     href={repository}
                     tabIndex={isActive ? undefined : -1}
-                    aria-label={content.viewOnGithub}
+                    aria-label={`GitHub: ${title}`}
                   >
                     GitHub
                   </ExternalLink>

@@ -85,6 +85,7 @@ export function ProjectDetails({
               alt=""
               sizes="(min-width: 1024px) 600px, 100vw"
               loading="eager"
+              fetchPriority="high"
               className="block h-auto w-full"
             />
           </Screen>

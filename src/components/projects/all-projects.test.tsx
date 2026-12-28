@@ -52,7 +52,7 @@ describe("AllProjects", () => {
     expect(href(`${projects.seeProject} : ${title}`)).toBe(
       "/en/projects/culinary-planner",
     );
-    expect(href(`${projects.viewOnGithub}: ${title}`)).toBe(
+    expect(href(`GitHub: ${title}`)).toBe(
       "https://github.com/Karolina999/culinary-front",
     );
     expect(href(allProjects.more.open)).toBe("https://github.com/Karolina999");
