@@ -40,7 +40,11 @@ export function Hero({ content }: HeroProps) {
               {content.role}
             </span>
           </span>{" "}
-          <span className="block">
+          {/*
+            Positioned, so it paints after the first name. Forced colors put a
+            plate behind each line, and the one above covered the accent of Ś.
+          */}
+          <span className="relative block">
             Średniawa
             <span aria-hidden="true" className="text-accent">
               .

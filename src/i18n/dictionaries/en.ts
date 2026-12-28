@@ -307,6 +307,7 @@ export const en = {
       design: "Design & workflow",
       ai: "AI tools",
     },
+    core: "core technology",
     aiNote:
       "I use Claude Code to support my daily work: code analysis, refactoring, debugging and implementing new features.",
   },

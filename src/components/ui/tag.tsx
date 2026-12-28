@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { cx } from "@/lib/cx";
+import { Sparkle } from "./icon";
 
 type TagProps = {
   children: ReactNode;
@@ -15,22 +16,23 @@ export function Tag({ children }: TagProps) {
 }
 
 type TileProps = TagProps & {
-  /** Marks the core technologies. */
-  highlighted?: boolean;
+  /** Marks a core technology; screen readers read this text after the name. */
+  coreLabel?: string;
 };
 
 /** Larger label from the toolkit section. */
-export function Tile({ children, highlighted = false }: TileProps) {
+export function Tile({ children, coreLabel }: TileProps) {
   return (
     <span
       className={cx(
-        "rounded-[10px] border px-2.5 py-1.5 font-display text-sm leading-[1.2] font-semibold whitespace-nowrap sm:rounded-xl sm:px-[13px] sm:py-2 sm:text-base md:px-3.5 md:py-[9px] md:text-[17px] lg:px-4 lg:py-2.5 lg:text-lg",
-        highlighted
-          ? "border-pink-line bg-pink"
-          : "border-(--tile-edge) bg-tint",
+        "inline-flex items-center gap-1.5 rounded-[10px] border px-2.5 py-1.5 font-display text-sm leading-[1.2] font-semibold whitespace-nowrap sm:rounded-xl sm:px-[13px] sm:py-2 sm:text-base md:px-3.5 md:py-[9px] md:text-[17px] lg:px-4 lg:py-2.5 lg:text-lg",
+        coreLabel ? "border-pink-line bg-pink" : "border-(--tile-edge) bg-tint",
       )}
     >
+      {/* The color alone does not reach everyone, so a mark repeats it. */}
+      {coreLabel && <Sparkle size={11} className="flex-none text-accent" />}
       {children}
+      {coreLabel && <span className="sr-only">, {coreLabel}</span>}
     </span>
   );
 }

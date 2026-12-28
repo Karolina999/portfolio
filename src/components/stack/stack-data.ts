@@ -3,7 +3,7 @@ import type { Dictionary } from "@/i18n/dictionaries/en";
 type StackGroup = {
   id: keyof Dictionary["stack"]["groups"];
   technologies: string[];
-  /** Highlights the technologies used the most. */
+  /** Marks the technologies used the most. */
   core?: boolean;
 };
 
