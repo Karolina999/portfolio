@@ -321,7 +321,6 @@ export const en = {
       "I use Claude Code to support my daily work: code analysis, refactoring, debugging and implementing new features.",
   },
   contact: {
-    sayHi: "say hi!",
     title: "Let's create something",
     emphasis: "together.",
     workMode:

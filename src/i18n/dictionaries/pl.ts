@@ -309,7 +309,6 @@ export const pl: Dictionary = {
       "Korzystam z Claude Code jako wsparcia w codziennej pracy: przy analizie kodu, refaktoryzacji, debugowaniu i wdrażaniu nowych funkcjonalności.",
   },
   contact: {
-    sayHi: "odezwij się!",
     title: "Stwórzmy coś",
     emphasis: "razem.",
     workMode:
