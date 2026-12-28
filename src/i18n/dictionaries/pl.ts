@@ -212,9 +212,12 @@ export const pl: Dictionary = {
         ],
         screens: [
           "przepis ze składnikami i krokami",
+          "strona główna",
           "wyszukiwanie przepisów",
           "dodawanie przepisu",
           "listy zakupów",
+          "produkty na liście",
+          "wersja na telefon",
         ],
         related: {
           title: "A co z backendem?",
