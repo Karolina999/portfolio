@@ -4,6 +4,8 @@ import type { NextConfig } from "next";
 // unknown locales should return a real 404 through `dynamicParams = false`.
 const nextConfig: NextConfig = {
   reactStrictMode: true,
+  // A server with only the files it needs, for the Docker image.
+  output: process.env.BUILD_STANDALONE ? "standalone" : undefined,
   turbopack: {
     rules: {
       "*.css": {

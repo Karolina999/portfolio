@@ -32,3 +32,37 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm run ${{ matrix.task }}
+
+  e2e:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/Cypress
+          key: cypress-${{ hashFiles('pnpm-lock.yaml') }}
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec cypress install
+      - run: pnpm build
+      - run: |
+          pnpm start &
+          curl --silent --fail --output /dev/null --retry 20 --retry-delay 1 --retry-connrefused http://localhost:3000/en
+          pnpm e2e
+
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build --tag portfolio .
+      - run: |
+          docker run --detach --name portfolio --publish 3000:3000 portfolio
+          for path in en cv/Karolina_Sredniawa_CV_EN.pdf en/share/home.png; do
+            curl --silent --show-error --fail --output /dev/null --retry 20 --retry-delay 1 --retry-all-errors "http://localhost:3000/$path"
+          done
+      - if: failure()
+        run: docker logs portfolio
