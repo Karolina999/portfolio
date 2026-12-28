@@ -53,7 +53,9 @@ export function Contact({ status, content, cv }: ContactProps) {
             {content.title}{" "}
             <span className="text-accent">{content.emphasis}</span>
           </h2>
-          <p className="max-w-[380px] leading-normal">{content.workMode}</p>
+          <p className="max-w-[380px] leading-normal text-pretty">
+            {content.workMode}
+          </p>
           <ButtonLink
             href={`mailto:${EMAIL}`}
             className="mt-2 self-stretch sm:self-start"

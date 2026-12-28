@@ -188,7 +188,7 @@ export const pl: Dictionary = {
       culinaryPlanner: {
         lead: "Aplikacja webowa z mojej pracy inżynierskiej. Pomaga odpowiedzieć na dwa codzienne pytania: co ugotować i co kupić.",
         demoNote:
-          "Nie ma wersji demo: aplikacja potrzebuje własnego serwera i bazy danych. Jak działa, pokazują zrzuty ekranu.",
+          "Nie ma wersji demo: aplikacja potrzebuje własnego serwera i bazy danych.",
         features: [
           "Wyszukiwarka przepisów z filtrami kategorii, trudności i liczby porcji",
           "Planer dnia z pięcioma posiłkami, do których dodaje się przepisy lub pojedyncze produkty",
@@ -310,7 +310,7 @@ export const pl: Dictionary = {
     title: "Stwórzmy coś",
     emphasis: "razem.",
     workMode:
-      "Mieszkam w Bielsku-Białej, chętnie pracuję zdalnie i hybrydowo. Mogę zacząć od zaraz.",
+      "Mieszkam w Bielsku-Białej. Interesuje mnie praca zdalna lub hybrydowa, mogę zacząć od zaraz.",
     write: "Napisz do mnie",
     email: "E-mail",
     copy: "Kopiuj e-mail",

@@ -122,7 +122,7 @@ export const en = {
     },
     job: {
       place: "Buddy Works · Bielsko-Biała, Poland",
-      note: "the first months alongside my studies",
+      note: "I started while finishing my studies",
       dutiesTitle: "What I worked on",
       lead: "Developed the frontend of the Buddy Works CI/CD platform.",
       duties: [
@@ -197,7 +197,7 @@ export const en = {
       culinaryPlanner: {
         lead: "The web app from my engineering thesis. It helps with two everyday questions: what to cook and what to buy.",
         demoNote:
-          "There is no live demo: the app needs its own server and database. The screenshots show how it works.",
+          "There is no live demo: the app needs its own server and database.",
         features: [
           "Recipe search with filters for category, difficulty and servings",
           "A day planner with five meals, filled with recipes or individual products",
