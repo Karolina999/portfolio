@@ -68,7 +68,8 @@
     }
   }
 
-  body::before {
+  /* Lights of the Toolkit section; section-nav.tsx decides when they exist. */
+  :is([data-lights], [data-tone="spotlight"]) body::before {
     content: "";
     position: fixed;
     inset: 0;

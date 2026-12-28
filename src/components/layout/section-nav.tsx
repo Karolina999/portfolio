@@ -20,7 +20,22 @@ export function SectionNav({ label, labels }: SectionNavProps) {
   const [fade, setFade] = useState({ start: false, end: false });
 
   // The Toolkit section recolors the whole page while it is being read.
-  const spotlight = active === "stack" && !reduceMotion && !highContrast;
+  const recolors = !reduceMotion && !highContrast;
+  const spotlight = active === "stack" && recolors;
+
+  // Its lights fill the screen, and a browser needs a moment to paint such a
+  // layer for the first time. They are prepared once the visitor leaves the
+  // first section, so they neither delay loading nor arrive late.
+  const lights = active !== "top" && recolors;
+  useEffect(() => {
+    if (!lights) return;
+    const { dataset } = document.documentElement;
+    dataset.lights = "ready";
+    return () => {
+      delete dataset.lights;
+    };
+  }, [lights]);
+
   useEffect(() => {
     if (!spotlight) return;
     const { dataset } = document.documentElement;
