@@ -1,0 +1,11 @@
+.git
+.github
+.next
+.env*
+.vercel
+coverage
+cypress
+Dockerfile
+node_modules
+storybook-static
+*.tsbuildinfo
