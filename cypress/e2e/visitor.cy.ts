@@ -33,6 +33,27 @@ describe("A visitor", () => {
     cy.get("html").should("have.attr", "data-theme", "dark");
   });
 
+  it("starts with the theme of the device until another one is chosen", () => {
+    const useDarkDevice = (window: Window) => {
+      const { matchMedia } = window;
+      window.matchMedia = (query) =>
+        matchMedia.call(
+          window,
+          query === "(prefers-color-scheme: dark)" ? "all" : query,
+        );
+    };
+
+    cy.viewport(1280, 800);
+    cy.visit("/en", { onBeforeLoad: useDarkDevice });
+    cy.get("html").should("have.attr", "data-theme", "dark");
+
+    cy.get("[role='switch'][aria-label='Dark mode']:visible").click();
+    cy.get("html").should("have.attr", "data-theme", "light");
+
+    cy.visit("/pl", { onBeforeLoad: useDarkDevice });
+    cy.get("html").should("have.attr", "data-theme", "light");
+  });
+
   it("uses the menu on a phone", () => {
     cy.viewport(390, 844);
     cy.visit("/en/projects");

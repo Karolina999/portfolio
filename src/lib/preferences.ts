@@ -46,6 +46,22 @@ export function syncPreferences() {
   listeners.forEach((listener) => listener());
 }
 
+const systemQueries = [
+  "(prefers-color-scheme: dark)",
+  "(prefers-contrast: more)",
+  "(prefers-reduced-motion: reduce)",
+];
+
+/** Follows changes of the system settings while the page is open. */
+export function followSystem() {
+  const queries = systemQueries.map((query) => window.matchMedia(query));
+  queries.forEach((query) => query.addEventListener("change", syncPreferences));
+  return () =>
+    queries.forEach((query) =>
+      query.removeEventListener("change", syncPreferences),
+    );
+}
+
 function save(next: StoredPreferences) {
   stored = next;
   try {

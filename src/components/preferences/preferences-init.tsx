@@ -1,7 +1,7 @@
 "use client";
 
-import { useLayoutEffect } from "react";
-import { syncPreferences } from "@/lib/preferences";
+import { useEffect, useLayoutEffect } from "react";
+import { followSystem, syncPreferences } from "@/lib/preferences";
 
 type PreferencesInitProps = {
   script: string;
@@ -13,6 +13,7 @@ type PreferencesInitProps = {
  */
 export function PreferencesInit({ script }: PreferencesInitProps) {
   useLayoutEffect(syncPreferences, []);
+  useEffect(followSystem, []);
 
   return (
     <script
