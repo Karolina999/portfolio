@@ -40,18 +40,18 @@ export const pl: Dictionary = {
     greeting: "Cześć! Jestem",
     role: "frontend developer",
     text: "Tworzę interfejsy webowe, w których czysty kod spotyka się z dbałością o design.",
-    status: "Szukam pracy",
+    status: "Otwarta na propozycje",
     location: "Bielsko-Biała, Polska",
-    seeWork: "Zobacz projekty",
+    seeWork: "Poznaj moje projekty",
     getInTouch: "Napisz do mnie",
-    ring: "SZUKAM PRACY ✦ REACT ✦ TYPESCRIPT ✦ NEXT.JS ✦",
+    ring: "FRONTEND ✦ REACT ✦ TYPESCRIPT ✦ NEXT.JS ✦",
   },
   about: {
     strip: [
       "React",
       "TypeScript",
       "Next.js",
-      "Czysty kod",
+      "Czytelny kod",
       "Dbałość o detale",
       "UI/UX",
       "Tailwind CSS",
@@ -61,7 +61,7 @@ export const pl: Dictionary = {
     title: "Kod z",
     emphasis: "wyczuciem estetyki.",
     lead: "Jestem Frontend Developerką z ponad 4-letnim doświadczeniem komercyjnym w rozwoju aplikacji webowych. Doświadczenie zdobywałam przy rozwoju platformy CI/CD Buddy Works, gdzie specjalizowałam się w React, TypeScript i Next.js.",
-    text: "Szczególną uwagę zwracam na jakość, czytelność i utrzymywalność kodu.",
+    text: "Zależy mi na tym, żeby kod był dopracowany, czytelny i łatwy w utrzymaniu.",
     stats: {
       experience: "lata komercyjnego doświadczenia we frontendzie",
       english: "angielski, poziom zaawansowany",
@@ -69,37 +69,37 @@ export const pl: Dictionary = {
     photos: {
       selfie: {
         caption: "to ja!",
-        alt: "Karolina w różowej czapce na zamglonym szlaku",
+        alt: "Karolina na szlaku we mgle",
       },
       dog: {
-        caption: "dobra ekipa",
-        alt: "Karolina w słonecznym ogrodzie z długowłosym owczarkiem",
+        caption: "przerwa na psa",
+        alt: "Karolina z psem w ogrodzie",
       },
       rocks: {
         caption: "po godzinach",
-        alt: "Karolina na wulkanicznych skałach pod błękitnym niebem",
+        alt: "Karolina na wulkanicznych skałach",
       },
     },
     design: {
       title: "Zanim pojawił się kod, był design.",
-      text: "Jestem z wykształcenia technikiem cyfrowych procesów graficznych — znam podstawy kompozycji i typografii. To wyczucie wizualnej spójności i detali zostało ze mną w każdym interfejsie, który tworzę.",
+      text: "Jestem z wykształcenia technikiem cyfrowych procesów graficznych i znam podstawy kompozycji oraz typografii. To wyczucie wizualnej spójności i detali zostało ze mną w każdym interfejsie, który tworzę.",
     },
     notes: [
       {
-        title: "Samodzielność i odpowiedzialność",
-        text: "Prowadzę zadania od początku do końca.",
+        title: "Samodzielność i rzetelność",
+        text: "Biorę zadanie i doprowadzam je do końca.",
       },
       {
         title: "Dbałość o jakość",
-        text: "Dokładne, kompletne i łatwe w utrzymaniu rozwiązania.",
+        text: "Piszę kod z myślą o osobie, która przeczyta go po mnie.",
       },
       {
         title: "Wyczucie UI/UX",
-        text: "Zmysł estetyczny w każdym interfejsie.",
+        text: "Zwracam uwagę na odstępy, hierarchię i spójność.",
       },
       {
         title: "Otwartość na nowe technologie",
-        text: "Narzędzia AI to część mojej codziennej pracy.",
+        text: "Chętnie poznaję nowe narzędzia, a AI wspiera mnie na co dzień.",
       },
     ],
     previousNote: "Poprzednia notatka",
@@ -113,19 +113,20 @@ export const pl: Dictionary = {
     },
     job: {
       place: "Buddy Works · Bielsko-Biała, Polska",
-      note: "pół etatu do 02.2023 w trakcie studiów, potem pełny etat",
+      note: "pierwsze miesiące łączyłam ze studiami",
       dutiesTitle: "Czym się zajmowałam",
       lead: "Rozwój frontendu platformy CI/CD Buddy Works.",
       duties: [
         "Tworzenie nowych widoków i komponentów interfejsu w React i TypeScript.",
         "Budowanie responsywnych interfejsów na podstawie projektów graficznych.",
-        "Testy jednostkowe oraz dokumentowanie komponentów.",
-        "Refaktoryzacja kodu oraz współpraca z zespołami backendowymi, UX/UI i QA.",
+        "Testy jednostkowe w Jest i dokumentacja komponentów w Storybooku.",
+        "Refaktoryzacja kodu i poprawa jego czytelności.",
+        "Współpraca z zespołami backendowymi, UX/UI i QA.",
       ],
     },
     university: {
       kind: "Studia",
-      title: "Informatyka – studia inżynierskie",
+      title: "Studia inżynierskie z informatyki",
       text: "Akademia Techniczno-Humanistyczna w Bielsku-Białej. Specjalność: Inżynieria oprogramowania.",
       note: "Od 2023 r. uczelnia działa pod nazwą Uniwersytet Bielsko-Bialski.",
       thesis: "Praca inżynierska: Culinary Planner",
@@ -141,13 +142,13 @@ export const pl: Dictionary = {
   projects: {
     heading: {
       eyebrow: "Wybrane projekty",
-      title: "Nad czym",
-      emphasis: "pracowałam.",
+      title: "Rzeczy, które",
+      emphasis: "stworzyłam.",
     },
     previous: "Poprzedni projekt",
     next: "Następny projekt",
     viewOnGithub: "Zobacz na GitHubie",
-    seeProject: "Zobacz projekt",
+    seeProject: "Zobacz szczegóły",
     items: {
       culinaryPlanner: {
         kind: "Praca inżynierska 2023 · Frontend",
@@ -162,7 +163,7 @@ export const pl: Dictionary = {
       portfolio: {
         kind: "Projekt własny · 2026",
         title: "Portfolio",
-        text: "Strona, którą właśnie oglądasz: dwa języki, jasny i ciemny motyw, opcje dostępności i automatyczne testy.",
+        text: "Moje miejsce w sieci w klimacie notatnika. Napisane w Next.js i TypeScript, po polsku i angielsku, z myślą o dostępności.",
       },
     },
     seeAll: "Zobacz wszystkie projekty",
@@ -171,18 +172,18 @@ export const pl: Dictionary = {
     metaTitle: "Wszystkie projekty",
     title: "Wszystkie moje",
     emphasis: "projekty.",
-    lead: "Moje własne projekty w jednym miejscu.",
+    lead: "Zobacz, jak działają i z czego są zbudowane.",
     more: {
       title: "Więcej na GitHubie",
-      text: "Mniejsze eksperymenty i przykłady kodu znajdziesz na moim profilu GitHub.",
+      text: "Kod moich projektów znajdziesz na moim profilu GitHub.",
       open: "Otwórz GitHub",
     },
   },
   projectDetails: {
-    features: "Co potrafi",
+    features: "Najważniejsze funkcje",
     technologies: "Technologie",
     inside: "Jak to działa",
-    screens: "Zajrzyj do środka",
+    screens: "Zrzuty ekranu",
     items: {
       culinaryPlanner: {
         lead: "Aplikacja webowa z mojej pracy inżynierskiej. Pomaga odpowiedzieć na dwa codzienne pytania: co ugotować i co kupić.",
@@ -203,7 +204,7 @@ export const pl: Dictionary = {
             text: "Każde zapytanie przechodzi przez wspólnego klienta axios. Dodaje on token logowania i otwiera stronę logowania, gdy sesja wygaśnie.",
           },
           {
-            title: "Formularze, które się sprawdzają",
+            title: "Walidacja formularzy",
             text: "Formik i Yup sprawdzają formularze, także listy składników i kroków o dowolnej długości.",
           },
         ],
@@ -215,7 +216,7 @@ export const pl: Dictionary = {
         ],
         related: {
           title: "A co z backendem?",
-          text: "Dane pochodzą z API, które też napisałam w ramach pracy inżynierskiej.",
+          text: "Dane pochodzą z API, które również napisałam w ramach pracy inżynierskiej.",
           open: "Zobacz, jak powstał backend",
         },
       },
@@ -223,7 +224,7 @@ export const pl: Dictionary = {
         lead: "Serwerowa część mojej pracy inżynierskiej. Przechowuje przepisy, plany posiłków, listy zakupów i konta oraz udostępnia je aplikacji webowej.",
         features: [
           "Endpointy dla przepisów, planów posiłków, list zakupów, ulubionych i recenzji",
-          "Logowanie z tokenami JWT i hasła haszowane w BCrypt",
+          "Logowanie z tokenami JWT i hasła haszowane algorytmem BCrypt",
           "Oceny przepisów liczone z recenzji użytkowników",
           "Interaktywna dokumentacja API w Swaggerze",
         ],
@@ -249,32 +250,32 @@ export const pl: Dictionary = {
         },
       },
       portfolio: {
-        lead: "Ta strona. Chciałam, żeby przypominała notatnik, a nie szablon, i żeby każdemu dobrze się z niej korzystało.",
+        lead: "Strona, którą właśnie oglądasz. Opowiada o mnie w formie notatnika, a jej wygląd możesz dopasować do siebie.",
         features: [
-          "Wersja polska i angielska, każda pod własnym adresem",
-          "Jasny i ciemny motyw, zapamiętywany między wizytami",
-          "Wysoki kontrast, prosta czcionka, większy tekst i mniej ruchu",
-          "Układ dopasowany do telefonów, tabletów i dużych ekranów",
+          "Wersja polska i angielska",
+          "Jasny i ciemny motyw, dobierany do ustawień urządzenia, z możliwością zmiany",
+          "Opcje dostępności: wysoki kontrast, prosta czcionka, większy tekst i mniej animacji, żeby każdy mógł wygodnie korzystać ze strony",
+          "Responsywny układ dopasowany do telefonów, tabletów i dużych ekranów",
         ],
         inside: [
           {
-            title: "Strony gotowe z góry",
-            text: "Next.js buduje wszystkie strony w obu językach z wyprzedzeniem. Do przeglądarki trafia tylko kod części interaktywnych.",
+            title: "Szybkie ładowanie",
+            text: "Next.js generuje wszystkie strony już podczas budowania projektu, więc serwer od razu wysyła gotową treść.",
           },
           {
             title: "Kolory w jednym miejscu",
             text: "Wszystkie kolory to zmienne CSS. Motyw zmienia jeden atrybut strony, bez ponownego renderowania.",
           },
           {
-            title: "Sprawdzane przy każdej zmianie",
-            text: "GitHub Actions sprawdza formatowanie, typy i styl kodu, uruchamia testy oraz buduje stronę i Storybook.",
+            title: "Automatyczna kontrola jakości",
+            text: "Przy każdej zmianie GitHub Actions sprawdza formatowanie, typy i styl kodu, uruchamia testy, także w prawdziwej przeglądarce, oraz buduje stronę, Storybook i obraz Dockera.",
           },
         ],
         screens: [
           "strona główna",
-          "ta sama strona w ciemnym motywie",
-          "doświadczenie na kartkach papieru",
-          "technologie w świetle reflektora",
+          "ciemny motyw",
+          "sekcja z doświadczeniem",
+          "sekcja z technologiami",
         ],
       },
     },
@@ -282,11 +283,11 @@ export const pl: Dictionary = {
   stack: {
     heading: {
       eyebrow: "Technologie i narzędzia",
-      title: "Mój codzienny",
-      emphasis: "warsztat.",
+      title: "Z czym pracuję",
+      emphasis: "na co dzień.",
     },
     groups: {
-      languages: "Języki",
+      languages: "Języki programowania",
       frameworks: "Frameworki i biblioteki",
       styling: "Stylowanie",
       api: "API i autoryzacja",
@@ -322,6 +323,6 @@ export const pl: Dictionary = {
   footer: {
     viewAsMarkdown: "Zobacz jako Markdown",
     backToTop: "Do góry",
-    credit: "Zaprojektowane i zbudowane z dbałością w Bielsku-Białej",
+    credit: "Stworzone z dbałością w Bielsku-Białej",
   },
 };

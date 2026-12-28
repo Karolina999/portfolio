@@ -18,7 +18,7 @@ describe("A visitor", () => {
     cy.location("pathname").should("eq", "/en/projects");
 
     cy.contains("article", "Culinary Planner API")
-      .contains("a", "See the project")
+      .contains("a", "See details")
       .click();
     cy.location("pathname").should("eq", "/en/projects/culinary-planner-api");
     cy.get("h1").should("have.text", "Culinary Planner API");

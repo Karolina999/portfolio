@@ -49,17 +49,17 @@ export const en = {
     text: "I build web interfaces where clean code meets a careful eye for design.",
     status: "Open to work",
     location: "Bielsko-Biała, Poland",
-    seeWork: "See my work",
+    seeWork: "Explore my projects",
     getInTouch: "Get in touch",
-    ring: "OPEN TO WORK ✦ REACT ✦ TYPESCRIPT ✦ NEXT.JS ✦",
+    ring: "FRONTEND ✦ REACT ✦ TYPESCRIPT ✦ NEXT.JS ✦",
   },
   about: {
     strip: [
       "React",
       "TypeScript",
       "Next.js",
-      "Clean code",
-      "Design details",
+      "Readable code",
+      "Attention to detail",
       "UI/UX",
       "Tailwind CSS",
       "Storybook",
@@ -67,7 +67,7 @@ export const en = {
     eyebrow: "About me",
     title: "A developer with a",
     emphasis: "designer's eye.",
-    lead: "I'm a Frontend Developer with over four years of professional experience building web applications. I grew as an engineer developing the Buddy Works CI/CD platform, where I specialised in React, TypeScript and Next.js.",
+    lead: "I'm a Frontend Developer with over four years of professional experience building web applications. I gained it developing the Buddy Works CI/CD platform, where I specialised in React, TypeScript and Next.js.",
     text: "I care about code quality, readability and maintainability.",
     stats: {
       experience: "years of commercial frontend experience",
@@ -76,15 +76,15 @@ export const en = {
     photos: {
       selfie: {
         caption: "that's me!",
-        alt: "Karolina in a pink cap on a misty trail",
+        alt: "Karolina on a misty trail",
       },
       dog: {
-        caption: "best company",
-        alt: "Karolina in a sunny garden with a long-haired shepherd dog",
+        caption: "dog break",
+        alt: "Karolina with a dog in a garden",
       },
       rocks: {
         caption: "off the clock",
-        alt: "Karolina standing on volcanic rocks under a blue sky",
+        alt: "Karolina on volcanic rocks",
       },
     },
     design: {
@@ -93,20 +93,20 @@ export const en = {
     },
     notes: [
       {
-        title: "Independent & accountable",
-        text: "I own my tasks from start to finish.",
+        title: "Independent & reliable",
+        text: "I take a task and see it through.",
       },
       {
         title: "Quality-focused",
-        text: "Accurate, complete, maintainable solutions.",
+        text: "I write code with its next reader in mind.",
       },
       {
         title: "UI/UX awareness",
-        text: "An eye for aesthetics in every interface.",
+        text: "I pay attention to spacing, hierarchy and consistency.",
       },
       {
         title: "Open to new tech",
-        text: "AI tools are part of my everyday workflow.",
+        text: "I enjoy trying new tools, and AI supports my daily work.",
       },
     ],
     previousNote: "Previous note",
@@ -120,14 +120,15 @@ export const en = {
     },
     job: {
       place: "Buddy Works · Bielsko-Biała, Poland",
-      note: "half-time until 02.2023 while finishing my degree, full-time after",
-      dutiesTitle: "What I did there",
+      note: "the first months alongside my studies",
+      dutiesTitle: "What I worked on",
       lead: "Developed the frontend of the Buddy Works CI/CD platform.",
       duties: [
         "Created new views and UI components in React and TypeScript.",
-        "Built responsive interfaces based on graphic designs.",
-        "Wrote unit tests and documented components.",
-        "Refactored existing code and collaborated with backend, UX/UI and QA specialists.",
+        "Built responsive interfaces from design mockups.",
+        "Wrote unit tests in Jest and documented components in Storybook.",
+        "Refactored existing code to make it easier to read.",
+        "Worked with backend, UX/UI and QA specialists.",
       ],
     },
     university: {
@@ -140,7 +141,7 @@ export const en = {
       gradeLabel: "final grade",
     },
     school: {
-      kind: "Technical school",
+      kind: "Technical secondary school",
       title: "Digital Graphic Processes Technician",
       text: "Bielsko School of Industry. Fundamentals of graphic design, composition and typography.",
     },
@@ -154,7 +155,7 @@ export const en = {
     previous: "Previous project",
     next: "Next project",
     viewOnGithub: "View on GitHub",
-    seeProject: "See the project",
+    seeProject: "See details",
     items: {
       culinaryPlanner: {
         kind: "Engineering thesis 2023 · Frontend",
@@ -169,7 +170,7 @@ export const en = {
       portfolio: {
         kind: "Personal project · 2026",
         title: "Portfolio",
-        text: "The site you are looking at: two languages, light and dark theme, accessibility options and automated checks.",
+        text: "My place on the web, styled like a notebook. Built with Next.js and TypeScript, in Polish and English, with accessibility in mind.",
       },
     },
     seeAll: "See all projects",
@@ -178,24 +179,24 @@ export const en = {
     metaTitle: "All projects",
     title: "All my",
     emphasis: "projects.",
-    lead: "My own projects, all in one place.",
+    lead: "See how they work and what they are built with.",
     more: {
       title: "More on GitHub",
-      text: "Smaller experiments and code samples live on my GitHub profile.",
+      text: "The code of my projects is on my GitHub profile.",
       open: "Open GitHub",
     },
   },
   projectDetails: {
-    features: "What it can do",
+    features: "Key features",
     technologies: "Technologies",
     inside: "How it works",
-    screens: "A look inside",
+    screens: "Screenshots",
     items: {
       culinaryPlanner: {
         lead: "The web app from my engineering thesis. It helps with two everyday questions: what to cook and what to buy.",
         features: [
-          "Recipe search with filters for category, difficulty and number of people",
-          "A day planner with five meals, filled with recipes or single products",
+          "Recipe search with filters for category, difficulty and servings",
+          "A day planner with five meals, filled with recipes or individual products",
           "A shopping list made from the planned day with one button",
           "Adding and editing recipes with ingredients and steps",
           "Accounts, favourite recipes and reviews",
@@ -210,7 +211,7 @@ export const en = {
             text: "Every request goes through a shared axios client. It adds the login token and opens the login page when the session has expired.",
           },
           {
-            title: "Forms that check themselves",
+            title: "Form validation",
             text: "Formik and Yup validate the forms, including lists of ingredients and steps that can have any length.",
           },
         ],
@@ -256,32 +257,32 @@ export const en = {
         },
       },
       portfolio: {
-        lead: "This site. I wanted it to feel like a notebook rather than a template, and to work well for everyone.",
+        lead: "The site you are looking at. It tells you about me in the form of a notebook, and you can adjust how it looks.",
         features: [
-          "Polish and English versions with their own addresses",
-          "Light and dark theme, remembered between visits",
-          "High contrast, a plain font, larger text and reduced motion",
-          "Layouts for phones, tablets and large screens",
+          "Polish and English versions",
+          "Light and dark theme that follows the device and can be changed",
+          "Accessibility options: high contrast, a plain font, larger text and reduced motion, so everyone can use the site comfortably",
+          "Responsive layout for phones, tablets and large screens",
         ],
         inside: [
           {
-            title: "Pages ready in advance",
-            text: "Next.js builds every page in both languages ahead of time. Only the interactive parts send their code to the browser.",
+            title: "Fast loading",
+            text: "Next.js generates every page when the project is built, so the server sends finished content right away.",
           },
           {
             title: "Colours in one place",
             text: "All colours are CSS variables. The theme changes with one attribute on the page, without rendering it again.",
           },
           {
-            title: "Checked on every change",
-            text: "GitHub Actions checks formatting, types and code style, runs the tests, and builds the site and Storybook.",
+            title: "Automated quality checks",
+            text: "On every change, GitHub Actions checks formatting, types and code style, runs the tests, also in a real browser, and builds the site, Storybook and a Docker image.",
           },
         ],
         screens: [
           "the home page",
-          "the same page in the dark theme",
-          "experience on sheets of paper",
-          "the toolkit under a spotlight",
+          "the dark theme",
+          "the experience section",
+          "the toolkit section",
         ],
       },
     } as Record<
@@ -296,7 +297,7 @@ export const en = {
       emphasis: "toolkit.",
     },
     groups: {
-      languages: "Languages",
+      languages: "Programming languages",
       frameworks: "Frameworks & libraries",
       styling: "Styling",
       api: "APIs & auth",
@@ -314,7 +315,7 @@ export const en = {
     title: "Let's create something",
     emphasis: "together.",
     workMode: "Based in Bielsko-Biała, open to remote and hybrid work.",
-    write: "Write to me",
+    write: "Email me",
     email: "Email",
     copy: "Copy email",
     copied: "Copied!",
@@ -332,7 +333,7 @@ export const en = {
   footer: {
     viewAsMarkdown: "View as Markdown",
     backToTop: "Back to top",
-    credit: "Designed & built with care in Bielsko-Biała",
+    credit: "Made with care in Bielsko-Biała",
   },
 };
 
