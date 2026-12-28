@@ -1,6 +1,6 @@
 import { ButtonLink } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
-import { StatusPill } from "@/components/ui/status-pill";
+import { Status } from "@/components/ui/status";
 import type { Dictionary } from "@/i18n/dictionaries/en";
 import { EMAIL, profiles } from "./contact-data";
 import { CopyEmail } from "./copy-email";
@@ -44,7 +44,7 @@ export function Contact({ status, content, cv }: ContactProps) {
         <Decoration />
         <div className="relative flex flex-col items-start gap-[22px]">
           <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
-            <StatusPill>{status}</StatusPill>
+            <Status>{status}</Status>
             <p className="-rotate-3 font-hand text-[26px] leading-none font-bold text-accent sm:text-[28px] md:text-3xl lg:text-[34px]">
               {content.sayHi}
             </p>
