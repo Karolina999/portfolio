@@ -4,7 +4,7 @@ import { ImageResponse } from "next/og";
 import { shareImageSize } from "@/lib/site";
 
 // The picture is drawn outside the browser, so it cannot read the CSS
-// variables. These are the colours of the light theme from tokens.css.
+// variables. These are the colors of the light theme from tokens.css.
 const color = {
   bg: "#fbfafe",
   ink: "#1a1a1f",

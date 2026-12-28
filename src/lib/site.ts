@@ -10,7 +10,7 @@ export const siteUrl = host ? `https://${host}` : "http://localhost:3000";
 
 export const shareImageSize = { width: 1200, height: 630 };
 
-const openGraphLocales: Record<Locale, string> = { en: "en_GB", pl: "pl_PL" };
+const openGraphLocales: Record<Locale, string> = { en: "en_US", pl: "pl_PL" };
 
 /** Addresses of a page in every language; English is the fallback. */
 export function languageUrls(path: string) {
