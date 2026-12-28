@@ -326,6 +326,14 @@ export const pl: Dictionary = {
     languages: "Języki",
     languageLevels: "polski (ojczysty), angielski (C1)",
   },
+  notFound: {
+    eyebrow: "Błąd 404",
+    title: "Tej strony",
+    emphasis: "nie ma.",
+    text: "W adresie mogła się pojawić literówka albo strona została przeniesiona.",
+    home: "Wróć na stronę główną",
+    projects: "Zobacz moje projekty",
+  },
   footer: {
     viewAsMarkdown: "Zobacz jako Markdown",
     backToTop: "Do góry",
