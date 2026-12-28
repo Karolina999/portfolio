@@ -1,12 +1,14 @@
-/** Clicks made before React has started are lost, so this waits for it. */
-const switchTheme = () =>
-  cy
-    .get("[role='switch'][aria-label='Dark mode']:visible")
-    .should(($switch) => {
-      const keys = Object.keys($switch[0]);
-      expect(keys.some((key) => key.startsWith("__reactProps"))).to.equal(true);
-    })
-    .click();
+/** Makes the page see a dark theme as the setting of the device. */
+const onDarkDevice = {
+  onBeforeLoad(window: Window) {
+    const { matchMedia } = window;
+    window.matchMedia = (query) =>
+      matchMedia.call(
+        window,
+        query === "(prefers-color-scheme: dark)" ? "all" : query,
+      );
+  },
+};
 
 describe("A visitor", () => {
   it("goes from the home page to a project and back", () => {
@@ -33,34 +35,17 @@ describe("A visitor", () => {
     cy.get("html").should("have.attr", "lang", "pl");
   });
 
-  it("keeps the dark theme after a reload", () => {
-    cy.viewport(1280, 800);
-    cy.visit("/en");
-    switchTheme();
-    cy.get("html").should("have.attr", "data-theme", "dark");
-
-    cy.reload();
-    cy.get("html").should("have.attr", "data-theme", "dark");
-  });
-
-  it("starts with the theme of the device until another one is chosen", () => {
-    const useDarkDevice = (window: Window) => {
-      const { matchMedia } = window;
-      window.matchMedia = (query) =>
-        matchMedia.call(
-          window,
-          query === "(prefers-color-scheme: dark)" ? "all" : query,
-        );
-    };
+  it("starts with the theme of the device and remembers another choice", () => {
+    const themeSwitch = "[role='switch'][aria-label='Dark mode']:visible";
 
     cy.viewport(1280, 800);
-    cy.visit("/en", { onBeforeLoad: useDarkDevice });
+    cy.visit("/en", onDarkDevice);
     cy.get("html").should("have.attr", "data-theme", "dark");
 
-    switchTheme();
+    // The switch turns on once React has started; earlier clicks are lost.
+    cy.get(themeSwitch).should("have.attr", "aria-checked", "true").click();
     cy.get("html").should("have.attr", "data-theme", "light");
-
-    cy.visit("/pl", { onBeforeLoad: useDarkDevice });
+    cy.visit("/en/projects", onDarkDevice);
     cy.get("html").should("have.attr", "data-theme", "light");
   });
 
