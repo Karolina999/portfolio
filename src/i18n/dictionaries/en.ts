@@ -325,7 +325,7 @@ export const en = {
     title: "Let's create something",
     emphasis: "together.",
     workMode:
-      "Based in Bielsko-Biała, open to remote and hybrid work. I can start right away.",
+      "Based in Bielsko-Biała, open to on-site, hybrid and remote work. I can start right away.",
     write: "Email me",
     email: "Email",
     copy: "Copy email",

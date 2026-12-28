@@ -3,7 +3,7 @@ import { cx } from "@/lib/cx";
 import { Button, IconButton } from "./button";
 import { Icon, iconNames, Sparkle } from "./icon";
 import { SectionHeading } from "./section-heading";
-import { Status } from "./status";
+import { StatusPill } from "./status-pill";
 import { Tag, Tile } from "./tag";
 
 const swatches = [
@@ -41,7 +41,7 @@ function Overview({ theme, tone }: OverviewProps) {
       )}
     >
       <div className="flex flex-wrap items-center gap-5">
-        <Status>Open to work</Status>
+        <StatusPill>Open to work</StatusPill>
         <span className="-rotate-2 font-hand text-3xl font-bold text-accent">
           Cześć! Zażółć gęślą jaźń
         </span>

@@ -313,7 +313,7 @@ export const pl: Dictionary = {
     title: "Stwórzmy coś",
     emphasis: "razem.",
     workMode:
-      "Mieszkam w Bielsku-Białej. Interesuje mnie praca zdalna lub hybrydowa, mogę zacząć od zaraz.",
+      "Mieszkam w Bielsku-Białej. Interesuje mnie praca stacjonarna, hybrydowa lub zdalna. Mogę zacząć od zaraz.",
     write: "Napisz do mnie",
     email: "E-mail",
     copy: "Kopiuj e-mail",
