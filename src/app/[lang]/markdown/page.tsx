@@ -8,6 +8,7 @@ import {
 import { Breadcrumbs } from "@/components/ui/breadcrumbs";
 import { isLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
+import { pageMetadata } from "@/lib/site";
 
 export async function generateMetadata({
   params,
@@ -15,7 +16,12 @@ export async function generateMetadata({
   const { lang } = await params;
   if (!isLocale(lang)) notFound();
   const { title, lead } = getDictionary(lang).markdown;
-  return { title, description: lead };
+  return pageMetadata({
+    locale: lang,
+    path: "/markdown",
+    title,
+    description: lead,
+  });
 }
 
 export default async function Page({ params }: PageProps<"/[lang]/markdown">) {
