@@ -88,7 +88,7 @@ export function AllProjects({
         <section
           className={cx(
             cardClass,
-            "justify-center gap-3 bg-blob-a px-7 pt-[26px] pb-7 shadow-[5px_5px_0_var(--pink-line)]",
+            "gap-3 self-start bg-blob-a px-7 pt-[26px] pb-7 shadow-[5px_5px_0_var(--pink-line)]",
           )}
         >
           <Icon name="github" size={44} strokeWidth={1.8} />
