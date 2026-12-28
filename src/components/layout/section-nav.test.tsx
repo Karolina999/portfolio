@@ -45,11 +45,21 @@ describe("SectionNav", () => {
     expect(dataset.tone).toBeUndefined();
   });
 
+  it("prepares the lights after the first section", () => {
+    const { unmount } = renderAt("top");
+    expect(dataset.lights).toBeUndefined();
+    unmount();
+
+    renderAt("about");
+    expect(dataset.lights).toBe("ready");
+  });
+
   it.each([{ reduceMotion: true }, { highContrast: true }])(
     "keeps the colors with %p",
     (preferences) => {
       renderAt("stack", preferences);
       expect(dataset.tone).toBeUndefined();
+      expect(dataset.lights).toBeUndefined();
     },
   );
 });
