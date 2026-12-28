@@ -17,7 +17,10 @@ describe("siteMarkdown", () => {
     [
       dictionary.about.lead,
       ...dictionary.experience.job.duties,
-      ...projects.map(({ repository }) => repository),
+      ...projects.flatMap(({ id, repository }) => {
+        const { lead, features, inside } = dictionary.projectDetails.items[id];
+        return [repository, lead, ...features, ...inside.map((i) => i.text)];
+      }),
       ...stackGroups.flatMap(({ technologies }) => technologies),
     ].forEach((part) => expect(text).toContain(part));
   });
