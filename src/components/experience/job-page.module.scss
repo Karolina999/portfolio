@@ -13,7 +13,8 @@
     var(--rule) calc(var(--line-height) - 1px),
     var(--rule) var(--line-height)
   );
-  background-position: 0 -5px;
+  // Puts the lines just below the letters, so they do not cross them.
+  background-position: 0 -2px;
   box-shadow: var(--paper-shadow);
   font-size: 16px;
   line-height: var(--line-height);
@@ -34,7 +35,7 @@
     --margin: 33px;
 
     padding: 32px 22px 32px 50px;
-    background-position: 0 -6px;
+    background-position: 0 -3px;
     font-size: 17px;
   }
 

@@ -58,7 +58,7 @@ export function Experience({ content }: ExperienceProps) {
               }
               className={`${styles.card} [transform:rotate(-0.5deg)]`}
             >
-              <p className="text-muted">{studies.text}</p>
+              <p>{studies.text}</p>
               <p className="text-sm text-muted">{studies.note}</p>
               <a
                 href="#projects"
@@ -76,7 +76,7 @@ export function Experience({ content }: ExperienceProps) {
               logo={school}
               className={`${styles.card} max-w-[720px] self-start [transform:rotate(0.7deg)]`}
             >
-              <p className="text-muted">{technicalSchool.text}</p>
+              <p>{technicalSchool.text}</p>
             </Diploma>
           </TimelineStop>
         </ol>

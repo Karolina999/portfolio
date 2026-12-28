@@ -20,7 +20,7 @@ export function Stack({ content }: StackProps) {
             key={id}
             className="flex flex-col gap-3 border-t-[1.5px] border-ink pt-3 pb-5 sm:grid sm:grid-cols-[190px_minmax(0,1fr)] sm:items-start sm:gap-x-6 sm:gap-y-2.5 sm:pt-[18px] md:grid-cols-[230px_minmax(0,1fr)] md:gap-x-8 lg:flex lg:flex-col lg:items-stretch lg:gap-[18px] lg:pt-5 lg:pb-10"
           >
-            <h3 className="flex items-baseline gap-3 text-xs font-bold tracking-[0.12em] text-accent uppercase sm:pt-[9px] sm:text-[13px] sm:leading-normal md:pt-2.5 lg:pt-0">
+            <h3 className="flex items-baseline gap-3 text-sm font-bold tracking-[0.1em] text-accent uppercase sm:pt-[9px] sm:leading-normal md:pt-2.5 lg:pt-0">
               <span
                 aria-hidden="true"
                 className="font-display text-[15px] tracking-normal"

@@ -67,7 +67,10 @@ export function PageBackdrop() {
         preserveAspectRatio="none"
         fill="none"
         strokeWidth="1.3"
-        className="absolute top-[365px] left-0 h-[560px] w-full stroke-(--stroke-b)"
+        className={cx(
+          styles.waves,
+          "absolute top-[365px] left-0 h-[560px] w-full stroke-(--stroke-b)",
+        )}
       >
         {waves.map((wave) => (
           <path key={wave} d={wave} vectorEffect="non-scaling-stroke" />
