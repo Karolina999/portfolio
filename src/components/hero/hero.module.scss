@@ -172,3 +172,20 @@
   box-shadow: var(--shadow);
   filter: var(--photo-filter);
 }
+
+// Fades the waves of the page background behind the text. It lies under the
+// shape of the photo, so only the text itself is lifted above the photo.
+.description {
+  position: relative;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: -6px -12px;
+    z-index: -1;
+    border-radius: 24px;
+    background: var(--bg);
+    opacity: 0.8;
+    filter: blur(10px);
+  }
+}

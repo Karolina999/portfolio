@@ -9,7 +9,7 @@ type TagProps = {
 /** Small outlined label, used for project technologies. */
 export function Tag({ children }: TagProps) {
   return (
-    <span className="rounded-full border-[1.5px] border-ink bg-tint px-[11px] py-[5px] text-[13px] font-bold sm:px-3 md:px-3.5 md:py-1.5 md:text-sm">
+    <span className="rounded-full border-[1.5px] border-ink bg-tint px-[11px] py-[5px] text-sm font-bold sm:px-3 md:px-3.5 md:py-1.5">
       {children}
     </span>
   );

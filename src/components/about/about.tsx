@@ -61,7 +61,7 @@ export function About({ content }: AboutProps) {
               <h3 className="flex-[1_1_260px] font-hand text-[21px] leading-[1.05] font-bold tracking-[0.04em] uppercase [-webkit-text-stroke:0.4px] lg:text-[22px]">
                 {content.design.title}
               </h3>
-              <p className="flex-[2_1_380px] text-base opacity-86">
+              <p className="flex-[2_1_380px] text-base font-medium text-note-muted">
                 {content.design.text}
               </p>
             </div>

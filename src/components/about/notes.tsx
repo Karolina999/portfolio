@@ -40,7 +40,9 @@ export function Notes({ notes, previousLabel, nextLabel }: NotesProps) {
             <h3 className="flex min-h-[2.1em] items-center font-hand text-[21px] leading-[1.05] font-bold tracking-[0.04em] uppercase [-webkit-text-stroke:0.4px] lg:text-[22px]">
               {title}
             </h3>
-            <p className="text-[15px] leading-normal text-note-muted">{text}</p>
+            <p className="text-base leading-normal font-medium text-note-muted">
+              {text}
+            </p>
           </li>
         ))}
       </ul>

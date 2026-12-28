@@ -33,7 +33,7 @@ export function Diploma({
             className={cx(styles.logo, !aside && styles.largeLogo)}
           />
           <div className={styles.text}>
-            <p className="text-xs font-bold tracking-[0.2em] text-muted uppercase">
+            <p className="text-sm font-bold tracking-[0.16em] text-muted uppercase">
               {kind}
             </p>
             <h3 className={styles.title}>{title}</h3>

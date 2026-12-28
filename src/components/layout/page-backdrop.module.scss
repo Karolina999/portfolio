@@ -14,6 +14,19 @@
   animation: float 26s ease-in-out infinite alternate-reverse;
 }
 
+// Pages without the hero have text here, so the waves stay in the margins.
+:global(body):not(:has(:global(#top))) .waves {
+  --margin: max(0px, (100vw - 1160px) / 2);
+
+  mask-image: linear-gradient(
+    to right,
+    #000 calc(var(--margin) * 0.4),
+    transparent var(--margin),
+    transparent calc(100% - var(--margin)),
+    #000 calc(100% - var(--margin) * 0.4)
+  );
+}
+
 @keyframes float {
   from {
     transform: translate(0, 0) rotate(0deg);
