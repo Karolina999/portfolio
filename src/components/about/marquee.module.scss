@@ -32,6 +32,10 @@
   gap: 22px;
   padding-right: 22px;
   white-space: nowrap;
+
+  &::before {
+    content: attr(data-word);
+  }
 }
 
 @keyframes scroll {
