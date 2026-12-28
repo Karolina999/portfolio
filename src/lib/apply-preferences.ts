@@ -23,12 +23,15 @@ export const STORAGE_KEY = "portfolio-preferences";
 export function applyPreferences(stored: StoredPreferences) {
   const matches = (query: string) => window.matchMedia(query).matches;
   const { dataset } = document.documentElement;
+  const theme =
+    stored.theme ??
+    (matches("(prefers-color-scheme: dark)") ? "dark" : "light");
   const highContrast =
     stored.highContrast ?? matches("(prefers-contrast: more)");
   const reduceMotion =
     stored.reduceMotion ?? matches("(prefers-reduced-motion: reduce)");
 
-  dataset.theme = stored.theme === "dark" ? "dark" : "light";
+  dataset.theme = theme === "dark" ? "dark" : "light";
   dataset.contrast = highContrast ? "high" : "normal";
   dataset.motion = reduceMotion ? "reduce" : "full";
   dataset.font = stored.plainFont ? "plain" : "default";
