@@ -136,6 +136,12 @@ html[data-font="plain"] {
   }
 }
 
+/* The 404 page holds the texts of every language; a script picks one. */
+html:not([lang="pl"]) [data-page-locale="pl"],
+html[lang="pl"] [data-page-locale="en"] {
+  display: none;
+}
+
 html:has(dialog[open]) {
   overflow: hidden;
 }

@@ -71,6 +71,18 @@ describe("Pages", () => {
     }
   });
 
+  it("shows the way back on unknown addresses", () => {
+    cy.visit("/pl/unknown", { failOnStatusCode: false });
+
+    cy.contains("h1", "Tej strony nie ma.").should("be.visible");
+    cy.contains("a", "Wróć na stronę główną").should(
+      "have.attr",
+      "href",
+      "/pl",
+    );
+    cy.contains("h1", "This page").should("not.be.visible");
+  });
+
   it("serves the files", () => {
     Object.entries(files).forEach(([url, type]) => {
       cy.request({ url, encoding: "binary" })

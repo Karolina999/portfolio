@@ -338,6 +338,14 @@ export const en = {
     languages: "Languages",
     languageLevels: "Polish (native), English (C1)",
   },
+  notFound: {
+    eyebrow: "Error 404",
+    title: "This page",
+    emphasis: "doesn't exist.",
+    text: "The address may have a typo, or the page has been moved.",
+    home: "Back to the home page",
+    projects: "See my projects",
+  },
   footer: {
     viewAsMarkdown: "View as Markdown",
     backToTop: "Back to top",
