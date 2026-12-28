@@ -76,7 +76,7 @@ export function AllProjects({
                   </ButtonLink>
                   <ExternalLink
                     href={repository}
-                    aria-label={`${labels.viewOnGithub}: ${title}`}
+                    aria-label={`GitHub: ${title}`}
                   >
                     GitHub
                   </ExternalLink>

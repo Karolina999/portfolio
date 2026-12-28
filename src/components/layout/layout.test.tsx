@@ -32,8 +32,11 @@ const first = (role: string, name: string) =>
 
 describe("Header", () => {
   it("links to the same page in the other language", () => {
-    expect(first("link", "Polski")).toHaveAttribute("href", "/pl/projects");
-    expect(first("link", "English")).toHaveAttribute("aria-current", "true");
+    expect(first("link", "PL, Polski")).toHaveAttribute("href", "/pl/projects");
+    expect(first("link", "EN, English")).toHaveAttribute(
+      "aria-current",
+      "true",
+    );
   });
 
   it("downloads the CV in the language of the page", () => {
