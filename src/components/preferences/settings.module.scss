@@ -37,6 +37,32 @@
   }
 }
 
+// Contrast themes of the system replace backgrounds, and the switch is drawn
+// with nothing else, so it uses the colors of the system directly.
+@media (forced-colors: active) {
+  .switch {
+    forced-color-adjust: none;
+    border-color: ButtonText;
+    background: ButtonFace;
+
+    &::after {
+      background: ButtonText;
+    }
+
+    &[aria-checked="true"] {
+      background: Highlight;
+
+      &::after {
+        background: HighlightText;
+      }
+    }
+
+    &:focus-visible {
+      outline-color: Highlight;
+    }
+  }
+}
+
 .option {
   display: inline-flex;
   align-items: center;

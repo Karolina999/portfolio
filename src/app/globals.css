@@ -117,6 +117,25 @@ html[data-font="plain"] {
   zoom: 1.25;
 }
 
+/*
+ * Contrast themes of the system replace every background, which is how the
+ * chosen language, section, project and text size are shown. They get the
+ * selection colors of the system instead.
+ */
+@media (forced-colors: active) {
+  :is(a, button):is(
+    [aria-current="true"],
+    [aria-current="location"],
+    [aria-pressed="true"]
+  ) {
+    forced-color-adjust: none;
+    border-color: Highlight !important;
+    background: Highlight !important;
+    color: HighlightText !important;
+    outline-color: CanvasText;
+  }
+}
+
 html:has(dialog[open]) {
   overflow: hidden;
 }
