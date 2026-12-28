@@ -32,7 +32,9 @@ export function Stack({ content }: StackProps) {
             <ul className="flex flex-wrap gap-[7px] sm:gap-2.5">
               {technologies.map((technology) => (
                 <li key={technology} className="flex">
-                  <Tile highlighted={core}>{technology}</Tile>
+                  <Tile coreLabel={core ? content.core : undefined}>
+                    {technology}
+                  </Tile>
                 </li>
               ))}
             </ul>

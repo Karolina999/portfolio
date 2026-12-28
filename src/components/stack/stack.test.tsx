@@ -28,6 +28,19 @@ describe("Stack", () => {
       within(languages)
         .getAllByRole("listitem")
         .map((technology) => technology.textContent),
-    ).toEqual(["JavaScript", "TypeScript"]);
+    ).toEqual(["JavaScript, core technology", "TypeScript, core technology"]);
+  });
+
+  it("marks only the core technologies", () => {
+    render(<Stack content={getDictionary("en").stack} />);
+
+    expect(
+      screen
+        .getAllByRole("listitem")
+        .filter((technology) =>
+          technology.textContent?.endsWith(", core technology"),
+        )
+        .map((technology) => technology.textContent?.split(",")[0]),
+    ).toEqual(["JavaScript", "TypeScript", "React", "Next.js"]);
   });
 });

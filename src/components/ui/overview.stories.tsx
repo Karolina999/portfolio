@@ -69,8 +69,8 @@ function Overview({ theme, tone }: OverviewProps) {
         <IconButton icon="moon" aria-label="Dark mode" />
       </div>
       <div className="flex flex-wrap items-center gap-2.5">
-        <Tile highlighted>React</Tile>
-        <Tile highlighted>TypeScript</Tile>
+        <Tile coreLabel="core technology">React</Tile>
+        <Tile coreLabel="core technology">TypeScript</Tile>
         <Tile>Tailwind CSS</Tile>
         <Tile>Storybook</Tile>
         <Tag>Next.js</Tag>

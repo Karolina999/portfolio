@@ -297,6 +297,7 @@ export const pl: Dictionary = {
       design: "Design i organizacja pracy",
       ai: "Narzędzia AI",
     },
+    core: "główna technologia",
     aiNote:
       "Korzystam z Claude Code jako wsparcia w codziennej pracy: przy analizie kodu, refaktoryzacji, debugowaniu i wdrażaniu nowych funkcjonalności.",
   },
