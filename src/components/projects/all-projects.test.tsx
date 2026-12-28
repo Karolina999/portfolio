@@ -11,10 +11,11 @@ describe("AllProjects", () => {
       <AllProjects
         content={allProjects}
         labels={projects}
+        href="/en/projects"
         breadcrumbs={
           <Breadcrumbs
             label={menu.breadcrumbs}
-            home={{ label: nav.top, href: "/en" }}
+            trail={[{ label: nav.top, href: "/en" }]}
             current={nav.projects}
           />
         }
@@ -43,11 +44,15 @@ describe("AllProjects", () => {
     );
   });
 
-  it("links to the repository and the GitHub profile", () => {
+  it("links to the project pages, the code and the GitHub profile", () => {
     const href = (name: string) =>
       screen.getByRole("link", { name }).getAttribute("href");
 
-    expect(href(projects.viewOnGithub)).toBe(
+    const { title } = projects.items.culinaryPlanner;
+    expect(href(`${projects.seeProject} : ${title}`)).toBe(
+      "/en/projects/culinary-planner",
+    );
+    expect(href(`${projects.viewOnGithub}: ${title}`)).toBe(
       "https://github.com/Karolina999/culinary-front",
     );
     expect(href(allProjects.more.open)).toBe("https://github.com/Karolina999");

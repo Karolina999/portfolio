@@ -26,10 +26,11 @@ export default async function ProjectsPage({
       <AllProjects
         content={allProjects}
         labels={projects}
+        href={`/${lang}/projects`}
         breadcrumbs={
           <Breadcrumbs
             label={menu.breadcrumbs}
-            home={{ label: nav.top, href: `/${lang}` }}
+            trail={[{ label: nav.top, href: `/${lang}` }]}
             current={nav.projects}
           />
         }

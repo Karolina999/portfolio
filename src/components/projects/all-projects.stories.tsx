@@ -19,7 +19,7 @@ const pl = getDictionary("pl");
 const crumbs = ({ menu, nav }: Dictionary, href: string) => (
   <Breadcrumbs
     label={menu.breadcrumbs}
-    home={{ label: nav.top, href }}
+    trail={[{ label: nav.top, href }]}
     current={nav.projects}
   />
 );
@@ -28,6 +28,7 @@ export const English: Story = {
   args: {
     content: en.allProjects,
     labels: en.projects,
+    href: "/en/projects",
     breadcrumbs: crumbs(en, "/en"),
   },
 };
@@ -36,6 +37,7 @@ export const Polish: Story = {
   args: {
     content: pl.allProjects,
     labels: pl.projects,
+    href: "/pl/projects",
     breadcrumbs: crumbs(pl, "/pl"),
   },
 };
