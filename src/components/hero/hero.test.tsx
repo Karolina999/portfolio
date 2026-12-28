@@ -14,6 +14,14 @@ describe("Hero", () => {
     ).toBeInTheDocument();
   });
 
+  it("keeps the full name in one piece in the plain text", () => {
+    render(<Hero content={getDictionary("en").hero} />);
+
+    expect(screen.getByRole("heading", { level: 1 }).textContent).toBe(
+      "Hi! I'm Karolina Średniawa. frontend developer",
+    );
+  });
+
   it("links to projects and contact", () => {
     render(<Hero content={getDictionary("en").hero} />);
 

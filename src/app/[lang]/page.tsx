@@ -11,6 +11,7 @@ import { isLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
 import { cvFiles } from "@/lib/cv";
 import { pageMetadata } from "@/lib/site";
+import { profilePage } from "@/lib/structured-data";
 
 export async function generateMetadata({
   params,
@@ -28,6 +29,10 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(profilePage(lang)) }}
+      />
       <SectionNav label={dictionary.menu.sections} labels={dictionary.nav} />
       <main id="content">
         <Hero content={dictionary.hero} />
