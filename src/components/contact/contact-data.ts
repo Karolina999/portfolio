@@ -4,7 +4,7 @@ export const profiles = [
   {
     name: "LinkedIn",
     handle: "Karolina Średniawa",
-    href: "https://www.linkedin.com/in/karolina-%C5%9Bredniawa-a46660455/",
+    href: "https://www.linkedin.com/in/karolina-sredniawa-a46660455/",
   },
   {
     name: "GitHub",
